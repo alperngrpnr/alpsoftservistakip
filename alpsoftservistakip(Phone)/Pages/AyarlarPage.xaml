@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.AyarlarPage"
+             Title="Firma &amp; SMS Ayarları">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <!-- Dil Seçeneği -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 16" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="UYGULAMA DİLİ / LANGUAGE" Style="{StaticResource SectionTitle}" />
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                        <Button x:Name="btnAyarLangTr" Grid.Row="0" Grid.Column="0" Text="🇹🇷 Türkçe" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="36" CommandParameter="tr" Clicked="BtnAyarLang_Clicked" />
+                        <Button x:Name="btnAyarLangEn" Grid.Row="0" Grid.Column="1" Text="🇬🇧 English" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="36" CommandParameter="en" Clicked="BtnAyarLang_Clicked" />
+                        <Button x:Name="btnAyarLangDe" Grid.Row="0" Grid.Column="2" Text="🇩🇪 Deutsch" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="36" CommandParameter="de" Clicked="BtnAyarLang_Clicked" />
+                        <Button x:Name="btnAyarLangSq" Grid.Row="1" Grid.Column="0" Text="🇦🇱 Shqip" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="36" CommandParameter="sq" Clicked="BtnAyarLang_Clicked" />
+                        <Button x:Name="btnAyarLangPl" Grid.Row="1" Grid.Column="1" Text="🇵🇱 Polski" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="36" CommandParameter="pl" Clicked="BtnAyarLang_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sekmeler -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button x:Name="btnTabFirma" Grid.Column="0" Text="Firma" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" CornerRadius="14" HeightRequest="40" Clicked="BtnTab_Clicked" CommandParameter="firma" />
+                <Button x:Name="btnTabWa" Grid.Column="1" Text="WhatsApp QR" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" CornerRadius="14" HeightRequest="40" Clicked="BtnTab_Clicked" CommandParameter="wa" />
+                <Button x:Name="btnTabSms" Grid.Column="2" Text="SMS" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" CornerRadius="14" HeightRequest="40" Clicked="BtnTab_Clicked" CommandParameter="sms" />
+            </Grid>
+
+            <!-- Firma Bilgileri -->
+            <VerticalStackLayout x:Name="pnlFirma" Spacing="10">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="FİRMA BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                        <Label Text="Firma Adı" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtFirmaAdi" Placeholder="Firma adı" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="Telefon" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtTelefon" Placeholder="05XX XXX XX XX" Keyboard="Telephone" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="Adres" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtAdres" Placeholder="Adres" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Vergi Dairesi" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                    <Entry x:Name="txtVergiDairesi" Placeholder="Vergi Dairesi" PlaceholderColor="#64748B" TextColor="White" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Vergi No" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                    <Entry x:Name="txtVergiNo" Placeholder="Vergi No" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label Text="IBAN" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtIban" Placeholder="TR..." PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="Google Yorum Bağlantısı" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtGoogleYorum" Placeholder="https://g.page/..." Keyboard="Url" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="OTOMATİK GÜN SONU RAPORU" Style="{StaticResource SectionTitle}" Margin="0,8,0,0" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Patron Telefonu" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                    <Entry x:Name="txtPatronTel" Placeholder="05XX..." Keyboard="Telephone" PlaceholderColor="#64748B" TextColor="White" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" WidthRequest="105">
+                                <Label Text="Saat (SS:dd)" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                    <Entry x:Name="txtGunSonuSaat" Text="20:00" Placeholder="20:00" PlaceholderColor="#64748B" TextColor="White" HorizontalTextAlignment="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Border BackgroundColor="#0EFFFFFF" Stroke="#20FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="Otomatik Gün Sonu Raporu Aktif" TextColor="White" FontSize="13" VerticalOptions="Center" />
+                                <Switch x:Name="swGunSonuAktif" Grid.Column="1" IsToggled="True" OnColor="#FFD026" />
+                            </Grid>
+                        </Border>
+
+                        <Button Text="Firma Bilgilerini Kaydet" Style="{StaticResource BtnPrimary}" HeightRequest="46" Margin="0,6,0,0" Clicked="BtnFirmaKaydet_Clicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- WhatsApp Şirket Bağlantısı (Ortak QR Köprü) -->
+            <VerticalStackLayout x:Name="pnlWa" Spacing="10" IsVisible="False">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="WHATSAPP ŞİRKET BAĞLANTISI" Style="{StaticResource SectionTitle}" />
+                        <Label Text="Şirket WhatsApp hattınızı QR kod ile bir kez bağlayın; tüm bilgisayar ve telefonlar bu hat üzerinden arka planda mesaj göndersin." TextColor="#94A3B8" FontSize="12" />
+
+                        <Border x:Name="bdrWaDurum" BackgroundColor="#1E293B" StrokeShape="RoundRectangle 10" Padding="10,6" HorizontalOptions="Start">
+                            <Label x:Name="lblWaDurum" Text="Durum kontrol ediliyor..." TextColor="#94A3B8" FontSize="12" FontAttributes="Bold" />
+                        </Border>
+                        <Label x:Name="lblWaDetay" Text="" TextColor="#CBD5E1" FontSize="12" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button x:Name="btnWaQrBagla" Grid.Column="0" Text="QR Oluştur / Bağla" BackgroundColor="#16A34A" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="42" Clicked="BtnWaQrBagla_Clicked" />
+                            <Button x:Name="btnWaDurumYenile" Grid.Column="1" Text="Durumu Yenile" BackgroundColor="#334155" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="42" Clicked="BtnWaDurumYenile_Clicked" />
+                        </Grid>
+
+                        <Button x:Name="btnWaBaglantiyiKes" Text="Bağlantıyı Kes" BackgroundColor="#DC2626" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="40" IsVisible="False" Clicked="BtnWaBaglantiyiKes_Clicked" />
+
+                        <VerticalStackLayout x:Name="pnlWaQr" Spacing="8" IsVisible="False" Margin="0,6,0,0">
+                            <Border BackgroundColor="White" StrokeShape="RoundRectangle 14" Padding="10" HorizontalOptions="Center">
+                                <Image x:Name="imgWaQr" WidthRequest="210" HeightRequest="210" Aspect="AspectFit" />
+                            </Border>
+                            <Label x:Name="lblWaQrBilgi" Text="WhatsApp → Ayarlar → Bağlı Cihazlar → Cihaz Bağla menüsünden yukarıdaki QR kodu okutun. Bağlanınca otomatik güncellenir." TextColor="#86EFAC" FontSize="12" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+
+                        <Label Text="Test Telefonu" Style="{StaticResource FieldLabel}" Margin="0,6,0,0" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtWaTestTelefon" Placeholder="05XX XXX XX XX" Keyboard="Telephone" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+                        <Button x:Name="btnWaTestGonder" Text="WhatsApp Test Mesajı Gönder" BackgroundColor="#2563EB" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="44" Clicked="BtnWaTestGonder_Clicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- SMS Ayarları -->
+            <VerticalStackLayout x:Name="pnlSms" Spacing="10" IsVisible="False">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="SMS SAĞLAYICI AYARLARI" Style="{StaticResource SectionTitle}" />
+
+                        <Label Text="Sağlayıcı" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtSmsSaglayici" Placeholder="Örn: Netgsm" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="Kullanıcı Adı / API Key" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtSmsKullanici" Placeholder="Kullanıcı adı" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="Şifre / Secret" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtSmsSifre" Placeholder="Şifre" IsPassword="True" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Label Text="SMS Başlığı (Originator)" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtSmsBaslik" Placeholder="Örn: ALPSOFT" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Border BackgroundColor="#0EFFFFFF" Stroke="#20FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="Cihaz Kabulde Otomatik SMS" TextColor="White" FontSize="13" VerticalOptions="Center" />
+                                <Switch x:Name="swOtoKabul" Grid.Column="1" OnColor="#FFD026" />
+                            </Grid>
+                        </Border>
+
+                        <Border BackgroundColor="#0EFFFFFF" Stroke="#20FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="İşlem Tamamlanınca Otomatik SMS" TextColor="White" FontSize="13" VerticalOptions="Center" />
+                                <Switch x:Name="swOtoTamam" Grid.Column="1" OnColor="#FFD026" />
+                            </Grid>
+                        </Border>
+
+                        <Button Text="SMS Ayarlarını Kaydet" Style="{StaticResource BtnPrimary}" HeightRequest="46" Margin="0,6,0,0" Clicked="BtnSmsKaydet_Clicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

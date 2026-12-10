@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ── AlpSoft Renk Paleti ──────────────────────────── -->
+
+    <!-- Arka planlar -->
+    <Color x:Key="BgDark">#0B0F17</Color>
+    <Color x:Key="BgCard">#121722</Color>
+    <Color x:Key="BgCardAlt">#131924</Color>
+    <Color x:Key="BgInput">#0A0E17</Color>
+
+    <!-- Çizgiler / Kenarlıklar -->
+    <Color x:Key="BorderColor">#1E283B</Color>
+    <Color x:Key="BorderColorAlt">#1F283B</Color>
+    <Color x:Key="BorderInput">#222B3D</Color>
+
+    <!-- Metin -->
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#94A3B8</Color>
+    <Color x:Key="TextMuted">#64748B</Color>
+    <Color x:Key="TextBody">#CBD5E1</Color>
+
+    <!-- Accent (AlpSoft Sarısı) -->
+    <Color x:Key="AccentYellow">#FFD026</Color>
+    <Color x:Key="AccentYellowDark">#E6BB22</Color>
+
+    <!-- Durum Renkleri -->
+    <Color x:Key="StatusWaiting">#F59E0B</Color>
+    <Color x:Key="StatusInProgress">#3B82F6</Color>
+    <Color x:Key="StatusDone">#10B981</Color>
+    <Color x:Key="StatusDelivered">#6B7280</Color>
+    <Color x:Key="StatusError">#EF4444</Color>
+
+    <!-- Saydam -->
+    <Color x:Key="Transparent">Transparent</Color>
+
+    <!-- Standart MAUI Styles.xaml uyumluluk renkleri -->
+    <Color x:Key="Primary">#FFD026</Color>
+    <Color x:Key="PrimaryDark">#E6BB22</Color>
+    <Color x:Key="PrimaryDarkText">#0B0F17</Color>
+    <Color x:Key="Secondary">#1E283B</Color>
+    <Color x:Key="SecondaryDarkText">#FFFFFF</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="OffBlack">#0B0F17</Color>
+    <Color x:Key="MidnightBlue">#121722</Color>
+    <Color x:Key="Magenta">#FFD026</Color>
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <!-- AlpSoft Buton &amp; Kart Renkleri / Saydam Cam Fırçaları -->
+    <SolidColorBrush x:Key="BrushBorderCard" Color="#28FFFFFF" />
+    <SolidColorBrush x:Key="BrushBorderInput" Color="#22FFFFFF" />
+    <SolidColorBrush x:Key="BrushBorderAccent" Color="#66FFD026" />
+    <Color x:Key="GlassCardBg">#14FFFFFF</Color>
+    <Color x:Key="GlassInputBg">#0FFFFFFF</Color>
+    <Color x:Key="BtnSecondaryBg">#1CFFFFFF</Color>
+    <Color x:Key="BtnSecondaryBorder">#2EFFFFFF</Color>
+    <Color x:Key="BtnSuccessBg">#2210B981</Color>
+    <Color x:Key="BtnSuccessBorder">#6610B981</Color>
+    <Color x:Key="BtnDangerBg">#22EF4444</Color>
+    <Color x:Key="BtnDangerFg">#FCA5A5</Color>
+    <Color x:Key="BtnDangerBorder">#66EF4444</Color>
+    <Color x:Key="BtnWarningBg">#22F59E0B</Color>
+    <Color x:Key="BtnWarningBorder">#66F59E0B</Color>
+
+</ResourceDictionary>
+

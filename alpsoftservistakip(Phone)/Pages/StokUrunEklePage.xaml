@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.StokUrunEklePage"
+             Title="Yeni Stok Ürünü">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ÜRÜN BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                    <Label Text="Ürün Adı *" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtUrunAdi" Placeholder="Örn: Samsung S24 Ekran" PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+
+                    <Label Text="Barkod" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtBarkod" Placeholder="Barkod okutun veya üretin" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+                        <Button Grid.Column="1" Text="Okut" Style="{StaticResource BtnSecondary}" Padding="12,0" Clicked="BtnBarkod_Clicked" />
+                        <Button Grid.Column="2" Text="Üret" Style="{StaticResource BtnPrimary}" Padding="12,0" Clicked="BtnOtoBarkod_Clicked" />
+                    </Grid>
+
+                    <Label Text="Kategori" Style="{StaticResource FieldLabel}" />
+                    <controls:GlassPicker x:Name="selKategori" Title="Kategori Seçin" />
+
+                    <Label Text="Marka" Style="{StaticResource FieldLabel}" />
+                    <controls:GlassPicker x:Name="selMarka" Title="Marka Seçin" SelectedIndexChanged="SelMarka_Changed" />
+
+                    <Label Text="Model (Seçili Markaya Göre)" Style="{StaticResource FieldLabel}" />
+                    <controls:GlassPicker x:Name="selModel" Title="Model Seçin" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Stok *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtStok" Text="1" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Alış (₺)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtAlis" Text="0" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="Satış (₺) *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtSatis" Placeholder="0" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button Text="Ürünü Kaydet" Style="{StaticResource BtnPrimary}" HeightRequest="48" Margin="0,8,0,0" Clicked="BtnKaydet_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

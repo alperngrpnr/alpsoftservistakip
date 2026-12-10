@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.DashboardPage"
+             Title="Ana Panel">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,16,16,96" Spacing="16">
+
+            <!-- Üst Karşılama & Şube Seçici -->
+            <Border BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label x:Name="lblSirketAdi" Text="AlpSoft" TextColor="#FFD026" FontSize="11" FontAttributes="Bold" CharacterSpacing="1.0" LineBreakMode="TailTruncation" />
+                        <Label x:Name="lblKullaniciAdi" Text="Kullanıcı" TextColor="White" FontSize="18" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <Button x:Name="btnSube"
+                            Grid.Column="1"
+                            Text="Tüm Şubeler ▾"
+                            BackgroundColor="#1EFFFFFF"
+                            BorderColor="#33FFFFFF"
+                            BorderWidth="1"
+                            TextColor="#FFD026"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            Padding="14,0"
+                            HeightRequest="38"
+                            VerticalOptions="Center"
+                            Clicked="BtnSube_Clicked" />
+                </Grid>
+            </Border>
+
+            <!-- Servis Özet Cam Kartları -->
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#18F59E0B" Stroke="#55F59E0B" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="BEKLEYEN" TextColor="#CBD5E1" FontSize="10" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblBekleyen" Text="0" TextColor="#FBBF24" FontSize="26" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#183B82F6" Stroke="#553B82F6" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="İŞLEMDE" TextColor="#CBD5E1" FontSize="10" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblIslemde" Text="0" TextColor="#60A5FA" FontSize="26" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#1810B981" Stroke="#5510B981" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="BUGÜN TAMAMLANAN" TextColor="#CBD5E1" FontSize="10" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblBugunTamamlanan" Text="0" TextColor="#34D399" FontSize="26" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="TOPLAM KAYIT" TextColor="#CBD5E1" FontSize="10" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblToplam" Text="0" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <ActivityIndicator x:Name="loadingIndicator" IsRunning="False" IsVisible="False" Color="#FFD026" />
+
+            <!-- Hızlı İşlemler -->
+            <Label Text="MODÜLLER" TextColor="#94A3B8" FontSize="11" FontAttributes="Bold" CharacterSpacing="1.2" Margin="2,4,0,0" />
+
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10" Margin="0,0,0,14">
+                <Button Grid.Row="0" Grid.Column="0" Text="+ Yeni Servis" Style="{StaticResource BtnPrimary}" HeightRequest="48" Clicked="BtnYeniServis_Clicked" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Servis Listesi" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnTumServisler_Clicked" />
+
+                <Button Grid.Row="1" Grid.Column="0" Text="Dış Servis" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnDisServis_Clicked" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Randevular" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnRandevular_Clicked" />
+
+                <Button Grid.Row="2" Grid.Column="0" Text="Günlük Kasa" Style="{StaticResource BtnSuccess}" HeightRequest="48" Clicked="BtnKasa_Clicked" />
+                <Button Grid.Row="2" Grid.Column="1" Text="Veresiye &amp; Kısmi" Style="{StaticResource BtnWarning}" HeightRequest="48" Clicked="BtnVeresiye_Clicked" />
+
+                <Button Grid.Row="3" Grid.Column="0" Text="Aylık Muhasebe" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnMuhasebe_Clicked" />
+                <Button Grid.Row="3" Grid.Column="1" Text="Cari Hesaplar" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnCari_Clicked" />
+
+                <Button Grid.Row="4" Grid.Column="0" Text="Stok Takibi" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnStok_Clicked" />
+                <Button Grid.Row="4" Grid.Column="1" Text="Hızlı Satış" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnSatis_Clicked" />
+
+                <Button Grid.Row="5" Grid.Column="0" Text="Telefon Envanteri" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnTelefon_Clicked" />
+                <Button Grid.Row="5" Grid.Column="1" Text="Toptancılar" Style="{StaticResource BtnSecondary}" HeightRequest="48" Clicked="BtnToptanci_Clicked" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="10" ColumnSpacing="10" Margin="0,-4,0,16">
+                <Button Grid.Row="0" Grid.Column="0" Text="Şube Yönetimi" Style="{StaticResource BtnSecondary}" HeightRequest="46" Clicked="BtnSubeYonetimi_Clicked" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Toplu Mesaj" Style="{StaticResource BtnSecondary}" HeightRequest="46" Clicked="BtnTopluMesaj_Clicked" />
+                <Button Grid.Row="1" Grid.ColumnSpan="2" Text="Döviz Hesaplayıcı (TCMB Canlı Kur)" Style="{StaticResource BtnSecondary}" HeightRequest="46" Clicked="BtnDoviz_Clicked" />
+            </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:FloatingTabBar ActiveTab="dashboard" />
+    </Grid>
+
+</ContentPage>

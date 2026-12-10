@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.LoginPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0B1222" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24,18,24,18" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Spacing="5" Margin="0,2,0,4">
+            <Button x:Name="btnLoginLangTr" Text="TR" FontSize="11" FontAttributes="Bold" CornerRadius="10" HeightRequest="30" Padding="9,0" CommandParameter="tr" Clicked="BtnLoginLang_Clicked" />
+            <Button x:Name="btnLoginLangEn" Text="EN" FontSize="11" FontAttributes="Bold" CornerRadius="10" HeightRequest="30" Padding="9,0" CommandParameter="en" Clicked="BtnLoginLang_Clicked" />
+            <Button x:Name="btnLoginLangDe" Text="DE" FontSize="11" FontAttributes="Bold" CornerRadius="10" HeightRequest="30" Padding="9,0" CommandParameter="de" Clicked="BtnLoginLang_Clicked" />
+            <Button x:Name="btnLoginLangSq" Text="SQ" FontSize="11" FontAttributes="Bold" CornerRadius="10" HeightRequest="30" Padding="9,0" CommandParameter="sq" Clicked="BtnLoginLang_Clicked" />
+            <Button x:Name="btnLoginLangPl" Text="PL" FontSize="11" FontAttributes="Bold" CornerRadius="10" HeightRequest="30" Padding="9,0" CommandParameter="pl" Clicked="BtnLoginLang_Clicked" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1" VerticalOptions="Fill" HorizontalOptions="Fill" VerticalScrollBarVisibility="Never">
+            <!-- Geniş Instagram Tarzı Modern Form -->
+            <VerticalStackLayout Spacing="18"
+                                 Padding="0,16"
+                                 HorizontalOptions="Fill"
+                                 VerticalOptions="Center">
+
+                <!-- Marka Başlığı -->
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Fill" Margin="0,0,0,12">
+                    <Border BackgroundColor="#12FFFFFF"
+                            Stroke="#44FFD026"
+                            StrokeThickness="1.2"
+                            StrokeShape="RoundRectangle 22"
+                            HeightRequest="76"
+                            WidthRequest="76"
+                            Padding="0"
+                            HorizontalOptions="Center">
+                        <Image Source="alpsoft_logo.png" Aspect="AspectFill" />
+                    </Border>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="ALP" TextColor="#FFFFFF" FontSize="28" FontAttributes="Bold" CharacterSpacing="1.8" />
+                        <Label Text="SOFT " TextColor="#FFD026" FontSize="28" FontAttributes="Bold" CharacterSpacing="1.8" />
+                        <Label Text="ERP" TextColor="#E2E8F0" FontSize="28" FontAttributes="None" CharacterSpacing="1.8" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Teknik Servis &amp; Ön Muhasebe"
+                           TextColor="#94A3B8"
+                           FontSize="13"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Hata Banner -->
+                <Border x:Name="pnlHata"
+                        IsVisible="False"
+                        BackgroundColor="#24EF4444"
+                        Stroke="#66EF4444"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,10">
+                    <Label x:Name="lblHata" TextColor="#FECACA" FontSize="13" />
+                </Border>
+
+                <!-- Steam Tarzı Kayıtlı Hesaplar -->
+                <VerticalStackLayout x:Name="pnlKayitliHesaplar" Spacing="12" IsVisible="False">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Hızlı Giriş" TextColor="White" FontSize="17" FontAttributes="Bold" />
+                        <Label Text="Tek dokunuşla giriş yapın veya yeni kullanıcı ekleyin." TextColor="#94A3B8" FontSize="12" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout x:Name="pnlHesapKartlari" Spacing="10" />
+
+                    <Button x:Name="btnKullaniciEkle"
+                            Text="+ Kullanıcı Ekle"
+                            Style="{StaticResource BtnPrimary}"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            CornerRadius="14"
+                            HeightRequest="50"
+                            HorizontalOptions="Fill"
+                            Clicked="BtnKullaniciEkle_Clicked" />
+                </VerticalStackLayout>
+
+                <!-- Klasik / Yeni Kullanıcı Formu -->
+                <VerticalStackLayout x:Name="pnlGirisFormu" Spacing="16">
+                    <Button x:Name="btnHesaplaraDon"
+                            Text="← Kayıtlı Hesaplara Dön"
+                            IsVisible="False"
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"
+                            TextColor="#FFD026"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            HorizontalOptions="Start"
+                            MinimumHeightRequest="34"
+                            Padding="0,2"
+                            Clicked="BtnHesaplaraDon_Clicked" />
+
+                    <!-- Geniş E-posta Alanı -->
+                    <Border BackgroundColor="#10FFFFFF"
+                            Stroke="#2AFFFFFF"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="16,2"
+                            HeightRequest="52">
+                        <Entry x:Name="txtEmail"
+                               Placeholder="E-posta adresi"
+                               PlaceholderColor="#64748B"
+                               TextColor="#FFFFFF"
+                               FontSize="15"
+                               Keyboard="Email"
+                               ReturnType="Next"
+                               HorizontalOptions="Fill" />
+                    </Border>
+
+                    <!-- Geniş Şifre Alanı -->
+                    <Border BackgroundColor="#10FFFFFF"
+                            Stroke="#2AFFFFFF"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="16,2,8,2"
+                            HeightRequest="52">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry x:Name="txtSifre"
+                                   Grid.Column="0"
+                                   Placeholder="Şifre"
+                                   PlaceholderColor="#64748B"
+                                   TextColor="#FFFFFF"
+                                   FontSize="15"
+                                   IsPassword="True"
+                                   ReturnType="Done"
+                                   HorizontalOptions="Fill"
+                                   Completed="btnGiris_Clicked" />
+                            <Button x:Name="btnSifreGoster"
+                                    Grid.Column="1"
+                                    Text="Göster"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#94A3B8"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    MinimumWidthRequest="0"
+                                    HeightRequest="36"
+                                    Padding="10,0"
+                                    Clicked="btnSifreGoster_Clicked" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Beni Hatırla & Şifremi Unuttum -->
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center" Margin="2,-4,2,2">
+                        <HorizontalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                            <CheckBox x:Name="chkBeniHatirla" IsChecked="True" Color="#FFD026" />
+                            <Label Text="Beni Hatırla" TextColor="#94A3B8" FontSize="13" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Grid.Column="1" Text="Şifremi unuttum?" TextColor="#FFD026" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" Padding="6,6">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSifremiUnuttum_Tapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <!-- Geniş Giriş Butonu -->
+                    <Button x:Name="btnGiris"
+                            Text="Giriş Yap"
+                            Style="{StaticResource BtnPrimary}"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="14"
+                            HeightRequest="52"
+                            HorizontalOptions="Fill"
+                            Clicked="btnGiris_Clicked" />
+                </VerticalStackLayout>
+
+                <ActivityIndicator x:Name="loadingIndicator"
+                                   IsRunning="False"
+                                   IsVisible="False"
+                                   Color="#FFD026"
+                                   HorizontalOptions="Center" />
+
+                <!-- Biyometrik Hızlı Giriş -->
+                <Border x:Name="biometricCard"
+                        BackgroundColor="Transparent"
+                        StrokeThickness="0"
+                        Padding="0"
+                        Margin="0,4,0,0"
+                        IsVisible="False">
+                    <Button x:Name="btnBiyometrik"
+                            Text="Parmak İzi / Yüz Tanıma ile Giriş"
+                            Style="{StaticResource BtnSecondary}"
+                            TextColor="#FFD026"
+                            BorderColor="#44FFD026"
+                            FontSize="14"
+                            HeightRequest="48"
+                            CornerRadius="14"
+                            HorizontalOptions="Fill"
+                            Clicked="btnBiyometrik_Clicked" />
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Alt Bilgi -->
+        <Label Grid.Row="2"
+               Text="AlpSoft ERP · Teknik Servis &amp; Ön Muhasebe"
+               TextColor="#475569"
+               FontSize="11"
+               HorizontalOptions="Center"
+               Margin="0,12,0,4" />
+    </Grid>
+</ContentPage>

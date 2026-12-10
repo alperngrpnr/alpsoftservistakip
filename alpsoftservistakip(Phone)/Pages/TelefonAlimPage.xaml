@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.TelefonAlimPage"
+             Title="Yeni Telefon Alımı">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <!-- Cihaz Bilgileri -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="CİHAZ BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Marka *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtMarka" Placeholder="Apple, Samsung" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Model *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtModel" Placeholder="iPhone 15 Pro" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="IMEI" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtImei" Placeholder="15 haneli IMEI" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+                        <Button Grid.Column="1" Text="Okut" Style="{StaticResource BtnSecondary}" Padding="14,0" Clicked="BtnImeiOkut_Clicked" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Hafıza" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtHafiza" Placeholder="256 GB" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Renk" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtRenk" Placeholder="Siyah" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Pil Sağlığı" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtPil" Placeholder="%92" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Kozmetik Durum" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtKozmetik" Placeholder="10/9 Temiz" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Alım & Fiyat Bilgileri -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ALIM &amp; SATICI BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Kaça Alındı (₺) *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtAlisFiyat" Placeholder="0" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Hedef Satış (₺)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtSatisFiyat" Placeholder="0" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Kimden Alındı (Ad Soyad) *" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtKimden" Placeholder="Satıcı Ad Soyad" PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Satıcı Telefonu" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtSaticiTel" Placeholder="05XX..." Keyboard="Telephone" PlaceholderColor="#64748B" TextColor="White" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Ne Zaman Alındı" Style="{StaticResource FieldLabel}" />
+                            <controls:GlassDatePicker x:Name="dpAlimTarihi" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Notlar" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtNotlar" Placeholder="Kutu, fatura, aksesuar vb." PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+
+                    <Border BackgroundColor="#0EFFFFFF" Stroke="#20FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="Alış Tutarını Kasaya Gider İşle" TextColor="White" FontSize="13" VerticalOptions="Center" />
+                            <Switch x:Name="swKasayaGider" Grid.Column="1" IsToggled="True" OnColor="#FFD026" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Fotoğraf -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="CİHAZ FOTOĞRAFI" Style="{StaticResource SectionTitle}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" Text="Kamera ile Çek" Style="{StaticResource BtnSecondary}" HeightRequest="42" Clicked="BtnKamera_Clicked" />
+                        <Button Grid.Column="1" Text="Galeriden Seç" Style="{StaticResource BtnSecondary}" HeightRequest="42" Clicked="BtnGaleri_Clicked" />
+                    </Grid>
+                    <Border x:Name="pnlFotoOnizleme" IsVisible="False" BackgroundColor="#0CFFFFFF" Stroke="#25FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="6">
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                            <Image x:Name="imgFoto" HeightRequest="180" Aspect="AspectFit" />
+                            <Button Grid.Row="1" Text="Fotoğrafı Kaldır" Style="{StaticResource BtnDanger}" HeightRequest="34" FontSize="12" Clicked="BtnFotoKaldir_Clicked" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Telefon Alımını Kaydet" Style="{StaticResource BtnPrimary}" HeightRequest="50" Margin="0,4,0,24" Clicked="BtnKaydet_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

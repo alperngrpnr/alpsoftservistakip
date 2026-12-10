@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.KategoriMarkaModelPage"
+             Title="Kategori, Marka &amp; Model">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14" RowSpacing="10">
+        <!-- Sekmeler -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Button x:Name="btnTabKat" Grid.Column="0" Text="Kategoriler" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" FontSize="12" CornerRadius="12" HeightRequest="38" Clicked="BtnTab_Clicked" CommandParameter="kat" />
+            <Button x:Name="btnTabMarka" Grid.Column="1" Text="Markalar" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="12" HeightRequest="38" Clicked="BtnTab_Clicked" CommandParameter="marka" />
+            <Button x:Name="btnTabModel" Grid.Column="2" Text="Modeller" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="12" HeightRequest="38" Clicked="BtnTab_Clicked" CommandParameter="model" />
+        </Grid>
+
+        <!-- Arama + Ekle -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                <Entry x:Name="txtAra" Placeholder="Ara..." PlaceholderColor="#64748B" TextColor="White" TextChanged="TxtAra_TextChanged" />
+            </Border>
+            <Button x:Name="btnEkle" Grid.Column="1" Text="+ Ekle" Style="{StaticResource BtnPrimary}" Padding="16,0" Clicked="BtnEkle_Clicked" />
+        </Grid>
+
+        <!-- Model sekmesinde Marka Filtresi -->
+        <Button x:Name="btnMarkaFiltre"
+                Grid.Row="2"
+                Text="Marka Filtresi: Tümü ▾"
+                Style="{StaticResource BtnSecondary}"
+                HeightRequest="38"
+                FontSize="12"
+                IsVisible="False"
+                Clicked="BtnMarkaFiltre_Clicked" />
+
+        <!-- Liste -->
+        <RefreshView Grid.Row="3" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvListe" SelectionMode="Single" SelectionChanged="CvListe_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Kayıt bulunamadı" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="14,12" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Baslik}" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="{Binding AltBilgi}" TextColor="#94A3B8" FontSize="11" IsVisible="{Binding HasAltBilgi}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="Sil ›" TextColor="#FCA5A5" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

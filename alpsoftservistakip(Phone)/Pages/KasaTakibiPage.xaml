@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.KasaTakibiPage"
+             Title="Günlük Kasa"
+             BackgroundColor="#060913">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="14,14,14,90" RowSpacing="10">
+        <!-- Hızlı Tarih Pill'leri -->
+        <ScrollView Grid.Row="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout Spacing="6">
+                <Button x:Name="btnBugun" Text="Bugün" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnHizliTarih_Clicked" CommandParameter="Bugun" />
+                <Button x:Name="btnDun" Text="Dün" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnHizliTarih_Clicked" CommandParameter="Dun" />
+                <Button x:Name="btnHafta" Text="Bu Hafta" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnHizliTarih_Clicked" CommandParameter="Hafta" />
+                <Button x:Name="btnAy" Text="Bu Ay" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnHizliTarih_Clicked" CommandParameter="Ay" />
+                <Button x:Name="btnTumu" Text="Tümü" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnHizliTarih_Clicked" CommandParameter="Tumu" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Aksiyonlar: Gelir / Gider / Senkronize / Döviz -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="6">
+            <Button Grid.Column="0" Text="+ Gelir" Style="{StaticResource BtnSuccess}" HeightRequest="38" Padding="6,0" FontSize="12" Clicked="BtnGelirEkle_Clicked" />
+            <Button Grid.Column="1" Text="- Gider" Style="{StaticResource BtnDanger}" HeightRequest="38" Padding="6,0" FontSize="12" Clicked="BtnGiderEkle_Clicked" />
+            <Button Grid.Column="2" Text="Eşitle" Style="{StaticResource BtnSecondary}" Padding="10,0" HeightRequest="38" FontSize="12" Clicked="BtnSenkronize_Clicked" />
+            <Button Grid.Column="3" Text="Döviz" Style="{StaticResource BtnSecondary}" Padding="10,0" HeightRequest="38" FontSize="12" Clicked="BtnDoviz_Clicked" />
+        </Grid>
+
+        <!-- Ana Özet Kartları -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Border Grid.Column="0" BackgroundColor="#121722" Stroke="#10B981" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="GELİR" TextColor="#94A3B8" FontSize="10" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                    <Label x:Name="lblGelir" Text="0,00 ₺" TextColor="#10B981" FontSize="13.5" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" BackgroundColor="#121722" Stroke="#EF4444" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="GİDER" TextColor="#94A3B8" FontSize="10" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                    <Label x:Name="lblGider" Text="0,00 ₺" TextColor="#EF4444" FontSize="13.5" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="2" BackgroundColor="#121722" Stroke="#FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="NET KASA" TextColor="#94A3B8" FontSize="10" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                    <Label x:Name="lblNetKasa" Text="0,00 ₺" TextColor="#FFD026" FontSize="13.5" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Nakit / Kart / Havale / Net Kar Kırılımı -->
+        <Border Grid.Row="3" BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,8">
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Nakit" TextColor="#64748B" FontSize="10" />
+                    <Label x:Name="lblNakit" Text="0 ₺" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Kart" TextColor="#64748B" FontSize="10" />
+                    <Label x:Name="lblKart" Text="0 ₺" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2">
+                    <Label Text="Havale" TextColor="#64748B" FontSize="10" />
+                    <Label x:Name="lblHavale" Text="0 ₺" TextColor="White" FontSize="11" FontAttributes="Bold" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="3">
+                    <Label Text="Net Kar" TextColor="#64748B" FontSize="10" />
+                    <Label x:Name="lblKar" Text="0 ₺" TextColor="#10B981" FontSize="11" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Hareketler -->
+        <RefreshView Grid.Row="4" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvHareketler" SelectionMode="Single" SelectionChanged="CvHareketler_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Seçili aralıkta kasa hareketi yok" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12" Margin="0,0,0,8">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding BaslikStr}" TextColor="White" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding TutarStr}" TextColor="{Binding TutarRenk}" FontSize="14" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Aciklama}" TextColor="#94A3B8" FontSize="12" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding OdemeTuru}" TextColor="#64748B" FontSize="11" HorizontalOptions="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        </Grid>
+
+        <controls:FloatingTabBar ActiveTab="kasa" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.CariListesiPage"
+             Title="Cari Hesaplar"
+             BackgroundColor="#0B0F17">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Border Grid.Column="0" BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,2">
+                <Entry x:Name="txtAra" Placeholder="Cari / bayi veya telefon ara..." PlaceholderColor="#64748B" TextColor="White" TextChanged="TxtAra_TextChanged" />
+            </Border>
+            <Button Grid.Column="1" Text="+ Cari" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" CornerRadius="10" Padding="14,0" Clicked="BtnCariEkle_Clicked" />
+        </Grid>
+
+        <Border Grid.Row="1" BackgroundColor="#121722" Stroke="#F59E0B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Toplam Cari Alacak" TextColor="#94A3B8" FontSize="13" VerticalOptions="Center" />
+                <Label x:Name="lblToplamAlacak" Grid.Column="1" Text="0,00 ₺" TextColor="#FFD026" FontSize="16" FontAttributes="Bold" />
+            </Grid>
+        </Border>
+
+        <RefreshView Grid.Row="2" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvCariler" SelectionMode="Single" SelectionChanged="CvCariler_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Cari hesap bulunamadı" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="14" Margin="0,0,0,8">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Baslik}" TextColor="White" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding BakiyeStr}" TextColor="{Binding BakiyeRenk}" FontSize="15" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Telefon}" TextColor="#94A3B8" FontSize="12" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding OdemeTarihiStr}" TextColor="#FBBF24" FontSize="11" FontAttributes="Bold" HorizontalOptions="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

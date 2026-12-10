@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.ToptanciDetayPage"
+             Title="Toptancı Detayı"
+             BackgroundColor="#0B0F17">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="14" RowSpacing="10">
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="lblFirma" Grid.Column="0" TextColor="White" FontSize="17" FontAttributes="Bold" />
+                    <Label x:Name="lblBorc" Grid.Column="1" TextColor="#EF4444" FontSize="17" FontAttributes="Bold" />
+                </Grid>
+                <Label x:Name="lblTelefon" TextColor="#94A3B8" FontSize="12" />
+                <Label x:Name="lblIban" TextColor="#CBD5E1" FontSize="12" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6" Margin="0,4,0,0">
+                    <Button Grid.Column="0" Text="Ara" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnAra_Clicked" />
+                    <Button Grid.Column="1" Text="IBAN" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnIban_Clicked" />
+                    <Button Grid.Column="2" Text="Sil" Style="{StaticResource BtnDanger}" HeightRequest="36" FontSize="12" Clicked="BtnToptanciSil_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="+ Parça Alımı" Style="{StaticResource BtnPrimary}" Clicked="BtnYeniAlim_Clicked" />
+            <Button Grid.Column="1" Text="Ödeme Yap" Style="{StaticResource BtnSuccess}" Clicked="BtnOdemeYap_Clicked" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvAlimlar" SelectionMode="Single" SelectionChanged="CvAlimlar_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Parça alımı kaydı yok" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,8">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding ParcaAdi}" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding TutarStr}" TextColor="#FFD026" FontSize="14" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding TarihStr}" TextColor="#94A3B8" FontSize="11" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding DurumStr}" TextColor="{Binding DurumRenk}" FontSize="11" FontAttributes="Bold" HorizontalOptions="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

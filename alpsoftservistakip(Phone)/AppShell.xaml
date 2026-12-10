@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="alpsoftservistakip_Phone_.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.TabBarIsVisible="False"
+    FlyoutWidth="285"
+    FlyoutBackgroundColor="#070B16"
+    BackgroundColor="#060913"
+    ForegroundColor="#FFD026"
+    TitleColor="White"
+    Shell.NavBarHasShadow="False">
+
+    <Shell.FlyoutContent>
+        <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#070B16">
+            <!-- Üst Logo & Başlık -->
+            <Border Grid.Row="0"
+                    Margin="14,18,14,10"
+                    BackgroundColor="#14FFFFFF"
+                    Stroke="#2AFFFFFF"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="14">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Grid.Column="0"
+                            BackgroundColor="#16FFFFFF"
+                            Stroke="#66FFD026"
+                            StrokeThickness="1.2"
+                            StrokeShape="RoundRectangle 14"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Padding="0"
+                            VerticalOptions="Center">
+                        <Image Source="alpsoft_logo.png" Aspect="AspectFill" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                        <HorizontalStackLayout Spacing="2">
+                            <Label Text="ALP" TextColor="White" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="SOFT " TextColor="#FFD026" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="ERP" TextColor="#CBD5E1" FontSize="16" />
+                        </HorizontalStackLayout>
+                        <Label Text="Teknik Servis &amp; Muhasebe" TextColor="#94A3B8" FontSize="11" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Kategorili Modül Listesi (Code-behind ile temiz ve sıkı oluşturulur) -->
+            <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout x:Name="flyoutMenuStack" Padding="14,4,14,12" Spacing="4" />
+            </ScrollView>
+
+            <!-- Alt Sürüm Bilgisi -->
+            <VerticalStackLayout Grid.Row="2" Padding="14,8,14,16" Spacing="4">
+                <BoxView HeightRequest="1" Color="#18FFFFFF" Margin="0,0,0,6" />
+                <Label x:Name="lblShellVersion" Text="AlpSoft ERP v2.13.1" TextColor="#64748B" FontSize="11" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutContent>
+
+    <TabBar x:Name="mainTabs" Title="Ana Panel">
+        <Tab Title="Ana Panel" Route="dashboard">
+            <ShellContent x:Name="dashboardContent" Route="dashboard_page" />
+        </Tab>
+        <Tab Title="Servisler" Route="servisler">
+            <ShellContent x:Name="servislerContent" Route="servisler_page" />
+        </Tab>
+        <Tab Title="Kasa" Route="kasa">
+            <ShellContent x:Name="kasaContent" Route="kasa_page" />
+        </Tab>
+        <Tab Title="Stok" Route="stok">
+            <ShellContent x:Name="stokContent" Route="stok_page" />
+        </Tab>
+        <Tab Title="Yönetim &amp; Profil" Route="profil">
+            <ShellContent x:Name="profilContent" Route="profil_page" />
+        </Tab>
+    </TabBar>
+
+</Shell>

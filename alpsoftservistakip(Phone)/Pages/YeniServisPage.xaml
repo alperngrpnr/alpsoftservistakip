@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.YeniServisPage"
+             Title="Yeni Servis Kaydı"
+             BackgroundColor="#0B0F17">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14" Spacing="14">
+
+            <!-- 0. DÜZENLEME MODU HIZLI AKSİYONLAR (Sadece mevcut kayıtta görünür) -->
+            <Border x:Name="pnlDuzenlemeAksiyonlari" IsVisible="False" Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                        <Button Grid.Column="0" Text="Ara" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnAra_Clicked" />
+                        <Button Grid.Column="1" Text="Takip Linki" Style="{StaticResource BtnSuccess}" HeightRequest="36" FontSize="12" Clicked="BtnTakipLinki_Clicked" />
+                        <Button Grid.Column="2" Text="Fiyat Onay" Style="{StaticResource BtnWarning}" HeightRequest="36" FontSize="12" Clicked="BtnFiyatOnay_Clicked" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                        <Button Grid.Column="0" Text="Dış Servise Taşı" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnDisServis_Clicked" />
+                        <Button Grid.Column="1" Text="Kaydı Sil" Style="{StaticResource BtnDanger}" HeightRequest="36" FontSize="12" Clicked="BtnSil_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 1. ÜST BİLGİ: SIRADAKİ NO, ŞUBE & KAYIT TARİHİ -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="lblServisNo" Grid.Column="0" Text="Sıradaki: SRV-..." TextColor="#FFD026" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label x:Name="lblKurBilgi" Grid.Column="1" Text="Kur: 38,50 ₺" TextColor="#94A3B8" FontSize="11" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckSube" Title="Şube Seçin" TextColor="White" TitleColor="#94A3B8" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <controls:GlassDatePicker x:Name="dpKayitTarihi" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <TimePicker x:Name="tpKayitSaati" TextColor="White" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. MÜŞTERİ & CARİ BİLGİLERİ -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                        <Label Grid.Column="0" Text="MÜŞTERİ BİLGİLERİ" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="Müşteri Ara" Style="{StaticResource BtnSecondary}" FontSize="11" HeightRequest="32" Padding="10,0" Clicked="BtnMusteriAra_Clicked" />
+                        <Button Grid.Column="2" Text="Bayi Seç" Style="{StaticResource BtnSecondary}" TextColor="#38BDF8" FontSize="11" HeightRequest="32" Padding="10,0" Clicked="BtnBayiSec_Clicked" />
+                    </Grid>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtMusteriAdi" Placeholder="Ad Soyad *" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtTelefon" Placeholder="Cep Telefonu *" Keyboard="Telephone" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtBayiAdi" Placeholder="Bayi / Cari Adı (Varsa)" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtEPosta" Placeholder="E-Posta (Opsiyonel)" Keyboard="Email" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtAdres" Placeholder="Adres (Opsiyonel)" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. CİHAZ BİLGİLERİ & DURUM BAYRAKLARI -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="CİHAZ BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckCihazTuru" Title="Cihaz Türü *" TextColor="White" TitleColor="#94A3B8">
+                            <controls:GlassPicker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Cep Telefonu</x:String>
+                                    <x:String>Tablet</x:String>
+                                    <x:String>Laptop / Bilgisayar</x:String>
+                                    <x:String>Akıllı Saat</x:String>
+                                    <x:String>Oyun Konsolu</x:String>
+                                    <x:String>Diğer</x:String>
+                                </x:Array>
+                            </controls:GlassPicker.ItemsSource>
+                        </controls:GlassPicker>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtMarka" Placeholder="Marka *" TextColor="White" PlaceholderColor="#64748B" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtModel" Placeholder="Model *" TextColor="White" PlaceholderColor="#64748B" />
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtImei" Placeholder="IMEI / Seri No" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+
+                    <!-- Fiziksel Durum -->
+                    <Label Text="Cihaz Durumu" TextColor="#94A3B8" FontSize="11" FontAttributes="Bold" Margin="0,4,0,0" />
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="2" ColumnSpacing="4">
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkYeni" Color="#FFD026" />
+                            <Label Text="Yeni" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkEski" Color="#FFD026" />
+                            <Label Text="Eski" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkTamirGormus" Color="#FFD026" />
+                            <Label Text="Tamir Görmüş" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Garanti & Yedekleme -->
+                    <Label Text="Garanti &amp; Yedekleme" TextColor="#94A3B8" FontSize="11" FontAttributes="Bold" Margin="0,2,0,0" />
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="2">
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkGarantili" Color="#10B981" />
+                            <Label Text="Garantili" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkGarantisiz" IsChecked="True" Color="#F59E0B" />
+                            <Label Text="Garantisiz" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkServisGarantili" Color="#3B82F6" />
+                            <Label Text="Servis Garantili" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <CheckBox x:Name="chkYedekleme" Color="#FFD026" />
+                            <Label Text="Yedekleme Yapılsın" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 4. SERVİS, ARIZA & TEKNİSYEN -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="SERVİS &amp; İŞLEM BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <controls:GlassPicker x:Name="pckServisDurumu" Title="Servis Durumu" TextColor="White" TitleColor="#94A3B8">
+                                <controls:GlassPicker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Bekliyor</x:String>
+                                        <x:String>İşlemde</x:String>
+                                        <x:String>Parça Bekliyor</x:String>
+                                        <x:String>Fiyat Teklifi Verildi</x:String>
+                                        <x:String>Fiyat Onayı Bekliyor</x:String>
+                                        <x:String>Tamamlandı</x:String>
+                                        <x:String>Teslim Edildi</x:String>
+                                        <x:String>İptal</x:String>
+                                    </x:Array>
+                                </controls:GlassPicker.ItemsSource>
+                            </controls:GlassPicker>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtTeknisyen" Placeholder="İlgili Teknisyen" TextColor="White" PlaceholderColor="#64748B" />
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="10,4">
+                        <Editor x:Name="txtAriza" Placeholder="Şikayet / Arıza Tanımı *" TextColor="White" PlaceholderColor="#64748B" HeightRequest="75" />
+                    </Border>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="10,4">
+                        <Editor x:Name="txtYapilanIslem" Placeholder="Yapılan İşlem (Opsiyonel)" TextColor="White" PlaceholderColor="#64748B" HeightRequest="65" />
+                    </Border>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="10,4">
+                        <Editor x:Name="txtEkBilgiler" Placeholder="Ek Notlar (Kilit Parolası, Birlikte Alınan Aksesuarlar vb.)" TextColor="White" PlaceholderColor="#64748B" HeightRequest="65" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 5. TOPTANCI & PARÇA MALİYETLERİ ($ USD) -->
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="TOPTANCI &amp; PARÇA MALİYETLERİ" Style="{StaticResource SectionTitle}" />
+                            <Label Text="Kullanılan parçaları ekleyin ($ USD)" TextColor="#64748B" FontSize="11" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,4" VerticalOptions="Center">
+                            <Label x:Name="lblParcaSayisi" Text="0 Parça" TextColor="#38BDF8" FontSize="11" FontAttributes="Bold" />
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckToptanci" Title="Toptancı Seçin" TextColor="White" TitleColor="#94A3B8" />
+                    </Border>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtParcaAdi" Placeholder="Parça Adı (örn. X200 Ekran, Batarya)" TextColor="White" PlaceholderColor="#64748B" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" WidthRequest="72">
+                            <Entry x:Name="txtParcaAdet" Text="1" Placeholder="Adet" Keyboard="Numeric" TextColor="White" PlaceholderColor="#64748B" HorizontalTextAlignment="Center" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtParcaFiyatUsd" Placeholder="Birim Fiyat ($)" Keyboard="Numeric" TextColor="#38BDF8" PlaceholderColor="#64748B" />
+                        </Border>
+                        <Button Grid.Column="2" Text="+ Parça Ekle" BackgroundColor="#2563EB" TextColor="White" FontAttributes="Bold" FontSize="12" CornerRadius="10" Padding="14,0" HeightRequest="44" Clicked="BtnParcaEkle_Clicked" />
+                    </Grid>
+
+                    <!-- Eklenen Parçalar Listesi -->
+                    <VerticalStackLayout x:Name="pnlParcaListesi" Spacing="6" />
+
+                    <!-- Maliyet & Net Kâr Özeti -->
+                    <Border BackgroundColor="#0A0E17" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="10,8">
+                        <Label x:Name="lblMaliyetOzet" Text="0 Parça: $0,00 (~0,00 ₺) | Net Kâr: 0,00 ₺" TextColor="#10B981" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 6. TAHMİNİ / İŞLEM ÜCRETİ -->
+            <Border BackgroundColor="#14FFFFFF" Stroke="#66FFD026" StrokeThickness="1.2" StrokeShape="RoundRectangle 16" Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="TAHMİNİ / İŞLEM ÜCRETİ (₺)" TextColor="#FFD026" FontSize="11" FontAttributes="Bold" CharacterSpacing="1.0" HorizontalOptions="Center" />
+                    <Border BackgroundColor="#0EFFFFFF" Stroke="#33FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12,4">
+                        <Entry x:Name="txtFiyat"
+                               Placeholder="0"
+                               Keyboard="Numeric"
+                               TextColor="#FFD026"
+                               PlaceholderColor="#64748B"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               TextChanged="TxtFiyat_TextChanged" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 7. ÖDEME TÜRÜ, KISMİ ÖDEME & VADE TARİHİ -->
+            <Border BackgroundColor="#14FFFFFF" Stroke="#44F59E0B" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="ÖDEME TÜRÜ" TextColor="#CBD5E1" FontSize="11" FontAttributes="Bold" CharacterSpacing="1.0" HorizontalOptions="Center" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckOdemeTuru" Title="Ödeme Türü" TextColor="White" TitleColor="#94A3B8" SelectedIndexChanged="PckOdemeTuru_SelectedIndexChanged">
+                            <controls:GlassPicker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Nakit</x:String>
+                                    <x:String>Kredi Kartı</x:String>
+                                    <x:String>Havale/EFT</x:String>
+                                    <x:String>Veresiye</x:String>
+                                    <x:String>Kısmi Ödeme</x:String>
+                                </x:Array>
+                            </controls:GlassPicker.ItemsSource>
+                        </controls:GlassPicker>
+                    </Border>
+
+                    <!-- Kısmi Ödeme Paneli -->
+                    <Border x:Name="pnlKismiOdeme" IsVisible="False" BackgroundColor="#0C1F1A" Stroke="#10B981" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="ŞİMDİ ÖDENEN TUTAR (₺)" TextColor="#10B981" FontSize="11" FontAttributes="Bold" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtOdenenTutar" Placeholder="0,00" Keyboard="Numeric" TextColor="White" PlaceholderColor="#64748B" TextChanged="TxtOdenenTutar_TextChanged" />
+                            </Border>
+
+                            <Label Text="PEŞİN ÖDEME YÖNTEMİ" TextColor="#94A3B8" FontSize="11" FontAttributes="Bold" Margin="0,2,0,0" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <controls:GlassPicker x:Name="pckPesinYontem" Title="Peşin Yöntem" TextColor="White">
+                                    <controls:GlassPicker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Nakit</x:String>
+                                            <x:String>Kredi Kartı</x:String>
+                                            <x:String>Havale/EFT</x:String>
+                                        </x:Array>
+                                    </controls:GlassPicker.ItemsSource>
+                                </controls:GlassPicker>
+                            </Border>
+
+                            <Label x:Name="lblKalanBorc" Text="Kalan Borç: 0,00 ₺" TextColor="#FFD026" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Son Ödeme (Vade) Tarihi Paneli -->
+                    <Border x:Name="pnlVade" IsVisible="False" BackgroundColor="#1F180D" Stroke="#D97706" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="SON ÖDEME (VADE) TARİHİ" TextColor="#F59E0B" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <controls:GlassDatePicker x:Name="dpVadeTarihi" DateSelected="DpVadeTarihi_DateSelected" />
+                            </Border>
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="+7 Gün" BackgroundColor="#2A2112" BorderColor="#D97706" BorderWidth="1" TextColor="#F59E0B" FontSize="11" FontAttributes="Bold" HeightRequest="34" CornerRadius="8" Clicked="BtnVadeEkle_Clicked" CommandParameter="7" />
+                                <Button Grid.Column="1" Text="+15 Gün" BackgroundColor="#2A2112" BorderColor="#D97706" BorderWidth="1" TextColor="#F59E0B" FontSize="11" FontAttributes="Bold" HeightRequest="34" CornerRadius="8" Clicked="BtnVadeEkle_Clicked" CommandParameter="15" />
+                                <Button Grid.Column="2" Text="+30 Gün" BackgroundColor="#2A2112" BorderColor="#D97706" BorderWidth="1" TextColor="#F59E0B" FontSize="11" FontAttributes="Bold" HeightRequest="34" CornerRadius="8" Clicked="BtnVadeEkle_Clicked" CommandParameter="30" />
+                            </Grid>
+                            <Label x:Name="lblVadeOzet" Text="7 gün sonra" TextColor="#F59E0B" FontSize="11" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator x:Name="loadingIndicator" IsRunning="False" IsVisible="False" Color="#FFD026" />
+
+            <Button x:Name="btnKaydet"
+                    Text="Servis Kaydını Oluştur"
+                    Style="{StaticResource BtnPrimary}"
+                    HeightRequest="52"
+                    FontSize="15"
+                    Margin="0,4,0,28"
+                    Clicked="BtnKaydet_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

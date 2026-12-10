@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.ServisDetayPage"
+             Title="Servis Detayı"
+             BackgroundColor="#0B0F17">
+
+    <Grid>
+        <ActivityIndicator x:Name="loadingIndicator" IsRunning="False" IsVisible="False" Color="#FFD026" HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <ScrollView x:Name="contentLayout" IsVisible="False">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Müşteri & Hızlı İletişim Kartı -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label x:Name="lblKayitNo" Text="SRV-000000" TextColor="#FFD026" FontSize="11" FontAttributes="Bold" />
+                                <Label x:Name="lblMusteri" TextColor="White" FontSize="18" FontAttributes="Bold" />
+                                <Label x:Name="lblBayi" TextColor="#94A3B8" FontSize="12" IsVisible="False" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="10,4" VerticalOptions="Start">
+                                <Label x:Name="lblTarih" TextColor="#CBD5E1" FontSize="11" />
+                            </Border>
+                        </Grid>
+
+                        <Label x:Name="lblTelefon" TextColor="#CBD5E1" FontSize="13" />
+
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6" Margin="0,4,0,0">
+                            <Button Grid.Column="0" Text="Ara" Style="{StaticResource BtnSecondary}" HeightRequest="38" Padding="4,0" FontSize="12" Clicked="BtnAra_Clicked" />
+                            <Button Grid.Column="1" Text="Fiş" Style="{StaticResource BtnPrimary}" HeightRequest="38" Padding="4,0" FontSize="12" Clicked="BtnFisOnizle_Clicked" />
+                            <Button Grid.Column="2" Text="Takip" Style="{StaticResource BtnSuccess}" HeightRequest="38" Padding="4,0" FontSize="12" Clicked="BtnWhatsAppTakip_Clicked" />
+                            <Button Grid.Column="3" Text="Onay" Style="{StaticResource BtnWarning}" HeightRequest="38" Padding="4,0" FontSize="12" Clicked="BtnFiyatOnay_Clicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Cihaz & Arıza Kartı -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="CİHAZ &amp; ARIZA BİLGİLERİ" Style="{StaticResource SectionTitle}" />
+                        <Label x:Name="lblMarkaModel" TextColor="White" FontSize="15" FontAttributes="Bold" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label x:Name="lblImei" Grid.Column="0" TextColor="#94A3B8" FontSize="12" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="Kopyala" BackgroundColor="#1E293B" TextColor="#FFD026" FontSize="11" HeightRequest="30" Padding="10,0" CornerRadius="6" Clicked="BtnImeiKopyala_Clicked" />
+                        </Grid>
+                        <Label x:Name="lblAriza" TextColor="#E2E8F0" FontSize="13" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Durum, İşlem & Ödeme Düzenleme -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="SERVİS DURUMU &amp; ÖDEME" Style="{StaticResource SectionTitle}" />
+
+                        <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <Picker x:Name="pckDurum" Title="Servis Durumu" TextColor="White" TitleColor="#94A3B8">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Bekliyor</x:String>
+                                        <x:String>İşlemde</x:String>
+                                        <x:String>Fiyat Onayı Bekliyor</x:String>
+                                        <x:String>Tamamlandı</x:String>
+                                        <x:String>Teslim Edildi</x:String>
+                                        <x:String>İptal</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+
+                        <Border Style="{StaticResource InputBorder}" Padding="10,4" StrokeShape="RoundRectangle 16">
+                            <Editor x:Name="txtYapilanIslem" Placeholder="Yapılan işlem açıklaması..." PlaceholderColor="#64748B" TextColor="White" HeightRequest="70" />
+                        </Border>
+
+                        <Border Style="{StaticResource InputBorder}" Padding="10,4" StrokeShape="RoundRectangle 16">
+                            <Editor x:Name="txtEkBilgi" Placeholder="Ek notlar..." PlaceholderColor="#64748B" TextColor="White" HeightRequest="60" />
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtFiyat" Placeholder="Ücret (₺)" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="#FFD026" FontAttributes="Bold" />
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Picker x:Name="pckOdemeTuru" Title="Ödeme Türü" TextColor="White" TitleColor="#94A3B8" SelectedIndexChanged="PckOdemeTuru_SelectedIndexChanged">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Nakit</x:String>
+                                            <x:String>Kredi Kartı</x:String>
+                                            <x:String>Havale / EFT</x:String>
+                                            <x:String>Veresiye</x:String>
+                                            <x:String>Kısmi Ödeme</x:String>
+                                            <x:String>Cari</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+                            </Border>
+                        </Grid>
+
+                        <Border x:Name="pnlKismi" IsVisible="False" Style="{StaticResource InputBorder}" Stroke="#10B981" StrokeShape="RoundRectangle 16">
+                            <Entry x:Name="txtOdenenTutar" Placeholder="Ödenen Tutar (₺)" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                        </Border>
+
+                        <Button x:Name="btnGuncelle" Text="💾 Değişiklikleri Kaydet" Style="{StaticResource BtnPrimary}" Clicked="BtnGuncelle_Clicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Ek İşlemler (Şube Değiştir, Dış Servis, Sil) -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="🏢 Şube Değiştir" Style="{StaticResource BtnSecondary}" Clicked="BtnSubeDegistir_Clicked" />
+                    <Button Grid.Column="1" Text="🚚 Dış Servise Taşı" Style="{StaticResource BtnSecondary}" Clicked="BtnDisServis_Clicked" />
+                </Grid>
+
+                <Button Text="🗑️ Servis Kaydını Sil" Style="{StaticResource BtnDanger}" Margin="0,0,0,20" Clicked="BtnSil_Clicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

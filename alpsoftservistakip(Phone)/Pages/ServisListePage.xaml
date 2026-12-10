@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.ServisListePage"
+             Title="Servisler"
+             BackgroundColor="#060913">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="14,14,14,90" RowSpacing="10">
+        <!-- Üst Arama + Yeni Kayıt -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                <Entry x:Name="searchBar" Placeholder="Müşteri, telefon, marka, IMEI ara..." PlaceholderColor="#64748B" TextColor="White" TextChanged="SearchBar_TextChanged" />
+            </Border>
+            <Button Grid.Column="1" Text="+ Yeni" Style="{StaticResource BtnPrimary}" Padding="14,0" Clicked="BtnYeni_Clicked" />
+        </Grid>
+
+        <!-- Durum Filtreleri -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="btnTum" Text="Tümü" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnDurumFiltre_Clicked" CommandParameter="Tümü" />
+                <Button x:Name="btnBekliyor" Text="Bekliyor" BackgroundColor="#121722" TextColor="#F59E0B" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnDurumFiltre_Clicked" CommandParameter="Bekliyor" />
+                <Button x:Name="btnIslemde" Text="İşlemde" BackgroundColor="#121722" TextColor="#3B82F6" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnDurumFiltre_Clicked" CommandParameter="İşlemde" />
+                <Button x:Name="btnTamamlandi" Text="Tamamlandı" BackgroundColor="#121722" TextColor="#10B981" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnDurumFiltre_Clicked" CommandParameter="Tamamlandı" />
+                <Button x:Name="btnTeslim" Text="Teslim Edildi" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="12" CornerRadius="16" HeightRequest="34" Padding="14,0" Clicked="BtnDurumFiltre_Clicked" CommandParameter="Teslim Edildi" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator Grid.Row="2" x:Name="loadingIndicator" IsRunning="False" IsVisible="False" Color="#FFD026" HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <RefreshView Grid.Row="2" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvServisler" SelectionMode="Single" SelectionChanged="CvServisler_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Kayıtlı servis bulunamadı" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="14" Margin="0,0,0,8">
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding IsimSoyisim}" TextColor="White" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#1E293B" StrokeThickness="0" StrokeShape="RoundRectangle 8" Padding="8,3">
+                                    <Label Text="{Binding ServisDurumu}" TextColor="{Binding DurumRenk}" FontSize="11" FontAttributes="Bold" />
+                                </Border>
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding OzetBilgi}" TextColor="#CBD5E1" FontSize="13" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding FiyatBilgisi, StringFormat='{0} ₺'}" TextColor="#FFD026" FontSize="13" FontAttributes="Bold" HorizontalOptions="End" />
+                                <Label Grid.Row="2" Grid.Column="0" Text="{Binding CepTelefonu}" TextColor="#94A3B8" FontSize="12" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding KayitTarihiStr}" TextColor="#64748B" FontSize="11" HorizontalOptions="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        </Grid>
+
+        <controls:FloatingTabBar ActiveTab="servisler" />
+    </Grid>
+</ContentPage>

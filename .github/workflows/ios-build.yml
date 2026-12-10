@@ -1,0 +1,99 @@
+name: AlpSoft ERP iOS Build & App Store
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'alpsoftservistakip(Phone)/**'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Show Xcode & install .NET MAUI iOS workload
+        run: |
+          xcodebuild -version
+          dotnet workload install maui-ios
+
+      - name: Build iOS Simulator Verification (No Apple Certs Needed Yet)
+        if: ${{ secrets.APPLE_P12_BASE64 == '' || secrets.APPLE_PROVISIONING_PROFILE_BASE64 == '' }}
+        run: |
+          dotnet build "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
+            -f net10.0-ios \
+            -c Release \
+            -p:RuntimeIdentifier=iossimulator-arm64
+
+      - name: Upload iOS Simulator Build Artifact
+        if: ${{ secrets.APPLE_P12_BASE64 == '' || secrets.APPLE_PROVISIONING_PROFILE_BASE64 == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlpSoftERP-iOS-Simulator-Build
+          path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/iossimulator-arm64/*.app
+
+      - name: Install Apple Certificate & Provisioning Profile
+        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        env:
+          APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+          KEYCHAIN_PASS: ${{ github.run_id }}
+        run: |
+          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          CERT_PATH=$RUNNER_TEMP/dist.p12
+          PP_PATH=$RUNNER_TEMP/profile.mobileprovision
+
+          echo -n "$APPLE_P12_BASE64" | base64 --decode -o "$CERT_PATH"
+          echo -n "$APPLE_PROVISIONING_PROFILE_BASE64" | base64 --decode -o "$PP_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$APPLE_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          UUID=$(security cms -D -i "$PP_PATH" | /usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin)
+          cp "$PP_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROVISION_UUID=$UUID" >> "$GITHUB_ENV"
+
+      - name: Build Signed iOS IPA for App Store
+        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        run: |
+          dotnet publish "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
+            -f net10.0-ios \
+            -c Release \
+            -p:ArchiveOnBuild=true \
+            -p:RuntimeIdentifier=ios-arm64 \
+            -p:CodesignKey="Apple Distribution" \
+            -p:CodesignProvision="${{ env.PROVISION_UUID }}"
+
+      - name: Upload Signed IPA Artifact
+        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlpSoftERP-iOS-Signed-IPA
+          path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/publish/*.ipa
+
+      - name: Upload IPA to App Store Connect / TestFlight
+        if: ${{ secrets.APPSTORE_ISSUER_ID != '' && secrets.APPSTORE_KEY_ID != '' && secrets.APPSTORE_KEY_P8 != '' }}
+        env:
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: |
+          mkdir -p "$HOME/.private_keys"
+          echo "$APPSTORE_KEY_P8" > "$HOME/.private_keys/AuthKey_${APPSTORE_KEY_ID}.p8"
+          IPA_FILE=$(find "alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/publish" -name "*.ipa" | head -n 1)
+          xcrun altool --upload-app --type ios -f "$IPA_FILE" --apiKey "$APPSTORE_KEY_ID" --apiIssuer "$APPSTORE_ISSUER_ID"

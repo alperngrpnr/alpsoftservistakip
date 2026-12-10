@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.ProfilPage"
+             Title="Yönetim &amp; Profil">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,16,16,96" Spacing="14">
+
+            <!-- Cam Profil Kartı -->
+            <Border BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="18">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Fill">
+                    <Border BackgroundColor="#16FFFFFF" Stroke="#66FFD026" StrokeThickness="1.2" StrokeShape="RoundRectangle 36" WidthRequest="72" HeightRequest="72" HorizontalOptions="Center" Padding="0">
+                        <Image Source="alpsoft_logo.png" Aspect="AspectFill" />
+                    </Border>
+                    <Label x:Name="lblKullaniciAdi" Text="Ad Soyad" TextColor="White" FontSize="19" FontAttributes="Bold" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    <Label x:Name="lblSirketAdi" Text="Şirket" TextColor="#FFD026" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    <Label x:Name="lblEmail" Text="Email" TextColor="#94A3B8" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Yönetim Modülleri -->
+            <Label Text="YÖNETİM &amp; İLETİŞİM" Style="{StaticResource SectionTitle}" />
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="8" ColumnSpacing="8">
+                <Button Grid.Row="0" Grid.Column="0" Text="Şube Yönetimi" Style="{StaticResource BtnSecondary}" Clicked="BtnSubeYonetimi_Clicked" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Toplu Mesaj" Style="{StaticResource BtnSecondary}" Clicked="BtnTopluMesaj_Clicked" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Personel Yönetimi" Style="{StaticResource BtnSecondary}" Clicked="BtnPersonel_Clicked" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Gün Sonu Özeti" Style="{StaticResource BtnSuccess}" Clicked="BtnGunSonu_Clicked" />
+                <Button Grid.Row="2" Grid.ColumnSpan="2" Text="Firma &amp; SMS Ayarları" Style="{StaticResource BtnSecondary}" Clicked="BtnAyarlar_Clicked" />
+            </Grid>
+
+            <!-- Dil Seçeneği -->
+            <Label Text="DİL SEÇENEĞİ / LANGUAGE" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
+            <Border BackgroundColor="#14FFFFFF" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="10">
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Button x:Name="btnLangTr" Grid.Row="0" Grid.Column="0" Text="🇹🇷 Türkçe" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="38" CommandParameter="tr" Clicked="BtnLang_Clicked" />
+                    <Button x:Name="btnLangEn" Grid.Row="0" Grid.Column="1" Text="🇬🇧 English" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="38" CommandParameter="en" Clicked="BtnLang_Clicked" />
+                    <Button x:Name="btnLangDe" Grid.Row="0" Grid.Column="2" Text="🇩🇪 Deutsch" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="38" CommandParameter="de" Clicked="BtnLang_Clicked" />
+                    <Button x:Name="btnLangSq" Grid.Row="1" Grid.Column="0" Text="🇦🇱 Shqip" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="38" CommandParameter="sq" Clicked="BtnLang_Clicked" />
+                    <Button x:Name="btnLangPl" Grid.Row="1" Grid.Column="1" Text="🇵🇱 Polski" FontSize="12" FontAttributes="Bold" CornerRadius="10" HeightRequest="38" CommandParameter="pl" Clicked="BtnLang_Clicked" />
+                </Grid>
+            </Border>
+
+            <!-- Güvenlik & Güncelleme -->
+            <Label Text="GÜVENLİK &amp; GÜNCELLEME" Style="{StaticResource SectionTitle}" Margin="0,4,0,0" />
+            <Border BackgroundColor="#14FFFFFF" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Label Grid.Column="0" Text="Parmak İzi / Yüz Tanıma ile Giriş" TextColor="White" FontSize="14" VerticalOptions="Center" />
+                    <Switch x:Name="swBiometric" Grid.Column="1" Toggled="SwBiometric_Toggled" OnColor="#FFD026" />
+                </Grid>
+            </Border>
+
+            <Button x:Name="btnGuncelleme" Text="Güncellemeleri Denetle" Style="{StaticResource BtnPrimary}" Clicked="BtnGuncelleme_Clicked" />
+            <Button Text="Hesap ve Veri Silme Talebi" Style="{StaticResource BtnSecondary}" Clicked="BtnHesapSil_Clicked" />
+            <Label x:Name="lblSurum" Text="Sürüm: v2.13.1" TextColor="#64748B" FontSize="11" HorizontalOptions="Center" />
+
+            <!-- Çıkış -->
+            <Button Text="Oturumu Kapat" Style="{StaticResource BtnDanger}" Margin="0,10,0,24" Clicked="BtnCikis_Clicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:FloatingTabBar ActiveTab="profil" />
+    </Grid>
+</ContentPage>

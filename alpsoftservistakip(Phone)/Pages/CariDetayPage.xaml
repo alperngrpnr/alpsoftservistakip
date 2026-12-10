@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="alpsoftservistakip_Phone_.Pages.CariDetayPage"
+             Title="Cari Detay"
+             BackgroundColor="#0B0F17">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14" RowSpacing="10">
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6">
+                <Label x:Name="lblBaslik" Grid.Row="0" Grid.Column="0" TextColor="White" FontSize="16" FontAttributes="Bold" />
+                <Label x:Name="lblBakiye" Grid.Row="0" Grid.Column="1" TextColor="#FFD026" FontSize="17" FontAttributes="Bold" />
+                <Label x:Name="lblTelefon" Grid.Row="1" Grid.Column="0" TextColor="#94A3B8" FontSize="12" />
+                <Label x:Name="lblOdemeTarihi" Grid.Row="1" Grid.Column="1" TextColor="#FBBF24" FontSize="11.5" FontAttributes="Bold" HorizontalOptions="End" />
+                <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*" ColumnSpacing="6" Margin="0,4,0,0">
+                    <Button Grid.Column="0" Text="Ara" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnAra_Clicked" />
+                    <Button Grid.Column="1" Text="Ekstre" Style="{StaticResource BtnSuccess}" HeightRequest="36" FontSize="12" Clicked="BtnWhatsAppEkstre_Clicked" />
+                    <Button Grid.Column="2" Text="İşlemler" Style="{StaticResource BtnSecondary}" HeightRequest="36" FontSize="12" Clicked="BtnIslemler_Clicked" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="+ Tahsilat Al" Style="{StaticResource BtnSuccess}" Clicked="BtnTahsilatAl_Clicked" />
+            <Button Grid.Column="1" Text="+ Borç Ekle" Style="{StaticResource BtnWarning}" Clicked="BtnBorcEkle_Clicked" />
+        </Grid>
+
+        <!-- Hızlı Tarih Filtresi -->
+        <ScrollView Grid.Row="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout Spacing="6">
+                <Button x:Name="btnTumu" Text="Tümü" BackgroundColor="#FFD026" TextColor="#0B0F17" FontAttributes="Bold" FontSize="11" CornerRadius="14" HeightRequest="30" Padding="12,0" Clicked="BtnFiltre_Clicked" CommandParameter="Tumu" />
+                <Button x:Name="btnBugun" Text="Bugün" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="11" CornerRadius="14" HeightRequest="30" Padding="12,0" Clicked="BtnFiltre_Clicked" CommandParameter="Bugun" />
+                <Button x:Name="btnHafta" Text="Bu Hafta" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="11" CornerRadius="14" HeightRequest="30" Padding="12,0" Clicked="BtnFiltre_Clicked" CommandParameter="Hafta" />
+                <Button x:Name="btnAy" Text="Bu Ay" BackgroundColor="#121722" TextColor="#94A3B8" FontAttributes="Bold" FontSize="11" CornerRadius="14" HeightRequest="30" Padding="12,0" Clicked="BtnFiltre_Clicked" CommandParameter="Ay" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <RefreshView Grid.Row="3" x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+            <CollectionView x:Name="cvHareketler" SelectionMode="Single" SelectionChanged="CvHareketler_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Cari hareket bulunamadı" TextColor="#94A3B8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14" Margin="0,0,0,8">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding IslemTipi}" TextColor="{Binding TipRenk}" FontSize="13" FontAttributes="Bold" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding TutarStr}" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="{Binding Aciklama}" TextColor="#94A3B8" FontSize="12" LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding TarihStr}" TextColor="#64748B" FontSize="11" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

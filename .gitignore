@@ -1,5 +1,10 @@
 .vs/
 [Bb]in/
-[Ob]j/
+[Oo]bj/
 *.user
 *.suo
+*.keystore
+*.jks
+*.apk
+*.aab
+PlayStoreUpload/

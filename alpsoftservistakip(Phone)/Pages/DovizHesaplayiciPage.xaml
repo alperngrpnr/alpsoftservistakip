@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.DovizHesaplayiciPage"
+             Title="Döviz Hesaplayıcı">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- TCMB Canlı Kur Kartları -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border Grid.Column="0" BackgroundColor="#14FFFFFF" Stroke="#55FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="USD / TRY" TextColor="#FFD026" FontSize="11" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblUsdSatis" Text="38,50 ₺" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                        <Label x:Name="lblUsdAlis" Text="Alış: 38,20 ₺" TextColor="#94A3B8" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="#14FFFFFF" Stroke="#5538BDF8" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="EUR / TRY" TextColor="#38BDF8" FontSize="11" FontAttributes="Bold" CharacterSpacing="0.8" />
+                        <Label x:Name="lblEurSatis" Text="41,60 ₺" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                        <Label x:Name="lblEurAlis" Text="Alış: 41,30 ₺" TextColor="#94A3B8" FontSize="11" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Label x:Name="lblDurum" Grid.Column="0" Text="TCMB kurları yükleniyor..." TextColor="#94A3B8" FontSize="11" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Kurları Yenile" Style="{StaticResource BtnSecondary}" HeightRequest="34" FontSize="11" Padding="12,0" Clicked="BtnYenile_Clicked" />
+            </Grid>
+
+            <!-- Çevirici Kartı -->
+            <Border BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="DÖVİZ ÇEVİRİCİ" Style="{StaticResource SectionTitle}" />
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckYon" Title="Çeviri Yönü" TextColor="White" SelectedIndexChanged="PckYon_SelectedIndexChanged">
+                            <controls:GlassPicker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>USD → TL (Satış)</x:String>
+                                    <x:String>TL → USD (Satış)</x:String>
+                                    <x:String>EUR → TL (Satış)</x:String>
+                                    <x:String>TL → EUR (Satış)</x:String>
+                                </x:Array>
+                            </controls:GlassPicker.ItemsSource>
+                        </controls:GlassPicker>
+                    </Border>
+
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="14,4">
+                        <Entry x:Name="txtTutar"
+                               Text="100"
+                               Placeholder="Tutar girin..."
+                               PlaceholderColor="#64748B"
+                               TextColor="#FFD026"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               Keyboard="Numeric"
+                               HorizontalTextAlignment="Center"
+                               TextChanged="TxtTutar_TextChanged" />
+                    </Border>
+
+                    <!-- Hızlı Tutarlar -->
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                        <Button Grid.Column="0" Text="10" Style="{StaticResource BtnSecondary}" HeightRequest="34" FontSize="12" Clicked="BtnHizliTutar_Clicked" CommandParameter="10" />
+                        <Button Grid.Column="1" Text="50" Style="{StaticResource BtnSecondary}" HeightRequest="34" FontSize="12" Clicked="BtnHizliTutar_Clicked" CommandParameter="50" />
+                        <Button Grid.Column="2" Text="100" Style="{StaticResource BtnSecondary}" HeightRequest="34" FontSize="12" Clicked="BtnHizliTutar_Clicked" CommandParameter="100" />
+                        <Button Grid.Column="3" Text="500" Style="{StaticResource BtnSecondary}" HeightRequest="34" FontSize="12" Clicked="BtnHizliTutar_Clicked" CommandParameter="500" />
+                    </Grid>
+
+                    <!-- Sonuç -->
+                    <Border BackgroundColor="#2010B981" Stroke="#5510B981" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="14">
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="HESAPLANAN TUTAR" TextColor="#94A3B8" FontSize="10" FontAttributes="Bold" HorizontalOptions="Center" />
+                            <Label x:Name="lblSonuc" Text="3.850,00 ₺" TextColor="#34D399" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Button Text="Sonucu Kopyala" Style="{StaticResource BtnPrimary}" Clicked="BtnKopyala_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
