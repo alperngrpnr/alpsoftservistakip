@@ -7,7 +7,7 @@
              BackgroundColor="#060913">
 
     <Grid>
-        <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14,14,14,90" RowSpacing="10">
+        <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="14,14,14,108" RowSpacing="10">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
             <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
                 <Entry x:Name="txtAra" Placeholder="Ürün adı, barkod veya marka ara..." PlaceholderColor="#64748B" TextColor="White" TextChanged="TxtAra_TextChanged" />

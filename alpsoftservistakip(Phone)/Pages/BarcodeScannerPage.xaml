@@ -8,32 +8,50 @@
 
     <Grid>
         <zxing:CameraBarcodeReaderView x:Name="barcodeReader"
-                                       IsDetecting="True"
+                                       CameraLocation="Rear"
+                                       IsDetecting="False"
                                        BarcodesDetected="BarcodeReader_BarcodesDetected" />
 
+        <!-- Üst Bilgi Barı (Safe Area uyumlu) -->
+        <Border VerticalOptions="Start"
+                Margin="20,54,20,0"
+                BackgroundColor="#D90D1424"
+                Stroke="#33FFFFFF"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="14,10"
+                InputTransparent="True">
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="#FFD026" VerticalOptions="Center" />
+                <Label x:Name="lblKameraDurum" Text="Kamera hazırlanıyor..." TextColor="White" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
         <!-- Hedef Çerçeve -->
-        <Border WidthRequest="260"
-                HeightRequest="160"
+        <Border WidthRequest="268"
+                HeightRequest="168"
                 Stroke="#FFD026"
-                StrokeThickness="2"
-                StrokeShape="RoundRectangle 18"
+                StrokeThickness="2.2"
+                StrokeShape="RoundRectangle 20"
                 BackgroundColor="Transparent"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
                 InputTransparent="True" />
 
+        <!-- Alt Kontroller -->
         <Border VerticalOptions="End"
-                Margin="20,0,20,28"
-                BackgroundColor="#D90D1424"
+                Margin="18,0,18,34"
+                BackgroundColor="#E60D1424"
                 Stroke="#33FFFFFF"
                 StrokeThickness="1"
-                StrokeShape="RoundRectangle 18"
+                StrokeShape="RoundRectangle 20"
                 Padding="16">
-            <VerticalStackLayout Spacing="10">
-                <Label Text="Barkodu sarı çerçevenin içine hizalayın" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" />
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                    <Button Grid.Column="0" Text="Flaş" Style="{StaticResource BtnSecondary}" Clicked="BtnFlash_Clicked" />
-                    <Button Grid.Column="1" Text="Kapat" Style="{StaticResource BtnDanger}" Clicked="BtnKapat_Clicked" />
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Barkod veya QR kodu sarı çerçevenin içine hizalayın" TextColor="#E2E8F0" FontSize="12.5" FontAttributes="Bold" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button x:Name="btnFlash" Grid.Column="0" Text="Flaş" Style="{StaticResource BtnSecondary}" Clicked="BtnFlash_Clicked" />
+                    <Button Grid.Column="1" Text="Elle Gir" Style="{StaticResource BtnPrimary}" Clicked="BtnManuel_Clicked" />
+                    <Button Grid.Column="2" Text="Kapat" Style="{StaticResource BtnDanger}" Clicked="BtnKapat_Clicked" />
                 </Grid>
             </VerticalStackLayout>
         </Border>

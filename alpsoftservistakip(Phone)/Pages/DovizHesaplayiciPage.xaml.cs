@@ -1,4 +1,5 @@
 using System.Globalization;
+using alpsoftservistakip_Phone_.Controls;
 using alpsoftservistakip_Phone_.Services;
 
 namespace alpsoftservistakip_Phone_.Pages;
@@ -6,6 +7,7 @@ namespace alpsoftservistakip_Phone_.Pages;
 public partial class DovizHesaplayiciPage : ContentPage
 {
     private DovizKurlari _kurlar = new();
+    private bool _yukleniyor;
 
     public DovizHesaplayiciPage()
     {
@@ -21,15 +23,25 @@ public partial class DovizHesaplayiciPage : ContentPage
 
     private async Task YukleAsync(bool zorla)
     {
-        _kurlar = await DovizKuruService.GetGuncelKurlarAsync(zorla);
-        lblUsdSatis.Text = $"{_kurlar.UsdSatis:N2} ₺";
-        lblUsdAlis.Text = $"Alış: {_kurlar.UsdAlis:N2} ₺";
-        lblEurSatis.Text = $"{_kurlar.EurSatis:N2} ₺";
-        lblEurAlis.Text = $"Alış: {_kurlar.EurAlis:N2} ₺";
-        lblDurum.Text = _kurlar.CanliVeri
-            ? $"TCMB Canlı Kur · {_kurlar.GuncellemeZamani:HH:mm}"
-            : "TCMB bağlantısı yok (varsayılan kur)";
-        Hesapla();
+        if (_yukleniyor) return;
+        _yukleniyor = true;
+        try
+        {
+            lblDurum.Text = LocalizationService.T("Canlı kurlar güncelleniyor...");
+            _kurlar = await DovizKuruService.GetGuncelKurlarAsync(zorla);
+            lblUsdSatis.Text = $"{_kurlar.UsdSatis:N2} ₺";
+            lblUsdAlis.Text = $"{LocalizationService.T("Alış:")} {_kurlar.UsdAlis:N2} ₺";
+            lblEurSatis.Text = $"{_kurlar.EurSatis:N2} ₺";
+            lblEurAlis.Text = $"{LocalizationService.T("Alış:")} {_kurlar.EurAlis:N2} ₺";
+            lblDurum.Text = _kurlar.CanliVeri
+                ? $"{LocalizationService.T(_kurlar.Kaynak)} · {_kurlar.GuncellemeZamani:HH:mm:ss}"
+                : LocalizationService.T("İnternet bağlantısı yok (son kur)");
+            Hesapla();
+        }
+        finally
+        {
+            _yukleniyor = false;
+        }
     }
 
     private void Hesapla()
@@ -38,7 +50,7 @@ public partial class DovizHesaplayiciPage : ContentPage
         if (!decimal.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out var tutar))
             tutar = 0;
 
-        int idx = pckYon.SelectedIndex;
+        int idx = pckYon.SelectedIndex >= 0 ? pckYon.SelectedIndex : 0;
         string sonucStr = idx switch
         {
             0 => $"{(tutar * _kurlar.UsdSatis):N2} ₺",
@@ -50,7 +62,21 @@ public partial class DovizHesaplayiciPage : ContentPage
         lblSonuc.Text = sonucStr;
     }
 
-    private async void BtnYenile_Clicked(object? sender, EventArgs e) => await YukleAsync(true);
+    private async void BtnYenile_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is Button btn) btn.IsEnabled = false;
+        try
+        {
+            await YukleAsync(true);
+            if (!_kurlar.CanliVeri)
+                await GlassModal.AlertAsync(this, "Bağlantı Uyarısı", "Canlı kur sunucusuna ulaşılamadı. İnternet bağlantınızı kontrol edin.", "Tamam");
+        }
+        finally
+        {
+            if (sender is Button b) b.IsEnabled = true;
+        }
+    }
+
     private void PckYon_SelectedIndexChanged(object? sender, EventArgs e) => Hesapla();
     private void TxtTutar_TextChanged(object? sender, TextChangedEventArgs e) => Hesapla();
 

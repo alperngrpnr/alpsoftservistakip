@@ -14,7 +14,7 @@
 
     <Grid>
         <ScrollView>
-            <VerticalStackLayout Padding="16,16,16,96" Spacing="16">
+            <VerticalStackLayout Padding="16,16,16,108" Spacing="16">
 
             <!-- Üst Karşılama & Şube Seçici -->
             <Border BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16">

@@ -6,7 +6,7 @@
              BackgroundColor="#0B0F17">
 
     <Grid RowDefinitions="Auto,Auto,*" Padding="14" RowSpacing="10">
-        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18">
             <VerticalStackLayout Spacing="8">
                 <Label Text="SMS ŞABLONU ({AD} ile müşteri adı eklenir)" Style="{StaticResource SectionTitle}" />
                 <Border Style="{StaticResource InputBorder}" Padding="8,4" StrokeShape="RoundRectangle 16">

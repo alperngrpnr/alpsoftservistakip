@@ -56,13 +56,15 @@ public static class GlassModal
             Stroke = new SolidColorBrush(Color.FromArgb("#30FFFFFF")),
             StrokeThickness = 1,
             StrokeShape = new RoundRectangle { CornerRadius = 12 },
-            Padding = new Thickness(12, 4),
+            Padding = new Thickness(14, 6),
+            MinimumHeightRequest = 46,
             Content = entry
         };
 
         var btnCancel = MakeSecondaryButton(LocalizationService.T(cancel));
         var btnOk = MakePrimaryButton(LocalizationService.T(accept));
-        var modal = BuildShell(LocalizationService.T(title), LocalizationService.T(message), inputBox, new[] { btnCancel, btnOk }, () => tcs.TrySetResult(null), topAligned: true);
+        var modal = BuildShell(LocalizationService.T(title), LocalizationService.T(message), inputBox, new[] { btnCancel, btnOk }, () => tcs.TrySetResult(null), hasInputs: true);
+        AttachIosKeyboardLift(modal, entry);
         btnCancel.Clicked += async (_, _) => { await CloseAsync(host, modal); tcs.TrySetResult(null); };
         btnOk.Clicked += async (_, _) => { await CloseAsync(host, modal); tcs.TrySetResult(entry.Text); };
         entry.Completed += async (_, _) => { await CloseAsync(host, modal); tcs.TrySetResult(entry.Text); };
@@ -101,6 +103,7 @@ public static class GlassModal
         };
 
         Entry? firstEntry = null;
+        var allEntries = new List<Entry>();
 
         foreach (var field in fields)
         {
@@ -181,13 +184,15 @@ public static class GlassModal
                     BackgroundColor = Colors.Transparent
                 };
                 firstEntry ??= entry;
+                allEntries.Add(entry);
                 formStack.Children.Add(new Border
                 {
                     BackgroundColor = Color.FromArgb("#14FFFFFF"),
                     Stroke = new SolidColorBrush(Color.FromArgb("#30FFFFFF")),
                     StrokeThickness = 1,
                     StrokeShape = new RoundRectangle { CornerRadius = 14 },
-                    Padding = new Thickness(12, 2),
+                    Padding = new Thickness(14, 4),
+                    MinimumHeightRequest = 46,
                     Content = entry
                 });
                 valueGetters[field.Key] = () => entry.Text?.Trim() ?? string.Empty;
@@ -198,7 +203,9 @@ public static class GlassModal
 
         var btnCancel = MakeSecondaryButton(LocalizationService.T(cancel));
         var btnOk = MakePrimaryButton(LocalizationService.T(accept));
-        var modal = BuildShell(LocalizationService.T(title), LocalizationService.T(subtitle ?? string.Empty), formStack, new[] { btnCancel, btnOk }, () => tcs.TrySetResult(null), topAligned: true);
+        var modal = BuildShell(LocalizationService.T(title), LocalizationService.T(subtitle ?? string.Empty), formStack, new[] { btnCancel, btnOk }, () => tcs.TrySetResult(null), hasInputs: true);
+        foreach (var ent in allEntries)
+            AttachIosKeyboardLift(modal, ent);
 
         btnCancel.Clicked += async (_, _) => { await CloseAsync(host, modal); tcs.TrySetResult(null); };
         btnOk.Clicked += async (_, _) =>
@@ -295,9 +302,26 @@ public static class GlassModal
         return tcs.Task;
     }
 
-    private static ContentPage BuildShell(string title, string message, View? body, IReadOnlyList<Button> actions, Action onBack, bool topAligned = false)
+    private static void AttachIosKeyboardLift(ContentPage modal, Entry entry)
     {
-        var cardStack = new VerticalStackLayout { Spacing = topAligned ? 10 : 14 };
+#if IOS
+        if (modal is not ModalHostPage mh) return;
+        entry.Focused += (_, _) =>
+        {
+            if (mh.CardView != null)
+                _ = mh.CardView.TranslateToAsync(0, -70, 180, Easing.CubicOut);
+        };
+        entry.Unfocused += (_, _) =>
+        {
+            if (mh.CardView != null)
+                _ = mh.CardView.TranslateToAsync(0, 0, 160, Easing.CubicOut);
+        };
+#endif
+    }
+
+    private static ContentPage BuildShell(string title, string message, View? body, IReadOnlyList<Button> actions, Action onBack, bool hasInputs = false)
+    {
+        var cardStack = new VerticalStackLayout { Spacing = hasInputs ? 12 : 14 };
         cardStack.Children.Add(new Label
         {
             Text = title,
@@ -318,11 +342,11 @@ public static class GlassModal
 
         if (body != null)
         {
-            if (topAligned && body is not ScrollView)
+            if (hasInputs && body is not ScrollView)
             {
                 cardStack.Children.Add(new ScrollView
                 {
-                    MaximumHeightRequest = 275,
+                    MaximumHeightRequest = 300,
                     VerticalScrollBarVisibility = ScrollBarVisibility.Default,
                     Content = body
                 });
@@ -350,34 +374,32 @@ public static class GlassModal
 
         var card = new Border
         {
-            BackgroundColor = Color.FromArgb("#EB0E1629"),
+            BackgroundColor = Color.FromArgb("#F00E1629"),
             Stroke = new SolidColorBrush(Color.FromArgb("#36FFFFFF")),
             StrokeThickness = 1,
             StrokeShape = new RoundRectangle { CornerRadius = 22 },
-            Padding = new Thickness(topAligned ? 16 : 20),
-            Margin = topAligned ? new Thickness(0, 12, 0, 8) : Thickness.Zero,
+            Padding = new Thickness(hasInputs ? 18 : 20),
+            Margin = Thickness.Zero,
             MaximumWidthRequest = 400,
             HorizontalOptions = LayoutOptions.Fill,
-            VerticalOptions = topAligned ? LayoutOptions.Start : LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center,
             Opacity = 0,
             Scale = 0.92,
             Content = cardStack
         };
 
-        var scroll = new ScrollView
+        var container = new Grid
         {
-            VerticalScrollBarVisibility = ScrollBarVisibility.Never,
-            Content = new Grid
-            {
-                Padding = new Thickness(16),
-                Children = { card }
-            }
+            Padding = new Thickness(18, 56, 18, 36),
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            Children = { card }
         };
 
         var root = new Grid
         {
-            BackgroundColor = Color.FromArgb("#B0040710"),
-            Children = { scroll }
+            BackgroundColor = Color.FromArgb("#B8040710"),
+            Children = { container }
         };
 
         var page = new ModalHostPage(onBack)
@@ -406,7 +428,11 @@ public static class GlassModal
                     mh.CardView.FadeToAsync(1, 180, Easing.CubicOut),
                     mh.CardView.ScaleToAsync(1.0, 200, Easing.SpringOut));
             }
-            afterOpen?.Invoke();
+            if (afterOpen != null)
+            {
+                await Task.Delay(80);
+                afterOpen.Invoke();
+            }
         }
         catch
         {

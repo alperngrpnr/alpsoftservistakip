@@ -14,7 +14,7 @@
 
     <Grid>
         <ScrollView>
-            <VerticalStackLayout Padding="16,16,16,96" Spacing="14">
+            <VerticalStackLayout Padding="16,16,16,108" Spacing="14">
 
             <!-- Cam Profil Kartı -->
             <Border BackgroundColor="#14FFFFFF" Stroke="#2AFFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="18">

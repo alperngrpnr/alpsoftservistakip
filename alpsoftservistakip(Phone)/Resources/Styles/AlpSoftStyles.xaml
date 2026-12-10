@@ -14,7 +14,8 @@
         <Setter Property="BackgroundColor" Value="{StaticResource GlassInputBg}" />
         <Setter Property="Stroke" Value="{StaticResource BrushBorderInput}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="Padding" Value="12,2" />
+        <Setter Property="Padding" Value="14,3" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
     </Style>
 
     <Style x:Key="SectionTitle" TargetType="Label">

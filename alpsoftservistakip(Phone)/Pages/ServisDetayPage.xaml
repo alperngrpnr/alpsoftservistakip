@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
              x:Class="alpsoftservistakip_Phone_.Pages.ServisDetayPage"
              Title="Servis Detayı"
              BackgroundColor="#0B0F17">
@@ -12,7 +13,7 @@
             <VerticalStackLayout Padding="16" Spacing="14">
 
                 <!-- Müşteri & Hızlı İletişim Kartı -->
-                <Border Style="{StaticResource CardBorder}">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18">
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <VerticalStackLayout Grid.Column="0" Spacing="2">
@@ -37,7 +38,7 @@
                 </Border>
 
                 <!-- Cihaz & Arıza Kartı -->
-                <Border Style="{StaticResource CardBorder}">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="CİHAZ &amp; ARIZA BİLGİLERİ" Style="{StaticResource SectionTitle}" />
                         <Label x:Name="lblMarkaModel" TextColor="White" FontSize="15" FontAttributes="Bold" />
@@ -50,13 +51,13 @@
                 </Border>
 
                 <!-- Durum, İşlem & Ödeme Düzenleme -->
-                <Border Style="{StaticResource CardBorder}">
+                <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18">
                     <VerticalStackLayout Spacing="12">
                         <Label Text="SERVİS DURUMU &amp; ÖDEME" Style="{StaticResource SectionTitle}" />
 
                         <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
-                            <Picker x:Name="pckDurum" Title="Servis Durumu" TextColor="White" TitleColor="#94A3B8">
-                                <Picker.ItemsSource>
+                            <controls:GlassPicker x:Name="pckDurum" Title="Servis Durumu" TextColor="White" TitleColor="#94A3B8">
+                                <controls:GlassPicker.ItemsSource>
                                     <x:Array Type="{x:Type x:String}">
                                         <x:String>Bekliyor</x:String>
                                         <x:String>İşlemde</x:String>
@@ -65,8 +66,8 @@
                                         <x:String>Teslim Edildi</x:String>
                                         <x:String>İptal</x:String>
                                     </x:Array>
-                                </Picker.ItemsSource>
-                            </Picker>
+                                </controls:GlassPicker.ItemsSource>
+                            </controls:GlassPicker>
                         </Border>
 
                         <Border Style="{StaticResource InputBorder}" Padding="10,4" StrokeShape="RoundRectangle 16">
@@ -82,8 +83,8 @@
                                 <Entry x:Name="txtFiyat" Placeholder="Ücret (₺)" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="#FFD026" FontAttributes="Bold" />
                             </Border>
                             <Border Grid.Column="1" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
-                                <Picker x:Name="pckOdemeTuru" Title="Ödeme Türü" TextColor="White" TitleColor="#94A3B8" SelectedIndexChanged="PckOdemeTuru_SelectedIndexChanged">
-                                    <Picker.ItemsSource>
+                                <controls:GlassPicker x:Name="pckOdemeTuru" Title="Ödeme Türü" TextColor="White" TitleColor="#94A3B8" SelectedIndexChanged="PckOdemeTuru_SelectedIndexChanged">
+                                    <controls:GlassPicker.ItemsSource>
                                         <x:Array Type="{x:Type x:String}">
                                             <x:String>Nakit</x:String>
                                             <x:String>Kredi Kartı</x:String>
@@ -92,8 +93,8 @@
                                             <x:String>Kısmi Ödeme</x:String>
                                             <x:String>Cari</x:String>
                                         </x:Array>
-                                    </Picker.ItemsSource>
-                                </Picker>
+                                    </controls:GlassPicker.ItemsSource>
+                                </controls:GlassPicker>
                             </Border>
                         </Grid>
 

@@ -330,8 +330,6 @@ public partial class LoginPage : ContentPage
 
             if (isBiometricEnabled && isBiometricAvailable)
                 biometricCard.IsVisible = true;
-            else
-                await GotoMainPageAsync();
         }
         catch { }
     }

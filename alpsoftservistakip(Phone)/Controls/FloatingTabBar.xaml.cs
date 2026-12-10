@@ -4,8 +4,7 @@ namespace alpsoftservistakip_Phone_.Controls;
 
 public partial class FloatingTabBar : ContentView
 {
-    private static int _lastTabIndex = 0;
-    private static bool _isNavigating = false;
+    private static DateTime _lastNavUtc = DateTime.MinValue;
     private static readonly string[] Routes = { "dashboard", "servisler", "kasa", "stok", "profil" };
 
     public static readonly BindableProperty ActiveTabProperty =
@@ -20,9 +19,13 @@ public partial class FloatingTabBar : ContentView
     public FloatingTabBar()
     {
         InitializeComponent();
-        SizeChanged += (_, _) => PositionIndicatorImmediate(GetIndex(ActiveTab), animate: false);
         ApplyLanguage();
         LocalizationService.LanguageChanged += OnLanguageChanged;
+        Loaded += (_, _) =>
+        {
+            ApplyLanguage();
+            UpdateVisuals(ActiveTab);
+        };
         Unloaded += (_, _) => LocalizationService.LanguageChanged -= OnLanguageChanged;
         UpdateVisuals("dashboard");
     }
@@ -55,87 +58,43 @@ public partial class FloatingTabBar : ContentView
         return idx >= 0 ? idx : 0;
     }
 
-    private void PositionIndicatorImmediate(int targetIndex, bool animate = false)
-    {
-        if (tabsGrid.Width <= 0) return;
-        double colW = (tabsGrid.Width - 16) / 5.0; // 4px * 4 spacing = 16
-        double targetX = targetIndex * (colW + 4);
-
-        slidingIndicator.AbortAnimation("TranslateTo");
-        if (animate && _lastTabIndex != targetIndex)
-        {
-            double fromX = _lastTabIndex * (colW + 4);
-            slidingIndicator.TranslationX = fromX;
-            _lastTabIndex = targetIndex;
-            _ = slidingIndicator.TranslateToAsync(targetX, 0, 200, Easing.CubicOut);
-        }
-        else
-        {
-            slidingIndicator.TranslationX = targetX;
-            _lastTabIndex = targetIndex;
-        }
-    }
-
     private async void OnTabTapped(object? sender, TappedEventArgs e)
     {
-        if (_isNavigating || e.Parameter is not string route) return;
+        if (e.Parameter is not string route) return;
+
+        // Çift tıklama / çakışma koruması (takılı kalma ihtimali olmadan 180ms debounce)
+        var now = DateTime.UtcNow;
+        if ((now - _lastNavUtc).TotalMilliseconds < 180) return;
+        _lastNavUtc = now;
+
         int currentIdx = GetIndex(ActiveTab);
         int targetIdx = GetIndex(route);
         if (targetIdx == currentIdx)
         {
-            // Aynı sekmedeyken alt sayfadaysa köke dön
-            if (Shell.Current != null && Shell.Current.Navigation.NavigationStack.Count > 1)
-                await Shell.Current.Navigation.PopToRootAsync(true);
+            try
+            {
+                if (Shell.Current != null && Shell.Current.Navigation.NavigationStack.Count > 1)
+                    await Shell.Current.Navigation.PopToRootAsync(true);
+            }
+            catch { }
+            UpdateVisuals(ActiveTab);
             return;
         }
 
-        _isNavigating = true;
         try
         {
-            if (tabsGrid.Width > 0)
-            {
-                double colW = (tabsGrid.Width - 16) / 5.0;
-                double targetX = targetIdx * (colW + 4);
-                slidingIndicator.AbortAnimation("TranslateTo");
-                await slidingIndicator.TranslateToAsync(targetX, 0, 150, Easing.CubicOut);
-            }
-
-            _lastTabIndex = targetIdx;
-
             if (Shell.Current != null)
             {
                 if (Shell.Current.Navigation.NavigationStack.Count > 1)
                     await Shell.Current.Navigation.PopToRootAsync(false);
 
-                int dir = targetIdx > currentIdx ? 1 : -1;
                 await Shell.Current.GoToAsync($"//{route}", animate: false);
-
-                if (Shell.Current.CurrentPage is ContentPage targetPage)
-                {
-                    // Sadece sayfa gövdesini animasyonla (FloatingTabBar sabit kalsın)
-                    VisualElement? body = targetPage.Content is Grid rootGrid && rootGrid.Children.Count > 0
-                        ? rootGrid.Children[0] as VisualElement
-                        : targetPage.Content;
-
-                    if (body != null && body is not FloatingTabBar)
-                    {
-                        body.AbortAnimation("TranslateTo");
-                        body.AbortAnimation("FadeTo");
-                        body.TranslationX = dir * 36;
-                        body.Opacity = 0.35;
-                        await Task.WhenAll(
-                            body.TranslateToAsync(0, 0, 210, Easing.CubicOut),
-                            body.FadeToAsync(1.0, 210, Easing.CubicOut));
-                        body.TranslationX = 0;
-                        body.Opacity = 1.0;
-                    }
-                }
             }
         }
         catch { }
         finally
         {
-            _isNavigating = false;
+            UpdateVisuals(ActiveTab);
         }
     }
 
@@ -143,6 +102,10 @@ public partial class FloatingTabBar : ContentView
     {
         var gold = Color.FromArgb("#FFD026");
         var muted = Color.FromArgb("#94A3B8");
+        int activeIdx = GetIndex(active);
+
+        slidingIndicator.TranslationX = 0;
+        Grid.SetColumn(slidingIndicator, activeIdx);
 
         var items = new (string key, Microsoft.Maui.Controls.Shapes.Path ico, Label lbl)[]
         {
@@ -150,16 +113,14 @@ public partial class FloatingTabBar : ContentView
             ("servisler", icoServisler, lblServisler),
             ("kasa", icoKasa, lblKasa),
             ("stok", icoStok, lblStok),
-            ("profil", icoProfil, lblProfil)
+            ("profil", icoProfil, lblProfil),
         };
 
-        foreach (var (key, ico, lbl) in items)
+        for (int i = 0; i < items.Length; i++)
         {
-            bool isSelected = string.Equals(key, active, StringComparison.OrdinalIgnoreCase);
-            ico.Fill = new SolidColorBrush(isSelected ? gold : muted);
-            lbl.TextColor = isSelected ? gold : muted;
+            bool isAct = i == activeIdx;
+            items[i].ico.Fill = new SolidColorBrush(isAct ? gold : muted);
+            items[i].lbl.TextColor = isAct ? gold : muted;
         }
-
-        PositionIndicatorImmediate(GetIndex(active), animate: false);
     }
 }

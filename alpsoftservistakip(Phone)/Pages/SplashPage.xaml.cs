@@ -1,4 +1,3 @@
-using alpsoftservistakip_Phone_.Models;
 using alpsoftservistakip_Phone_.Services;
 
 namespace alpsoftservistakip_Phone_.Pages;
@@ -14,6 +13,7 @@ public partial class SplashPage : ContentPage
         InitializeComponent();
         _apiService = apiService;
         _biometricService = biometricService;
+        lblSurum.Text = $"AlpSoft ERP · v{AppUpdateService.CurrentVersionName}";
     }
 
     protected override async void OnAppearing()
@@ -22,47 +22,38 @@ public partial class SplashPage : ContentPage
         if (_basladi) return;
         _basladi = true;
 
+        LocalizationService.LocalizePage(this);
+
+        // Zarif kademeli açılış animasyonu
+        _ = glowOuter.FadeToAsync(1, 650, Easing.CubicOut);
+        _ = glowOuter.ScaleToAsync(1.06, 950, Easing.SinInOut);
+        _ = glowInner.FadeToAsync(0.85, 700, Easing.CubicOut);
+
         await Task.WhenAll(
-            pnlCenter.FadeToAsync(1, 450, Easing.CubicOut),
-            pnlCenter.ScaleToAsync(1.0, 450, Easing.CubicOut)
+            pnlCenter.FadeToAsync(1, 460, Easing.CubicOut),
+            pnlCenter.ScaleToAsync(1.0, 480, Easing.SpringOut),
+            pnlBottom.FadeToAsync(1, 420, Easing.CubicOut)
         );
 
-        await pbYukleme.ProgressTo(0.45, 300, Easing.CubicOut);
-        lblDurum.Text = "Oturum ve güvenlik kontrol ediliyor...";
+        lblYuzde.Text = "60%";
+        lblDurum.Text = LocalizationService.T("Hesap ve güvenlik modülleri yükleniyor...");
+        await pbYukleme.ProgressTo(0.60, 280, Easing.CubicOut);
 
-        bool autoLogin = false;
+        // Kayıtlı hesapları önceden ısıt (ancak giriş/hesap seçim ekranını ASLA atlama)
         try
         {
-            if (await AppSession.TryLoadSavedTokenAsync())
-            {
-                bool valid = await _apiService.SessionCheckAsync(AppSession.Token);
-                bool bio = await AppSession.IsBiometricEnabledAsync();
-                if (valid && !bio)
-                    autoLogin = true;
-                else if (!valid)
-                    await AppSession.LogoutAsync();
-            }
+            _ = SavedAccountsService.LoadAccounts();
         }
-        catch
-        {
-            await AppSession.LogoutAsync();
-        }
+        catch { }
 
-        lblDurum.Text = autoLogin ? "Ana panel açılıyor..." : "Giriş ekranına yönlendiriliyor...";
-        await pbYukleme.ProgressTo(1.0, 280, Easing.CubicOut);
-        await Task.Delay(120);
+        lblYuzde.Text = "100%";
+        lblDurum.Text = LocalizationService.T("Hazır · Giriş ekranı açılıyor...");
+        await pbYukleme.ProgressTo(1.0, 260, Easing.CubicOut);
+        await Task.Delay(140);
 
         if (Application.Current?.Windows.Count > 0)
         {
-            if (autoLogin)
-            {
-                var services = Handler?.MauiContext?.Services ?? IPlatformApplication.Current!.Services;
-                Application.Current.Windows[0].Page = services.GetRequiredService<AppShell>();
-            }
-            else
-            {
-                Application.Current.Windows[0].Page = new NavigationPage(new LoginPage(_apiService, _biometricService));
-            }
+            Application.Current.Windows[0].Page = new NavigationPage(new LoginPage(_apiService, _biometricService));
         }
     }
 }

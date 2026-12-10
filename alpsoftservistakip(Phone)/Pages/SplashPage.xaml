@@ -2,55 +2,142 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="alpsoftservistakip_Phone_.Pages.SplashPage"
-             BackgroundColor="#0B0F17"
-             NavigationPage.HasNavigationBar="False">
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050811" Offset="0.0" />
+            <GradientStop Color="#0D1628" Offset="0.5" />
+            <GradientStop Color="#060913" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
 
-    <Grid RowDefinitions="*,Auto,*" Padding="28">
-        <!-- Orta Logo ve Marka -->
-        <VerticalStackLayout x:Name="pnlCenter" Grid.Row="1" Spacing="16" HorizontalOptions="Center" Opacity="0" Scale="0.92">
-            <Border BackgroundColor="#121722"
-                    Stroke="#FFD026"
-                    StrokeThickness="1.5"
-                    StrokeShape="RoundRectangle 28"
-                    HeightRequest="112"
-                    WidthRequest="112"
-                    Padding="18"
+    <Grid RowDefinitions="*,Auto,*" Padding="28,44,28,34">
+
+        <!-- Dekoratif Arka Plan Işık Halkaları -->
+        <Border Grid.RowSpan="3"
+                x:Name="glowOuter"
+                WidthRequest="280"
+                HeightRequest="280"
+                StrokeShape="RoundRectangle 140"
+                BackgroundColor="#0EFFD026"
+                Stroke="#18FFD026"
+                StrokeThickness="1"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Opacity="0"
+                Scale="0.8"
+                InputTransparent="True" />
+
+        <Border Grid.RowSpan="3"
+                x:Name="glowInner"
+                WidthRequest="190"
+                HeightRequest="190"
+                StrokeShape="RoundRectangle 95"
+                BackgroundColor="#1438BDF8"
+                StrokeThickness="0"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Opacity="0"
+                Scale="0.85"
+                InputTransparent="True" />
+
+        <!-- Orta Marka & Amblem -->
+        <VerticalStackLayout x:Name="pnlCenter"
+                             Grid.Row="1"
+                             Spacing="18"
+                             HorizontalOptions="Center"
+                             Opacity="0"
+                             Scale="0.88">
+
+            <!-- Altın Çerçeveli Cam Logo Kartı -->
+            <Border BackgroundColor="#1AFFFFFF"
+                    Stroke="#88FFD026"
+                    StrokeThickness="1.6"
+                    StrokeShape="RoundRectangle 32"
+                    HeightRequest="118"
+                    WidthRequest="118"
+                    Padding="0"
                     HorizontalOptions="Center">
-                <Image Source="alpsoft_logo.png" Aspect="AspectFit" />
+                <Border.Shadow>
+                    <Shadow Brush="#FFD026" Offset="0,6" Radius="24" Opacity="0.28" />
+                </Border.Shadow>
+                <Image Source="alpsoft_logo.png" Aspect="AspectFill" />
             </Border>
 
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
-                <Label Text="ALP" TextColor="#FFFFFF" FontSize="32" FontAttributes="Bold" CharacterSpacing="1.5" />
-                <Label Text="SOFT " TextColor="#FFD026" FontSize="32" FontAttributes="Bold" CharacterSpacing="1.5" />
-                <Label Text="ERP" TextColor="#E2E8F0" FontSize="32" CharacterSpacing="1.5" />
-            </HorizontalStackLayout>
+            <!-- Marka Tipografisi -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="2">
+                    <Label Text="ALP" TextColor="#FFFFFF" FontSize="34" FontAttributes="Bold" CharacterSpacing="2.2" />
+                    <Label Text="SOFT " TextColor="#FFD026" FontSize="34" FontAttributes="Bold" CharacterSpacing="2.2" />
+                    <Label Text="ERP" TextColor="#E2E8F0" FontSize="34" CharacterSpacing="2.2" />
+                </HorizontalStackLayout>
 
-            <Label Text="TEKNİK SERVİS &amp; ÖN MUHASEBE PLATFORMU"
-                   TextColor="#94A3B8"
-                   FontSize="11"
-                   FontAttributes="Bold"
-                   CharacterSpacing="1.4"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center" />
+                <Border BackgroundColor="#18FFD026"
+                        Stroke="#44FFD026"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="14,5"
+                        HorizontalOptions="Center">
+                    <Label Text="TEKNİK SERVİS &amp; ÖN MUHASEBE PLATFORMU"
+                           TextColor="#FFD026"
+                           FontSize="10.5"
+                           FontAttributes="Bold"
+                           CharacterSpacing="1.3"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </VerticalStackLayout>
 
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8" Margin="0,6,0,0">
-                <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10,5">
-                    <Label Text="⚡ Bulut API" TextColor="#CBD5E1" FontSize="11" />
+            <!-- Özellik Rozetleri -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8" Margin="0,4,0,0">
+                <Border BackgroundColor="#14FFFFFF" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="11,6">
+                    <Label Text="⚡ Anlık Senkron" TextColor="#CBD5E1" FontSize="11" FontAttributes="Bold" />
                 </Border>
-                <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10,5">
-                    <Label Text="🔒 JWT Güvenli" TextColor="#CBD5E1" FontSize="11" />
-                </Border>
-                <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="10,5">
-                    <Label Text="📱 Tam Mobil" TextColor="#CBD5E1" FontSize="11" />
+                <Border BackgroundColor="#14FFFFFF" Stroke="#28FFFFFF" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="11,6">
+                    <Label Text="🔒 Bulut Güvenlik" TextColor="#CBD5E1" FontSize="11" FontAttributes="Bold" />
                 </Border>
             </HorizontalStackLayout>
         </VerticalStackLayout>
 
-        <!-- Alt Yükleme Barı -->
-        <VerticalStackLayout Grid.Row="2" VerticalOptions="End" Spacing="10" Margin="0,0,0,18">
-            <Label x:Name="lblDurum" Text="Sistem modülleri başlatılıyor..." TextColor="#94A3B8" FontSize="12" HorizontalOptions="Center" />
-            <ProgressBar x:Name="pbYukleme" Progress="0.15" ProgressColor="#FFD026" BackgroundColor="#1E283B" HeightRequest="6" />
-            <Label Text="© 2026 AlpSoft ERP" TextColor="#475569" FontSize="10" HorizontalOptions="Center" />
+        <!-- Alt Yükleme Kartı -->
+        <VerticalStackLayout x:Name="pnlBottom"
+                             Grid.Row="2"
+                             VerticalOptions="End"
+                             Spacing="10"
+                             Opacity="0">
+            <Border BackgroundColor="#12FFFFFF"
+                    Stroke="#24FFFFFF"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="lblDurum"
+                               Grid.Column="0"
+                               Text="Sistem modülleri hazırlanıyor..."
+                               TextColor="#CBD5E1"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+                        <Label x:Name="lblYuzde"
+                               Grid.Column="1"
+                               Text="25%"
+                               TextColor="#FFD026"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+                    </Grid>
+                    <ProgressBar x:Name="pbYukleme"
+                                 Progress="0.15"
+                                 ProgressColor="#FFD026"
+                                 BackgroundColor="#1E293B"
+                                 HeightRequest="6" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="lblSurum"
+                   Text="AlpSoft ERP · v2.13.2"
+                   TextColor="#64748B"
+                   FontSize="11"
+                   HorizontalOptions="Center" />
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

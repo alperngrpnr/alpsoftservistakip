@@ -79,11 +79,11 @@ public partial class StokTakibiPage : ContentPage
     {
         if (sender is not Button btn || btn.CommandParameter is not string mod) return;
         _filtre = mod;
-        foreach (var b in new[] { btnTum, btnStokta, btnKritik })
+        foreach (var (b, idleColor) in new[] { (btnTum, "#94A3B8"), (btnStokta, "#10B981"), (btnKritik, "#F59E0B") })
         {
             bool aktif = b == btn;
             b.BackgroundColor = Color.FromArgb(aktif ? "#FFD026" : "#121722");
-            b.TextColor = aktif ? Color.FromArgb("#0B0F17") : Color.FromArgb("#94A3B8");
+            b.TextColor = Color.FromArgb(aktif ? "#0B0F17" : idleColor);
         }
         Filtrele();
     }

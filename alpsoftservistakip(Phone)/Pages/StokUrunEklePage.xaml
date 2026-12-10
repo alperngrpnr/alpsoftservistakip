@@ -33,13 +33,19 @@
                     </Grid>
 
                     <Label Text="Kategori" Style="{StaticResource FieldLabel}" />
-                    <controls:GlassPicker x:Name="selKategori" Title="Kategori Seçin" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="12,2">
+                        <controls:GlassPicker x:Name="selKategori" Title="Kategori Seçin" />
+                    </Border>
 
                     <Label Text="Marka" Style="{StaticResource FieldLabel}" />
-                    <controls:GlassPicker x:Name="selMarka" Title="Marka Seçin" SelectedIndexChanged="SelMarka_Changed" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="12,2">
+                        <controls:GlassPicker x:Name="selMarka" Title="Marka Seçin" SelectedIndexChanged="SelMarka_Changed" />
+                    </Border>
 
                     <Label Text="Model (Seçili Markaya Göre)" Style="{StaticResource FieldLabel}" />
-                    <controls:GlassPicker x:Name="selModel" Title="Model Seçin" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="12,2">
+                        <controls:GlassPicker x:Name="selModel" Title="Model Seçin" />
+                    </Border>
 
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
