@@ -24,6 +24,11 @@ jobs:
       - name: Show Xcode & install .NET MAUI iOS workload
         run: |
           ls -d /Applications/Xcode*.app || true
+          XCODE_26_0=$(ls -d /Applications/Xcode_26.0*.app 2>/dev/null | head -n 1)
+          if [ -n "$XCODE_26_0" ]; then
+            echo "Selecting matching Xcode: $XCODE_26_0"
+            sudo xcode-select -s "$XCODE_26_0/Contents/Developer"
+          fi
           xcodebuild -version
           dotnet workload install maui-ios
 
@@ -59,7 +64,7 @@ jobs:
           EXIT_CODE=$?
           cat build.log
           if [ $EXIT_CODE -ne 0 ]; then
-            echo "::error::Xcode: $(xcodebuild -version | tr '\n' ' ')"
+            echo "::error::Xcode: $(xcodebuild -version | tr '\n' ' ') | Available: $(ls -d /Applications/Xcode*.app 2>/dev/null | tr '\n' ' ')"
             grep -iE "error|fatal|MSB|NETSDK|workload|Xcode" build.log | tail -n 15 | while IFS= read -r line; do
               echo "::error::$line"
             done
