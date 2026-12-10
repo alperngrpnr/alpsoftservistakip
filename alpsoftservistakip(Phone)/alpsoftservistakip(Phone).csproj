@@ -13,6 +13,7 @@
 
 		<!-- Display name -->
 		<ApplicationTitle>AlpSoft ERP</ApplicationTitle>
+		<AssemblyName Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">AlpSoftERP</AssemblyName>
 
 		<!-- App Identifier -->
 		<ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">com.alpsoft.alpsofterpservisyonetim</ApplicationId>

@@ -42,7 +42,8 @@ namespace alpsoftservistakip_Phone_.Models
             CompanyPhone = response.CompanyPhone;
             CompanyAddress = response.CompanyAddress;
 
-            try { await SecureStorage.Default.SetAsync(TOKEN_KEY, response.Token); } catch { }
+            try { await SecureStorage.Default.SetAsync(TOKEN_KEY, response.Token); }
+            catch { Preferences.Default.Set(TOKEN_KEY, response.Token ?? ""); }
             Preferences.Default.Set("alpsoft_fullname", FullName ?? "");
             Preferences.Default.Set("alpsoft_role", Role ?? "");
             Preferences.Default.Set("alpsoft_userid", UserId);
@@ -61,7 +62,10 @@ namespace alpsoftservistakip_Phone_.Models
         {
             try
             {
-                var saved = await SecureStorage.Default.GetAsync(TOKEN_KEY);
+                string? saved = null;
+                try { saved = await SecureStorage.Default.GetAsync(TOKEN_KEY); } catch { }
+                if (string.IsNullOrEmpty(saved))
+                    saved = Preferences.Default.Get(TOKEN_KEY, "");
                 if (!string.IsNullOrEmpty(saved))
                 {
                     Token = saved;
@@ -132,6 +136,7 @@ namespace alpsoftservistakip_Phone_.Models
             ActiveBranchName = "Tüm Şubeler";
 
             try { await SecureStorage.Default.SetAsync(TOKEN_KEY, string.Empty); } catch { }
+            Preferences.Default.Remove(TOKEN_KEY);
             Preferences.Default.Remove("alpsoft_fullname");
             Preferences.Default.Remove("alpsoft_role");
             Preferences.Default.Remove("alpsoft_userid");
@@ -148,9 +153,11 @@ namespace alpsoftservistakip_Phone_.Models
             try
             {
                 var val = await SecureStorage.Default.GetAsync(BIOMETRIC_ENABLED_KEY);
-                return val == "true";
+                if (!string.IsNullOrEmpty(val))
+                    return val == "true";
             }
-            catch { return false; }
+            catch { }
+            return Preferences.Default.Get(BIOMETRIC_ENABLED_KEY, "false") == "true";
         }
 
         /// <summary>
@@ -158,7 +165,9 @@ namespace alpsoftservistakip_Phone_.Models
         /// </summary>
         public static async Task SetBiometricEnabledAsync(bool enabled)
         {
-            try { await SecureStorage.Default.SetAsync(BIOMETRIC_ENABLED_KEY, enabled ? "true" : "false"); } catch { }
+            var str = enabled ? "true" : "false";
+            try { await SecureStorage.Default.SetAsync(BIOMETRIC_ENABLED_KEY, str); }
+            catch { Preferences.Default.Set(BIOMETRIC_ENABLED_KEY, str); }
         }
     }
 }

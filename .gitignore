@@ -7,4 +7,6 @@
 *.jks
 *.apk
 *.aab
+*.ipa
 PlayStoreUpload/
+iOSPackage/

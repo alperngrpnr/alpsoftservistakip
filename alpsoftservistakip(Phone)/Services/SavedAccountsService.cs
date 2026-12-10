@@ -125,7 +125,8 @@ public static class SavedAccountsService
         try
         {
             var normalized = email.Trim();
-            await SecureStorage.Default.SetAsync(PwKey(normalized), password);
+            try { await SecureStorage.Default.SetAsync(PwKey(normalized), password); }
+            catch { Preferences.Default.Set(PwKey(normalized), password); }
 
             var list = LoadAccounts();
             var existing = list.FirstOrDefault(a => string.Equals(a.Email, normalized, StringComparison.OrdinalIgnoreCase));
@@ -159,12 +160,12 @@ public static class SavedAccountsService
         if (string.IsNullOrWhiteSpace(email)) return string.Empty;
         try
         {
-            return await SecureStorage.Default.GetAsync(PwKey(email)) ?? string.Empty;
+            var val = await SecureStorage.Default.GetAsync(PwKey(email));
+            if (!string.IsNullOrEmpty(val))
+                return val;
         }
-        catch
-        {
-            return string.Empty;
-        }
+        catch { }
+        return Preferences.Default.Get(PwKey(email), string.Empty);
     }
 
     public static Task RemoveAccountAsync(string email)
@@ -173,6 +174,7 @@ public static class SavedAccountsService
         try
         {
             try { SecureStorage.Default.Remove(PwKey(email)); } catch { }
+            try { Preferences.Default.Remove(PwKey(email)); } catch { }
             var list = LoadAccounts()
                 .Where(a => !string.Equals(a.Email, email.Trim(), StringComparison.OrdinalIgnoreCase))
                 .ToList();

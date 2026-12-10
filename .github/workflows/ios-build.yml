@@ -11,6 +11,8 @@ on:
 jobs:
   build-ios:
     runs-on: macos-26
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -75,12 +77,33 @@ jobs:
           name: ios-build-failure-log
           path: build.log
 
-      - name: Upload Unsigned iOS App Bundle Artifact
+      - name: Package Unsigned IPA for Sideloadly / AltStore
+        if: env.HAS_APPLE_CERT != 'true'
+        run: |
+          APP_DIR=$(find "alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64" -maxdepth 2 -name "*.app" -type d | head -n 1)
+          echo "Found .app bundle: $APP_DIR"
+          test -n "$APP_DIR"
+          rm -rf ipa_stage
+          mkdir -p ipa_stage/Payload
+          cp -R "$APP_DIR" ipa_stage/Payload/
+          (cd ipa_stage && zip -qry "../AlpSoftERP-Sideload.ipa" Payload)
+          ls -lh AlpSoftERP-Sideload.ipa
+
+      - name: Upload Sideloadable IPA Artifact
         if: env.HAS_APPLE_CERT != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: AlpSoftERP-iOS-ARM64-Unsigned
-          path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/*.app
+          name: AlpSoftERP-iOS-Sideload-IPA
+          path: AlpSoftERP-Sideload.ipa
+
+      - name: Publish Sideload IPA to GitHub Pre-Release
+        if: env.HAS_APPLE_CERT != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-sideload
+          name: AlpSoft ERP iOS (Sideloadly / AltStore IPA)
+          prerelease: true
+          files: AlpSoftERP-Sideload.ipa
 
       - name: Install Apple Certificate & Provisioning Profile
         if: env.HAS_APPLE_CERT == 'true'
