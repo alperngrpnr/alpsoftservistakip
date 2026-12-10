@@ -21,16 +21,24 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Show Xcode & install .NET MAUI iOS workload
+      - name: Install .NET MAUI iOS workload & match Xcode version
         run: |
-          ls -d /Applications/Xcode*.app || true
-          XCODE_26_0=$(ls -d /Applications/Xcode_26.0*.app 2>/dev/null | head -n 1)
-          if [ -n "$XCODE_26_0" ]; then
-            echo "Selecting matching Xcode: $XCODE_26_0"
-            sudo xcode-select -s "$XCODE_26_0/Contents/Developer"
+          dotnet workload install maui-ios
+          dotnet workload update || true
+
+          IOS_PACK=$(find "$HOME/.dotnet/packs" /Users/runner/.dotnet/packs /usr/local/share/dotnet/packs -maxdepth 1 -type d -name "Microsoft.iOS.Sdk*" 2>/dev/null | sort -V | tail -n 1)
+          echo "Detected iOS SDK pack: $IOS_PACK"
+          REQ_MM=$(echo "$IOS_PACK" | grep -oE '[0-9]+\.[0-9]+$' | head -n 1)
+          echo "Required Xcode version prefix: $REQ_MM"
+
+          if [ -n "$REQ_MM" ]; then
+            MATCH_XCODE=$(ls -d /Applications/Xcode_${REQ_MM}*.app 2>/dev/null | sort -V | tail -n 1)
+            if [ -n "$MATCH_XCODE" ]; then
+              echo "Selecting matching Xcode: $MATCH_XCODE"
+              sudo xcode-select -s "$MATCH_XCODE/Contents/Developer"
+            fi
           fi
           xcodebuild -version
-          dotnet workload install maui-ios
 
       - name: Check signing & App Store secrets
         env:
@@ -52,7 +60,7 @@ jobs:
             echo "HAS_APPSTORE_API=false" >> "$GITHUB_ENV"
           fi
 
-      - name: Build iOS Simulator Verification (No Apple Certs Needed Yet)
+      - name: Build iOS ARM64 Verification (Unsigned - No Apple Certs Needed Yet)
         if: env.HAS_APPLE_CERT != 'true'
         run: |
           set +e
@@ -60,7 +68,8 @@ jobs:
             -f net10.0-ios \
             -p:TargetFrameworks=net10.0-ios \
             -c Release \
-            -p:RuntimeIdentifier=iossimulator-arm64 > build.log 2>&1
+            -p:RuntimeIdentifier=ios-arm64 \
+            -p:EnableCodeSigning=false > build.log 2>&1
           EXIT_CODE=$?
           cat build.log
           if [ $EXIT_CODE -ne 0 ]; then
@@ -78,12 +87,12 @@ jobs:
           name: ios-build-failure-log
           path: build.log
 
-      - name: Upload iOS Simulator Build Artifact
+      - name: Upload Unsigned iOS App Bundle Artifact
         if: env.HAS_APPLE_CERT != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: AlpSoftERP-iOS-Simulator-Build
-          path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/iossimulator-arm64/*.app
+          name: AlpSoftERP-iOS-ARM64-Unsigned
+          path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/*.app
 
       - name: Install Apple Certificate & Provisioning Profile
         if: env.HAS_APPLE_CERT == 'true'
@@ -115,6 +124,7 @@ jobs:
       - name: Build Signed iOS IPA for App Store
         if: env.HAS_APPLE_CERT == 'true'
         run: |
+          set +e
           dotnet publish "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
             -f net10.0-ios \
             -p:TargetFrameworks=net10.0-ios \
@@ -122,7 +132,15 @@ jobs:
             -p:ArchiveOnBuild=true \
             -p:RuntimeIdentifier=ios-arm64 \
             -p:CodesignKey="Apple Distribution" \
-            -p:CodesignProvision="${{ env.PROVISION_UUID }}"
+            -p:CodesignProvision="${{ env.PROVISION_UUID }}" > build.log 2>&1
+          EXIT_CODE=$?
+          cat build.log
+          if [ $EXIT_CODE -ne 0 ]; then
+            grep -iE "error|fatal|MSB|NETSDK|workload|Xcode|Codesign" build.log | tail -n 15 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit $EXIT_CODE
 
       - name: Upload Signed IPA Artifact
         if: env.HAS_APPLE_CERT == 'true'
