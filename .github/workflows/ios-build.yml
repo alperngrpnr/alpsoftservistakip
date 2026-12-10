@@ -26,8 +26,28 @@ jobs:
           xcodebuild -version
           dotnet workload install maui-ios
 
+      - name: Check signing & App Store secrets
+        env:
+          APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
+          APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: |
+          if [ -n "$APPLE_P12_BASE64" ] && [ -n "$APPLE_PROVISIONING_PROFILE_BASE64" ]; then
+            echo "HAS_APPLE_CERT=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_APPLE_CERT=false" >> "$GITHUB_ENV"
+          fi
+
+          if [ -n "$APPSTORE_ISSUER_ID" ] && [ -n "$APPSTORE_KEY_ID" ] && [ -n "$APPSTORE_KEY_P8" ]; then
+            echo "HAS_APPSTORE_API=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_APPSTORE_API=false" >> "$GITHUB_ENV"
+          fi
+
       - name: Build iOS Simulator Verification (No Apple Certs Needed Yet)
-        if: ${{ secrets.APPLE_P12_BASE64 == '' || secrets.APPLE_PROVISIONING_PROFILE_BASE64 == '' }}
+        if: env.HAS_APPLE_CERT != 'true'
         run: |
           dotnet build "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
             -f net10.0-ios \
@@ -35,14 +55,14 @@ jobs:
             -p:RuntimeIdentifier=iossimulator-arm64
 
       - name: Upload iOS Simulator Build Artifact
-        if: ${{ secrets.APPLE_P12_BASE64 == '' || secrets.APPLE_PROVISIONING_PROFILE_BASE64 == '' }}
+        if: env.HAS_APPLE_CERT != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: AlpSoftERP-iOS-Simulator-Build
           path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/iossimulator-arm64/*.app
 
       - name: Install Apple Certificate & Provisioning Profile
-        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        if: env.HAS_APPLE_CERT == 'true'
         env:
           APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
           APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
@@ -69,7 +89,7 @@ jobs:
           echo "PROVISION_UUID=$UUID" >> "$GITHUB_ENV"
 
       - name: Build Signed iOS IPA for App Store
-        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        if: env.HAS_APPLE_CERT == 'true'
         run: |
           dotnet publish "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
             -f net10.0-ios \
@@ -80,14 +100,14 @@ jobs:
             -p:CodesignProvision="${{ env.PROVISION_UUID }}"
 
       - name: Upload Signed IPA Artifact
-        if: ${{ secrets.APPLE_P12_BASE64 != '' && secrets.APPLE_PROVISIONING_PROFILE_BASE64 != '' }}
+        if: env.HAS_APPLE_CERT == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: AlpSoftERP-iOS-Signed-IPA
           path: alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/publish/*.ipa
 
       - name: Upload IPA to App Store Connect / TestFlight
-        if: ${{ secrets.APPSTORE_ISSUER_ID != '' && secrets.APPSTORE_KEY_ID != '' && secrets.APPSTORE_KEY_P8 != '' }}
+        if: env.HAS_APPLE_CERT == 'true' && env.HAS_APPSTORE_API == 'true'
         env:
           APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
           APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
@@ -96,4 +116,5 @@ jobs:
           mkdir -p "$HOME/.private_keys"
           echo "$APPSTORE_KEY_P8" > "$HOME/.private_keys/AuthKey_${APPSTORE_KEY_ID}.p8"
           IPA_FILE=$(find "alpsoftservistakip(Phone)/bin/Release/net10.0-ios/ios-arm64/publish" -name "*.ipa" | head -n 1)
+          test -n "$IPA_FILE"
           xcrun altool --upload-app --type ios -f "$IPA_FILE" --apiKey "$APPSTORE_KEY_ID" --apiIssuer "$APPSTORE_ISSUER_ID"
