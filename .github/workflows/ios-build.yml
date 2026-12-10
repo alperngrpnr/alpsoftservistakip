@@ -24,19 +24,10 @@ jobs:
       - name: Install .NET MAUI iOS workload & match Xcode version
         run: |
           dotnet workload install maui-ios
-          dotnet workload update || true
-
-          IOS_PACK=$(find "$HOME/.dotnet/packs" /Users/runner/.dotnet/packs /usr/local/share/dotnet/packs -maxdepth 1 -type d -name "Microsoft.iOS.Sdk*" 2>/dev/null | sort -V | tail -n 1)
-          echo "Detected iOS SDK pack: $IOS_PACK"
-          REQ_MM=$(echo "$IOS_PACK" | grep -oE '[0-9]+\.[0-9]+$' | head -n 1)
-          echo "Required Xcode version prefix: $REQ_MM"
-
-          if [ -n "$REQ_MM" ]; then
-            MATCH_XCODE=$(ls -d /Applications/Xcode_${REQ_MM}*.app 2>/dev/null | sort -V | tail -n 1)
-            if [ -n "$MATCH_XCODE" ]; then
-              echo "Selecting matching Xcode: $MATCH_XCODE"
-              sudo xcode-select -s "$MATCH_XCODE/Contents/Developer"
-            fi
+          if [ -d "/Applications/Xcode_26.0.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.0.app/Contents/Developer
+          elif [ -d "/Applications/Xcode_26.0.1.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_26.0.1.app/Contents/Developer
           fi
           xcodebuild -version
 
