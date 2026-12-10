@@ -50,11 +50,28 @@ jobs:
       - name: Build iOS Simulator Verification (No Apple Certs Needed Yet)
         if: env.HAS_APPLE_CERT != 'true'
         run: |
+          set +e
           dotnet build "alpsoftservistakip(Phone)/alpsoftservistakip(Phone).csproj" \
             -f net10.0-ios \
             -p:TargetFrameworks=net10.0-ios \
             -c Release \
-            -p:RuntimeIdentifier=iossimulator-arm64
+            -p:RuntimeIdentifier=iossimulator-arm64 > build.log 2>&1
+          EXIT_CODE=$?
+          cat build.log
+          if [ $EXIT_CODE -ne 0 ]; then
+            echo "::error::Xcode: $(xcodebuild -version | tr '\n' ' ')"
+            grep -iE "error|fatal|MSB|NETSDK|workload|Xcode" build.log | tail -n 15 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit $EXIT_CODE
+
+      - name: Upload Build Log On Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-failure-log
+          path: build.log
 
       - name: Upload iOS Simulator Build Artifact
         if: env.HAS_APPLE_CERT != 'true'
