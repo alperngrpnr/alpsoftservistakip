@@ -1,4 +1,4 @@
-﻿using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Helpers;
 using alpsoftservistakip.Models;
 using alpsoftservistakip.Services;
 using System;
@@ -529,15 +529,18 @@ namespace alpsoftservistakip
                     aciklama = $"{aciklama} (${toplamUsd:N2} × {kur:N2} ₺)";
                 }
 
+                bool cariSecili = musteriId.HasValue && musteriId.Value > 0;
+                string apiOdemeTuru = cariSecili ? "Veresiye" : odeme;
+
                 SatisTamamlaDto model =
                     new SatisTamamlaDto
                     {
                         MusteriId = musteriId,
-                        OdemeTuru = odeme,
+                        OdemeTuru = apiOdemeTuru,
                         Aciklama = aciklama,
                         BranchId = seciliSubeId,
                         Kur = kur,
-                        KasaTutarTl = kasaTutarTl,
+                        KasaTutarTl = cariSecili ? 0m : kasaTutarTl,
                         Kalemler = new List<SatisKalemDto>()
                     };
 
@@ -629,22 +632,6 @@ namespace alpsoftservistakip
                                     Tutar = pesinOdenenTl,
                                     OdemeTuru = pesinOdemeYontemi,
                                     Aciklama = $"Peşinat ({sonuc.FisNo})"
-                                };
-                                var tahContent = new StringContent(
-                                    Newtonsoft.Json.JsonConvert.SerializeObject(tahsilatHareket),
-                                    System.Text.Encoding.UTF8,
-                                    "application/json");
-                                await client.PostAsync(ApiConfig.Api + "/Cariler/hareket", tahContent);
-                            }
-                            else if (odeme != "Veresiye" && odeme != "Kısmi Ödeme" && kasaTutarTl > 0)
-                            {
-                                var tahsilatHareket = new CariHareketEkleDto
-                                {
-                                    CariID = musteriId.Value,
-                                    IslemTipi = "Tahsilat",
-                                    Tutar = kasaTutarTl,
-                                    OdemeTuru = odeme,
-                                    Aciklama = $"Satış Tahsilatı ({sonuc.FisNo})"
                                 };
                                 var tahContent = new StringContent(
                                     Newtonsoft.Json.JsonConvert.SerializeObject(tahsilatHareket),
