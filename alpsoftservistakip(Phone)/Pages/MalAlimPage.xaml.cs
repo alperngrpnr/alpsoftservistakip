@@ -11,6 +11,7 @@ public partial class MalAlimPage : ContentPage
     private readonly int _preselectUrunId;
     private List<StokUrunListeDto> _urunler = new();
     private List<StokTedarikciDto> _tedarikciler = new();
+    private List<ToptanciListeDto> _toptancilar = new();
     private decimal _usdKur = 38.50m;
     private bool _yuklendi;
 
@@ -73,6 +74,7 @@ public partial class MalAlimPage : ContentPage
         }
 
         var (topOk, topList, _) = topTask.Result;
+        _toptancilar = topOk && topList != null ? topList : new();
         if (topOk && topList != null)
         {
             foreach (var top in topList)
@@ -226,6 +228,26 @@ public partial class MalAlimPage : ContentPage
             var (ok, _, err) = await _apiService.PostAsync<StokMalAlimDto, object>("Stok/MalAlimGirisi", dto);
             if (ok)
             {
+                if (!string.IsNullOrWhiteSpace(tedarikciAdi))
+                {
+                    var eslesenTop = _toptancilar.FirstOrDefault(x =>
+                        string.Equals(x.FirmaAdi?.Trim(), tedarikciAdi.Trim(), StringComparison.OrdinalIgnoreCase));
+                    if (eslesenTop != null && eslesenTop.ID > 0)
+                    {
+                        await _apiService.PostAsync<object, object>("Toptanci/parca-alimi-ekle", new
+                        {
+                            ToptanciID = eslesenTop.ID,
+                            ParcaAdi = urun.UrunAdi,
+                            Adet = adet,
+                            BirimFiyati = birimAlis,
+                            OdenenTutar = odenen,
+                            Aciklama = string.IsNullOrWhiteSpace(dto.Aciklama)
+                                ? "Stok Mal Alımı"
+                                : $"Stok Mal Alımı - {dto.Aciklama}"
+                        });
+                    }
+                }
+
                 await GlassModal.AlertAsync(this, "Başarılı", $"{urun.UrunAdi} için +{adet} adet mal alımı kaydedildi.", "Tamam");
                 await Navigation.PopAsync();
             }

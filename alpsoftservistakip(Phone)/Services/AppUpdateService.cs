@@ -23,13 +23,19 @@ namespace alpsoftservistakip_Phone_.Services
 
         [JsonProperty("forceUpdate")]
         public bool ForceUpdate { get; set; }
+
+        [JsonProperty("playStoreVersionCode")]
+        public int PlayStoreVersionCode { get; set; }
+
+        [JsonProperty("playStoreVersionName")]
+        public string PlayStoreVersionName { get; set; } = string.Empty;
     }
 
     public class AppUpdateService
     {
         private const string MANIFEST_URL = "https://alpsoftservistakip.com/updates/android-version.json";
         private readonly HttpClient _http;
-#if !PLAY_STORE && !IOS
+#if !IOS
         private bool _checkedThisSession;
 #endif
 
@@ -45,31 +51,14 @@ namespace alpsoftservistakip_Phone_.Services
 
         public async Task CheckAndPromptAsync(Page page, bool silentIfLatest = true)
         {
-#if PLAY_STORE || IOS
+#if IOS
             if (!silentIfLatest)
             {
-#if IOS
                 await GlassModal.AlertAsync(
                     page,
                     "App Store Güncellemeleri",
                     $"Mevcut sürüm: v{CurrentVersionName}\n\niOS sürümünde uygulama güncellemeleri App Store üzerinden otomatik olarak sunulur.",
                     "Tamam");
-#else
-                bool openStore = await GlassModal.ConfirmAsync(
-                    page,
-                    "Google Play Güncellemeleri",
-                    $"Mevcut sürüm: v{CurrentVersionName}\n\nGoogle Play sürümünde uygulama güncellemeleri Play Store üzerinden otomatik olarak sunulur.",
-                    "Play Store'u Aç",
-                    "Tamam");
-                if (openStore)
-                {
-                    try
-                    {
-                        await Launcher.Default.OpenAsync($"https://play.google.com/store/apps/details?id={AppInfo.Current.PackageName}");
-                    }
-                    catch { }
-                }
-#endif
             }
             return;
 #else
@@ -84,6 +73,17 @@ namespace alpsoftservistakip_Phone_.Services
                 var json = await _http.GetStringAsync(url);
                 var manifest = JsonConvert.DeserializeObject<AndroidUpdateManifest>(json);
 
+#if PLAY_STORE
+                if (manifest == null)
+                {
+                    if (!silentIfLatest)
+                        await GlassModal.AlertAsync(page, "Güncelleme", "Güncelleme bilgisi okunamadı.", "Tamam");
+                    return;
+                }
+
+                int targetCode = manifest.PlayStoreVersionCode > 0 ? manifest.PlayStoreVersionCode : manifest.VersionCode;
+                string targetName = !string.IsNullOrWhiteSpace(manifest.PlayStoreVersionName) ? manifest.PlayStoreVersionName : manifest.VersionName;
+#else
                 if (manifest == null || string.IsNullOrWhiteSpace(manifest.ApkUrl))
                 {
                     if (!silentIfLatest)
@@ -91,7 +91,11 @@ namespace alpsoftservistakip_Phone_.Services
                     return;
                 }
 
-                if (manifest.VersionCode <= CurrentVersionCode)
+                int targetCode = manifest.VersionCode;
+                string targetName = manifest.VersionName;
+#endif
+
+                if (targetCode <= CurrentVersionCode)
                 {
                     if (!silentIfLatest)
                     {
@@ -110,11 +114,11 @@ namespace alpsoftservistakip_Phone_.Services
 
                 string mesaj = LocalizationService.CurrentLang switch
                 {
-                    "en" => $"New version available: v{manifest.VersionName}\nCurrent version: v{CurrentVersionName}",
-                    "de" => $"Neue Version verfügbar: v{manifest.VersionName}\nAktuelle Version: v{CurrentVersionName}",
-                    "sq" => $"Version i ri i disponueshëm: v{manifest.VersionName}\nVersioni aktual: v{CurrentVersionName}",
-                    "pl" => $"Dostępna nowa wersja: v{manifest.VersionName}\nAktualna wersja: v{CurrentVersionName}",
-                    _ => $"Yeni sürüm hazır: v{manifest.VersionName}\nMevcut sürüm: v{CurrentVersionName}"
+                    "en" => $"New version available: v{targetName}\nCurrent version: v{CurrentVersionName}",
+                    "de" => $"Neue Version verfügbar: v{targetName}\nAktuelle Version: v{CurrentVersionName}",
+                    "sq" => $"Version i ri i disponueshëm: v{targetName}\nVersioni aktual: v{CurrentVersionName}",
+                    "pl" => $"Dostępna nowa wersja: v{targetName}\nAktualna wersja: v{CurrentVersionName}",
+                    _ => $"Yeni sürüm hazır: v{targetName}\nMevcut sürüm: v{CurrentVersionName}"
                 };
                 if (!string.IsNullOrWhiteSpace(manifest.Notes))
                 {
@@ -129,6 +133,19 @@ namespace alpsoftservistakip_Phone_.Services
                     mesaj += $"\n\n{notesLabel}\n{manifest.Notes}";
                 }
 
+#if PLAY_STORE
+                bool guncelle = manifest.ForceUpdate
+                    ? await GlassModal.ConfirmAsync(page, "Zorunlu Güncelleme", mesaj, "Play Store'da Güncelle", "Kapat")
+                    : await GlassModal.ConfirmAsync(page, "Yeni Güncelleme Mevcut", mesaj, "Play Store'da Güncelle", "Daha Sonra");
+
+                if (!guncelle) return;
+
+                try
+                {
+                    await Launcher.Default.OpenAsync($"https://play.google.com/store/apps/details?id={AppInfo.Current.PackageName}");
+                }
+                catch { }
+#else
                 bool guncelle = manifest.ForceUpdate
                     ? await GlassModal.ConfirmAsync(page, "Zorunlu Güncelleme", mesaj, "Şimdi Güncelle", "Kapat")
                     : await GlassModal.ConfirmAsync(page, "Yeni Güncelleme Mevcut", mesaj, "Şimdi Güncelle", "Daha Sonra");
@@ -136,6 +153,7 @@ namespace alpsoftservistakip_Phone_.Services
                 if (!guncelle) return;
 
                 await DownloadAndInstallAsync(page, manifest.ApkUrl);
+#endif
             }
             catch (Exception ex)
             {

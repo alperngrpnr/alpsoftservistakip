@@ -22,6 +22,7 @@ namespace alpsoftservistakip
         private List<StokUrunListeDto> _tumUrunler = new List<StokUrunListeDto>();
         private List<StokUrunListeDto> _urunler = new List<StokUrunListeDto>();
         private List<StokTedarikciDto> _toptancilar = new List<StokTedarikciDto>();
+        private List<ToptanciListeDto> _toptanciYonetimListesi = new List<ToptanciListeDto>();
         private List<StokMalAlimKayitDto> _tumMalAlimKayitlari = new List<StokMalAlimKayitDto>();
         private List<BranchDto> _subeler = new List<BranchDto>();
 
@@ -189,6 +190,7 @@ namespace alpsoftservistakip
                     catch { }
 
                     // 2) Toptancı Yönetimi tablosundaki toptancılar (şubeli ve genel)
+                    var toptanciYonetim = new List<ToptanciListeDto>();
                     var toptanciUrls = new List<string> { ApiConfig.Api + "/Toptanci/liste" };
                     if (Class1.AktifSubeId > 0)
                         toptanciUrls.Insert(0, $"{ApiConfig.Api}/Toptanci/liste?branchId={Class1.AktifSubeId}");
@@ -205,6 +207,8 @@ namespace alpsoftservistakip
                             {
                                 string ad = top?.FirmaAdi?.Trim();
                                 if (string.IsNullOrWhiteSpace(ad)) continue;
+                                if (!toptanciYonetim.Any(x => x.ID == top.ID))
+                                    toptanciYonetim.Add(top);
                                 if (eklenenAdlar.Add(ad))
                                 {
                                     birlesik.Add(new StokTedarikciDto
@@ -219,6 +223,7 @@ namespace alpsoftservistakip
                         }
                         catch { }
                     }
+                    _toptanciYonetimListesi = toptanciYonetim;
                 }
 
                 // 3) Ürün kartlarında kayıtlı tedarikçi adları varsa onları da ekle
@@ -1288,6 +1293,32 @@ namespace alpsoftservistakip
                         string err = await response.Content.ReadAsStringAsync();
                         global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Mal alımı kaydedilemedi:\n" + err, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(toptanciAdi))
+                    {
+                        var eslesenTop = _toptanciYonetimListesi.FirstOrDefault(x =>
+                            string.Equals(x?.FirmaAdi?.Trim(), toptanciAdi.Trim(), StringComparison.OrdinalIgnoreCase));
+                        if (eslesenTop != null && eslesenTop.ID > 0)
+                        {
+                            try
+                            {
+                                var topPayload = new
+                                {
+                                    ToptanciID = eslesenTop.ID,
+                                    ParcaAdi = seciliUrun.UrunAdi,
+                                    Adet = adet,
+                                    BirimFiyati = birimAlis,
+                                    OdenenTutar = odenenTutar,
+                                    Aciklama = string.IsNullOrWhiteSpace(dto.Aciklama)
+                                        ? "Stok Mal Alımı"
+                                        : $"Stok Mal Alımı - {dto.Aciklama}"
+                                };
+                                var topContent = new StringContent(JsonConvert.SerializeObject(topPayload), Encoding.UTF8, "application/json");
+                                await client.PostAsync(ApiConfig.Api + "/Toptanci/parca-alimi-ekle", topContent);
+                            }
+                            catch { }
+                        }
                     }
 
                     string tedarikciMesaj = !string.IsNullOrWhiteSpace(toptanciAdi) ? toptanciAdi : "Belirtilmedi";

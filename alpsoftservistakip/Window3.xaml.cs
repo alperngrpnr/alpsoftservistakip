@@ -482,8 +482,92 @@ namespace alpsoftservistakip
             _ = InitLiveCurrencyTickerAsync();
             _ = KontrolEtVeresiyeVadesiAsync();
             _ = UpdateNotesService.ShowIfNewVersionAsync(this);
+            _ = CheckMicrosoftStoreUpdateAsync();
             await SyncGunSonuSettingsAsync();
             await CheckAutoGunSonuAsync();
+        }
+
+        private async Task CheckMicrosoftStoreUpdateAsync()
+        {
+            try
+            {
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory ?? "";
+                if (baseDir.IndexOf("WindowsApps", StringComparison.OrdinalIgnoreCase) < 0)
+                    return;
+
+                string localVerStr = null;
+                var candidates = new[]
+                {
+                    System.IO.Path.Combine(baseDir, "AppxManifest.xml"),
+                    System.IO.Path.Combine(baseDir, "..", "AppxManifest.xml")
+                };
+                foreach (var path in candidates)
+                {
+                    if (!System.IO.File.Exists(path)) continue;
+                    string manifestXml = System.IO.File.ReadAllText(path);
+                    var m = System.Text.RegularExpressions.Regex.Match(
+                        manifestXml,
+                        @"<Identity\b[^>]*\bVersion\s*=\s*""(\d+\.\d+\.\d+\.\d+)""",
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    if (m.Success)
+                    {
+                        localVerStr = m.Groups[1].Value;
+                        break;
+                    }
+                }
+
+                if (!Version.TryParse(localVerStr, out var localVer))
+                    return;
+
+                using (var client = alpsoftservistakip.Services.ApiClientFactory.Create())
+                {
+                    string url = $"https://alpsoftservistakip.com/updates/windows-store-version.json?t={DateTimeOffset.UtcNow.ToUnixTimeSeconds()}";
+                    string json = await client.GetStringAsync(url);
+                    var info = JsonConvert.DeserializeObject<MicrosoftStoreVersionManifest>(json);
+                    if (info == null || !Version.TryParse(info.Version, out var remoteVer))
+                        return;
+
+                    if (remoteVer <= localVer)
+                        return;
+
+                    string mesaj = $"AlpSoft ERP için Microsoft Store'da yeni bir güncelleme (v{info.Version}) mevcut!\nMevcut sürüm: v{localVer}";
+                    if (!string.IsNullOrWhiteSpace(info.Notes))
+                        mesaj += $"\n\nYenilikler:\n{info.Notes}";
+                    mesaj += "\n\nŞimdi Microsoft Store'u açıp güncellemek ister misiniz?";
+
+                    await Dispatcher.InvokeAsync(() =>
+                    {
+                        var res = MessageBox.Show(this, mesaj, "Yeni Güncelleme Mevcut", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                        if (res == MessageBoxResult.Yes)
+                        {
+                            string storeUrl = !string.IsNullOrWhiteSpace(info.StoreUrl)
+                                ? info.StoreUrl
+                                : "ms-windows-store://pdp/?ProductId=9P3NQW553H2T";
+                            try
+                            {
+                                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(storeUrl) { UseShellExecute = true });
+                            }
+                            catch
+                            {
+                                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://apps.microsoft.com/detail/9P3NQW553H2T") { UseShellExecute = true });
+                            }
+                        }
+                    });
+                }
+            }
+            catch { }
+        }
+
+        private sealed class MicrosoftStoreVersionManifest
+        {
+            [JsonProperty("version")]
+            public string Version { get; set; }
+
+            [JsonProperty("notes")]
+            public string Notes { get; set; }
+
+            [JsonProperty("storeUrl")]
+            public string StoreUrl { get; set; }
         }
 
         public void UygulaKullaniciYetkileri()
