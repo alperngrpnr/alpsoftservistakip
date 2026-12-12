@@ -32,12 +32,12 @@ namespace alpsoftservistakip_Phone_
 
             try
             {
-                var splashPage = new Pages.SplashPage(_apiService, _biometricService);
-                return new Window(splashPage);
+                var loginPage = new LoginPage(_apiService, _biometricService);
+                return new Window(new NavigationPage(loginPage));
             }
             catch (Exception ex)
             {
-                return BuildErrorWindow("Açılış Ekranı Hatası", ex);
+                return BuildErrorWindow("LoginPage Başlatma Hatası", ex);
             }
         }
 

@@ -11,6 +11,7 @@ namespace alpsoftservistakip_Phone_
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
+            try { Plugin.Fingerprint.CrossFingerprint.SetCurrentActivityResolver(() => this); } catch { }
             try
             {
                 if (Window != null && !OperatingSystem.IsAndroidVersionAtLeast(35))

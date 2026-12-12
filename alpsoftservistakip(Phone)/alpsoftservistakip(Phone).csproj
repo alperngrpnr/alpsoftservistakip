@@ -21,8 +21,8 @@
 		<ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(AndroidPackageFormat)' != 'aab'">com.alpsoft.servistakip</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>2.13.2</ApplicationDisplayVersion>
-		<ApplicationVersion>33</ApplicationVersion>
+		<ApplicationDisplayVersion>2.13.3</ApplicationDisplayVersion>
+		<ApplicationVersion>34</ApplicationVersion>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(AndroidPackageFormat)' == 'aab'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(AndroidPackageFormat)' != 'aab'">21.0</SupportedOSPlatformVersion>

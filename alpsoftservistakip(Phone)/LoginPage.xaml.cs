@@ -24,23 +24,26 @@ public partial class LoginPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-
-        UpdateLanguageButtons();
-
-        // GlassModal kapatıldığında OnAppearing tekrar tetiklenir; aktif giriş/form durumunu sıfırlama
-        if (_initialAppearingDone)
+        try
         {
+            UpdateLanguageButtons();
+
+            // GlassModal kapatıldığında OnAppearing tekrar tetiklenir; aktif giriş/form durumunu sıfırlama
+            if (_initialAppearingDone)
+            {
+                LocalizationService.LocalizePage(this);
+                return;
+            }
+            _initialAppearingDone = true;
+
+            RefreshSavedAccountsUi();
             LocalizationService.LocalizePage(this);
-            return;
+
+            await CheckBiometricAvailabilityAsync();
+            if (Window != null && Handler != null)
+                _ = CheckUpdateSilentlyAsync();
         }
-        _initialAppearingDone = true;
-
-        RefreshSavedAccountsUi();
-        LocalizationService.LocalizePage(this);
-
-        await CheckBiometricAvailabilityAsync();
-        if (Window != null && Handler != null)
-            _ = CheckUpdateSilentlyAsync();
+        catch { }
     }
 
     private void RefreshSavedAccountsUi()

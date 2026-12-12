@@ -31,7 +31,6 @@ namespace alpsoftservistakip_Phone_
             builder.Services.AddSingleton<AppUpdateService>();
 
             // ── Sayfalar ─────────────────────────────────────────
-            builder.Services.AddTransient<SplashPage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<AppShell>();
             builder.Services.AddTransient<DashboardPage>();

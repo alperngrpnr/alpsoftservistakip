@@ -1,7 +1,7 @@
 services:
   evolution-api:
     container_name: alpsoft-evolution-api
-    image: evoapicloud/evolution-api:v2.2.3
+    image: evoapicloud/evolution-api:v2.3.8
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
@@ -12,7 +12,6 @@ services:
       - DEL_INSTANCE=false
       - CONFIG_SESSION_PHONE_CLIENT=AlpSoft ERP
       - CONFIG_SESSION_PHONE_NAME=Chrome
-      - CONFIG_SESSION_PHONE_VERSION=2.3000.1057860574
       - DATABASE_PROVIDER=postgresql
       - DATABASE_CONNECTION_URI=postgresql://evolution:${EVOLUTION_DB_PASS:-alpsoft_evo_db_2026}@evolution-postgres:5432/evolution
       - DATABASE_SAVE_DATA_INSTANCE=true
