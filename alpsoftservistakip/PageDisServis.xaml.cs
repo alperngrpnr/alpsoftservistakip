@@ -19,6 +19,14 @@ namespace alpsoftservistakip
             InitializeComponent();
             ViewModel = new PageDisServisViewModel();
             DataContext = ViewModel;
+            this.IsVisibleChanged += (s, e) =>
+            {
+                if (this.IsVisible)
+                {
+                    string arama = (ViewModel?.AramaMetni == "İsim veya Model Ara..." || ViewModel?.AramaMetni == "Arama") ? "" : (ViewModel?.AramaMetni ?? "");
+                    ViewModel?.VerileriGetir(arama);
+                }
+            };
         }
 
         private void disMouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -53,6 +61,7 @@ namespace alpsoftservistakip
                     var vm = detay.DataContext as ViewModels.PageKayitOlusturViewModel;
                     if (vm != null)
                     {
+                        vm.IsFromDisServis = true;
                         if (id > 0)
                         {
                             vm.CarregarKayit(id);

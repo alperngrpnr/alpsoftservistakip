@@ -36,8 +36,10 @@ namespace alpsoftservistakip
         }
         private void AltPencere_Closing(object sender, CancelEventArgs e)
         {
-            // Hangi pencere olursa olsun, çarpıya basıldığında tüm uygulamayı kapatır
-            Application.Current.Shutdown();
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                try { Application.Current?.Shutdown(); } catch { }
+            }));
         }
 
 
@@ -58,7 +60,7 @@ namespace alpsoftservistakip
         {
             if (_degisiklikVar)
             {
-                var sonuc = MessageBox.Show(
+                var sonuc = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
                     "Kaydedilmemiş değişiklikler var. Çıkmak istiyor musunuz?",
                     "Uyarı",
                     MessageBoxButton.YesNo,
@@ -146,7 +148,7 @@ namespace alpsoftservistakip
         {
             try
             {
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     var response = await client.GetAsync($"{ApiConfig.Api}/KayitliCihazlar/{id}");
@@ -183,7 +185,7 @@ namespace alpsoftservistakip
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Hata: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Hata: " + ex.Message);
             }
         }
 
@@ -218,6 +220,55 @@ namespace alpsoftservistakip
             {
                 adsoyad_skayit.Text = "Ad Soyad*";
                 adsoyad_skayit.Foreground = Brushes.Gray;
+            }
+        }
+
+        private void btnMusteriAra_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string searchInit = (adsoyad_skayit.Text != "Ad Soyad*" && !string.IsNullOrWhiteSpace(adsoyad_skayit.Text)) ? adsoyad_skayit.Text.Trim() : "";
+                var dlg = new MusteriSecimWindow(searchInit) { Owner = this };
+                if (dlg.ShowDialog() == true && dlg.SecilenMusteri != null)
+                {
+                    var m = dlg.SecilenMusteri;
+
+                    if (!string.IsNullOrWhiteSpace(m.AdSoyad))
+                    {
+                        adsoyad_skayit.Text = m.AdSoyad.Trim();
+                        adsoyad_skayit.Foreground = Brushes.Black;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(m.Telefon))
+                    {
+                        ceptelefonu_skayit.Text = m.Telefon.Trim();
+                        ceptelefonu_skayit.Foreground = Brushes.Black;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(m.BayiAdi))
+                    {
+                        bayiadi_skayit.Text = m.BayiAdi.Trim();
+                        bayiadi_skayit.Foreground = Brushes.Black;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(m.Email))
+                    {
+                        eposta_skayit.Text = m.Email.Trim();
+                        eposta_skayit.Foreground = Brushes.Black;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(m.Adres))
+                    {
+                        adres_skayit.Text = m.Adres.Trim();
+                        adres_skayit.Foreground = Brushes.Black;
+                    }
+
+                    _degisiklikVar = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Müşteri arama penceresi açılırken hata oluştu: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -451,7 +502,7 @@ namespace alpsoftservistakip
         {
             try
             {
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
 
@@ -481,17 +532,17 @@ namespace alpsoftservistakip
                     var response = await client.PostAsync($"{ApiConfig.Api}/KayitliCihazlar", content);
 
                     if (response.IsSuccessStatusCode)
-                        MessageBox.Show("✅ Kayıt başarıyla eklendi");
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("✅ Kayıt başarıyla eklendi");
                     else
                     {
                         var err = await response.Content.ReadAsStringAsync();
-                        MessageBox.Show("HATA: " + err);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("HATA: " + err);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("HATA: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("HATA: " + ex.Message);
             }
         }
 
@@ -502,7 +553,7 @@ namespace alpsoftservistakip
         {
             if (_degisiklikVar)
             {
-                var sonuc = MessageBox.Show(
+                var sonuc = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
                     "Kaydedilmemiş değişiklikler var. Geri dönmek istiyor musunuz?",
                     "Uyarı",
                     MessageBoxButton.YesNo,
@@ -590,7 +641,7 @@ namespace alpsoftservistakip
         {
             if (imeino_skayit.Text.Length < 15 || imeino_skayit.Text == "IMEI No")
             {
-                MessageBox.Show("Geçerli bir IMEI girin!");
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Geçerli bir IMEI girin!");
                 return;
             }
             Clipboard.SetText(imeino_skayit.Text);

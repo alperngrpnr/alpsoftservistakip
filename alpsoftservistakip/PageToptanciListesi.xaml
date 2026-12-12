@@ -1,4 +1,4 @@
-<Page x:Class="alpsoftservistakip.PageToptanciListesi"
+﻿<Page x:Class="alpsoftservistakip.PageToptanciListesi"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -10,7 +10,7 @@
       Title="Toptancı Yönetimi">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="PrimaryColor" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FFD026"/>
         <SolidColorBrush x:Key="SecondaryDark" Color="#F8FAFC"/>
 
         <Style TargetType="DataGrid">
@@ -41,7 +41,7 @@
             <Setter Property="Foreground" Value="#F8FAFC"/>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#1E3A8A"/>
+                    <Setter Property="Background" Value="#0E121A"/>
                     <Setter Property="Foreground" Value="#FFFFFF"/>
                 </Trigger>
                 <Trigger Property="IsMouseOver" Value="True">
@@ -88,8 +88,7 @@
 
         <Style x:Key="TopBackBtn" TargetType="Button" BasedOn="{StaticResource TopActionBtn}">
             <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="BorderBrush" Value="#252D3D"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="#334155"/>
@@ -98,17 +97,175 @@
         </Style>
 
         <Style x:Key="TopPrimaryBtn" TargetType="Button" BasedOn="{StaticResource TopActionBtn}">
-            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Background" Value="#FFD026"/>
+            <Setter Property="Foreground" Value="#121418"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#1D4ED8"/>
+                    <Setter Property="Background" Value="#FFE0B310"/>
                 </Trigger>
             </Style.Triggers>
+        </Style>
+
+        <!-- Mod Sekme Pill Stili -->
+        <Style x:Key="ModeSwitchPillStyle" TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Hızlı Tarih Pill Stili -->
+        <Style x:Key="QuickDateButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1A2233"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="13,0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#EAB308"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Koyu DatePicker Stili -->
+        <Style TargetType="{x:Type DatePicker}">
+            <Setter Property="CalendarStyle" Value="{DynamicResource ModernDarkCalendarStyle}"/>
+            <Setter Property="Background" Value="#141923"/>
+            <Setter Property="BorderBrush" Value="#283347"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Width" Value="132"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DatePicker}">
+                        <Grid x:Name="PART_Root">
+                            <Border x:Name="borderRoot" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <DatePickerTextBox x:Name="PART_TextBox"
+                                                       Grid.Column="0"
+                                                       Foreground="{TemplateBinding Foreground}"
+                                                       Background="Transparent"
+                                                       BorderThickness="0"
+                                                       Padding="10,0"
+                                                       VerticalContentAlignment="Center"
+                                                       Focusable="False"
+                                                       IsReadOnly="True">
+                                        <DatePickerTextBox.Style>
+                                            <Style TargetType="{x:Type DatePickerTextBox}">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                                                            <Grid>
+                                                                <TextBox x:Name="PART_TextBox"
+                                                                         Text="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}, StringFormat='dd.MM.yyyy'}"
+                                                                         Background="Transparent"
+                                                                         Foreground="#F8FAFC"
+                                                                         FontWeight="SemiBold"
+                                                                         FontSize="12.5"
+                                                                         BorderThickness="0"
+                                                                         VerticalContentAlignment="Center"
+                                                                         Padding="0"
+                                                                         IsReadOnly="True"/>
+                                                                <TextBlock x:Name="PART_Watermark"
+                                                                           Text="Tarih Seç..."
+                                                                           Foreground="#64748B"
+                                                                           VerticalAlignment="Center"
+                                                                           FontSize="11.5"
+                                                                           Padding="2,0,0,0"
+                                                                           Visibility="Collapsed"/>
+                                                            </Grid>
+                                                            <ControlTemplate.Triggers>
+                                                                <DataTrigger Binding="{Binding Path=SelectedDate, RelativeSource={RelativeSource AncestorType={x:Type DatePicker}}}" Value="{x:Null}">
+                                                                    <Setter TargetName="PART_Watermark" Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </DatePickerTextBox.Style>
+                                    </DatePickerTextBox>
+
+                                    <Button x:Name="PART_Button"
+                                            Grid.Column="1"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Width="32"
+                                            Cursor="Hand"
+                                            Focusable="False">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="btnBorder" Background="Transparent" CornerRadius="0,7,7,0">
+                                                    <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                                               Foreground="#FFD026" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="btnBorder" Property="Background" Value="#222C3E"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_Root}" StaysOpen="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borderRoot" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="borderRoot" Property="Background" Value="#1B2230"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Page.Resources>
 
     <Grid Margin="30">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -118,21 +275,29 @@
         <Grid Grid.Row="0" Margin="0,0,0,20">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Width="5" Height="35" Background="{StaticResource PrimaryColor}" Margin="0,0,15,0" CornerRadius="2"/>
-                <TextBlock Text="Toptancı Yönetimi" FontSize="28" FontWeight="ExtraBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                <TextBlock x:Name="txtSayfaBaslik" Text="Toptancı Yönetimi" FontSize="28" FontWeight="ExtraBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
             </StackPanel>
 
             <Button HorizontalAlignment="Right" Content="ANA MENÜYE DÖN" Width="220" Click="btnGeri_Click" Style="{StaticResource TopBackBtn}"/>
         </Grid>
 
-        <!-- Arama ve Cari Ekle -->
-        <Grid Grid.Row="1" Margin="0,0,0,20">
+        <!-- Arama, Görünüm & Tarih Aralığı Filtreleme -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal">
+                <!-- Görünüm Modu -->
+                <Border Background="#151923" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,0,14,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="btnModToptancilar" Content="🏢 Toptancı Bakiyeleri" Style="{StaticResource ModeSwitchPillStyle}" Background="#FFD026" Foreground="#0D1017" FontWeight="Bold" Click="BtnMod_Click" Tag="toptancilar" Margin="0,0,4,0"/>
+                        <Button x:Name="btnModAlimGecmisi" Content="📦 Alım Geçmişi (Kimden Ne Alındı)" Style="{StaticResource ModeSwitchPillStyle}" Background="Transparent" Foreground="#94A3B8" FontWeight="SemiBold" Click="BtnMod_Click" Tag="alimlari"/>
+                    </StackPanel>
+                </Border>
+
                 <!-- Arama Kutusu -->
-                <Border Width="400" Height="45" CornerRadius="10" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1">
+                <Border Width="290" Height="45" CornerRadius="10" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1">
                     <Grid>
                         <TextBox x:Name="txtArama" Background="Transparent" Foreground="#F8FAFC" BorderThickness="0" Padding="15,0" 
-                                 VerticalContentAlignment="Center" FontSize="14" TextChanged="txtArama_TextChanged" CaretBrush="#3B82F6"/>
-                        <TextBlock Text="Toptancı Adı Ara..." Foreground="#64748B" Margin="15,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                 VerticalContentAlignment="Center" FontSize="14" TextChanged="txtArama_TextChanged" CaretBrush="#FFD026"/>
+                        <TextBlock Text="Toptancı / Parça Ara..." Foreground="#64748B" Margin="15,0" VerticalAlignment="Center" IsHitTestVisible="False">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -148,8 +313,8 @@
                 </Border>
 
                 <!-- Arama Temizle -->
-                <Button Content="Temizle" Margin="10,0,0,0" Height="45" Width="100" Click="btnTemizle_Click"
-                        Background="#181D29" Foreground="#94A3B8" FontWeight="SemiBold" BorderBrush="#252D3D" BorderThickness="1" Cursor="Hand">
+                <Button Content="Temizle" Margin="10,0,0,0" Height="45" Width="90" Click="btnTemizle_Click"
+                        Background="#1E293B" Foreground="#94A3B8" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="10"/>
@@ -159,15 +324,52 @@
             </StackPanel>
 
             <!-- Sağ Taraf: CARİ EKLE BUTONU -->
-            <Button Content="+ YENİ TOPTANCI EKLE" Style="{StaticResource TopPrimaryBtn}" Width="250" HorizontalAlignment="Right" Click="btnYeniToptanci_Click"/>
+            <Button Content="+ YENİ TOPTANCI EKLE" Style="{StaticResource TopPrimaryBtn}" Width="240" HorizontalAlignment="Right" Click="btnYeniToptanci_Click"/>
         </Grid>
 
-        <!-- DataGrid (Tablo) -->
-        <Border Grid.Row="2" Background="#151923" CornerRadius="12" Padding="15" BorderBrush="#252D3D" BorderThickness="1">
+        <!-- Tarih Aralığı Çubuğu -->
+        <Border Grid.Row="2" Background="#151923" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="12" Padding="16,11" Margin="0,0,0,15">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#1F2430" BorderBrush="#333C4D" BorderThickness="1" CornerRadius="7" Padding="10,5" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="📅 Tarih Aralığı" Foreground="#FFD026" FontWeight="Bold" FontSize="12"/>
+                    </Border>
+
+                    <TextBlock Text="Başlangıç" Foreground="#64748B" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker x:Name="dpBaslangic" SelectedDateChanged="DateFilter_Changed"/>
+                    <TextBlock Text="—" Foreground="#475569" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0"/>
+                    <TextBlock Text="Bitiş" Foreground="#64748B" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <DatePicker x:Name="dpBitis" SelectedDateChanged="DateFilter_Changed"/>
+
+                    <Border Width="1" Height="22" Background="#252D3D" Margin="14,0,14,0" VerticalAlignment="Center"/>
+
+                    <Button x:Name="btnTarihBugun" Content="Bugün" Style="{StaticResource QuickDateButtonStyle}" Click="BtnHizliTarih_Click" Tag="bugun"/>
+                    <Button x:Name="btnTarihHafta" Content="Bu Hafta" Style="{StaticResource QuickDateButtonStyle}" Click="BtnHizliTarih_Click" Tag="hafta"/>
+                    <Button x:Name="btnTarihAy" Content="Bu Ay" Style="{StaticResource QuickDateButtonStyle}" Click="BtnHizliTarih_Click" Tag="ay"/>
+                    <Button x:Name="btnTarihTumu" Content="Tüm Tarihler" Style="{StaticResource QuickDateButtonStyle}" Background="#FFD026" Foreground="#121418" Click="BtnHizliTarih_Click" Tag="tumu" Margin="0"/>
+                </StackPanel>
+
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#10281F" BorderBrush="#1F4D3A" BorderThickness="1" CornerRadius="8" Padding="12,5">
+                    <TextBlock x:Name="txtDonemOzeti" Text="" Foreground="#34D399" FontWeight="Bold" FontSize="12.5"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- DataGrid Alanı (Tablo 1: Toptancılar / Tablo 2: Alım Geçmişi) -->
+        <Border Grid.Row="3" Background="#151923" CornerRadius="12" Padding="15" BorderBrush="#252D3D" BorderThickness="1">
+            <Grid>
             <DataGrid x:Name="dgToptancilar" AutoGenerateColumns="False" IsReadOnly="True" 
                       SelectionMode="Single" MouseDoubleClick="dgToptancilar_MouseDoubleClick">
+                <DataGrid.ContextMenu>
+                    <ContextMenu Background="#151923" BorderBrush="#252D3D">
+                        <MenuItem Header="🔍 Hesap Detayı" Click="menuDetay_Click" Foreground="#F8FAFC" FontWeight="SemiBold"/>
+                        <MenuItem Header="✏️ Bilgileri Düzenle" Click="menuDuzenle_Click" Foreground="#FFD026" FontWeight="SemiBold"/>
+                        <Separator Background="#252D3D"/>
+                        <MenuItem Header="🗑️ Toptancıyı Sil" Click="menuSil_Click" Foreground="#F87171" FontWeight="SemiBold"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Kayıt No" Binding="{Binding ID}" Width="100"/>
+                    <DataGridTextColumn Header="Kayıt No" Binding="{Binding ID}" Width="80"/>
                     <DataGridTextColumn Header="Firma Adı" Binding="{Binding FirmaAdi}" Width="*">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
@@ -177,10 +379,69 @@
                             </Style>
                         </DataGridTextColumn.ElementStyle>
                     </DataGridTextColumn>
-                    <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" Width="150"/>
-                    <DataGridTextColumn Header="Oluşturulma Tarihi" Binding="{Binding OlusturulmaTarihi, StringFormat=dd.MM.yyyy}" Width="200"/>
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}" Width="140"/>
+                    <DataGridTextColumn Header="Dönem Alınan Adet" Binding="{Binding DonemAlimSayisi}" Width="140"/>
+                    <DataGridTextColumn Header="Dönem Alım ($)" Binding="{Binding DonemAlisTutar, StringFormat='${0:N2}'}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Foreground" Value="#38BDF8"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Güncel Borç ($)" Binding="{Binding GuncelBorc, StringFormat='${0:N2}'}" Width="140">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Foreground" Value="#F87171"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Header="İşlem" Width="90">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Click="btnSatirSil_Click" 
+                                        Background="#DC2626" Foreground="#FFFFFF" BorderThickness="0"
+                                        FontSize="11" FontWeight="SemiBold" Height="28" Padding="12,0" Cursor="Hand"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center" Content="Sil">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="6"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
+
+            <DataGrid x:Name="dgAlimGecmisi" Visibility="Collapsed" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" MouseDoubleClick="DgAlimGecmisi_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tarih" Binding="{Binding IslemTarihi, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
+                    <DataGridTextColumn Header="Toptancı Firma" Binding="{Binding ToptanciFirmaAdi}" Width="1.1*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Foreground" Value="#FFD026"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Alınan Parça / İşlem" Binding="{Binding ParcaAdi}" Width="1.4*"/>
+                    <DataGridTextColumn Header="Adet" Binding="{Binding Adet}" Width="70"/>
+                    <DataGridTextColumn Header="Birim ($)" Binding="{Binding BirimFiyati, StringFormat='${0:N2}'}" Width="110"/>
+                    <DataGridTextColumn Header="Toplam ($)" Binding="{Binding ToplamTutar, StringFormat='${0:N2}'}" Width="120"/>
+                    <DataGridTextColumn Header="Ödenen ($)" Binding="{Binding OdenenTutar, StringFormat='${0:N2}'}" Width="120"/>
+                    <DataGridTextColumn Header="Kalan Borç ($)" Binding="{Binding BorcluTutar, StringFormat='${0:N2}'}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            </Grid>
         </Border>
     </Grid>
 </Page>

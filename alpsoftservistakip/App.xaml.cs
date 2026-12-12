@@ -1,27 +1,67 @@
 using System;
+using System.Net;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
+using Velopack;
 
 namespace alpsoftservistakip
 {
     public partial class App : Application
     {
         public static int AktifSirketId { get; set; }
-        
-        public async void Application_Startup(object sender, StartupEventArgs e)
+
+        protected override void OnStartup(StartupEventArgs e)
         {
-            // Splash ekranı
-            Window11 splash = new Window11();
-            splash.Show();
+            this.DispatcherUnhandledException += App_DispatcherUnhandledException;
+            TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+            try
+            {
+                if (alpsoftservistakip.Properties.Settings.Default.NeedsSettingsUpgrade)
+                {
+                    alpsoftservistakip.Properties.Settings.Default.Upgrade();
+                    alpsoftservistakip.Properties.Settings.Default.NeedsSettingsUpgrade = false;
+                    alpsoftservistakip.Properties.Settings.Default.Save();
+                }
+            }
+            catch { }
 
-            // Splash kendi updaterını çalıştırır
-            await splash.CheckForUpdates();
+            try
+            {
+                ServicePointManager.SecurityProtocol =
+                    SecurityProtocolType.Tls12 |
+                    (SecurityProtocolType)3072 |
+                    (SecurityProtocolType)12288;
+                ServicePointManager.DefaultConnectionLimit = 64;
+                ServicePointManager.Expect100Continue = false;
+            }
+            catch { }
 
-            splash.Close();
+            try
+            {
+                VelopackApp.Build().Run();
+            }
+            catch { }
 
-            // API üzerinden giriş yaptıktan sonra şirket belirleniyor
-            new LoginHostWindow().Show();
+            try
+            {
+                Helpers.LocalizationService.Initialize();
+            }
+            catch { }
 
-            ShutdownMode = ShutdownMode.OnLastWindowClose;
+            base.OnStartup(e);
+        }
+
+        private void App_DispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+        {
+            System.Diagnostics.Debug.WriteLine("Yakalanmayan UI hatası: " + e.Exception);
+            e.Handled = true;
+        }
+
+        private void TaskScheduler_UnobservedTaskException(object sender, UnobservedTaskExceptionEventArgs e)
+        {
+            System.Diagnostics.Debug.WriteLine("Yakalanmayan Task hatası: " + e.Exception);
+            e.SetObserved();
         }
     }
 }

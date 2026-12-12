@@ -1,0 +1,155 @@
+<Window x:Class="alpsoftservistakip.UpdateNotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yenilikler ve Güncelleme Notları"
+        Width="620"
+        Height="560"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Border Background="#0F172A"
+            BorderBrush="#334155"
+            BorderThickness="1.5"
+            CornerRadius="16"
+            Margin="12">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="6" Opacity="0.55"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Üst Başlık -->
+            <Border Grid.Row="0"
+                    Background="#1E293B"
+                    CornerRadius="16,16,0,0"
+                    Padding="24,18"
+                    BorderBrush="#334155"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Border Background="#26FFD026"
+                                    BorderBrush="#FFD026"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="10,3"
+                                    Margin="0,0,10,0">
+                                <TextBlock x:Name="txtVersionBadge"
+                                           Text="v1.3.5"
+                                           Foreground="#FFD026"
+                                           FontWeight="Bold"
+                                           FontSize="12"/>
+                            </Border>
+                            <TextBlock Text="YENİ GÜNCELLEME NOTLARI"
+                                       Foreground="#94A3B8"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock x:Name="txtTitle"
+                                   Text="Neler Yeni?"
+                                   Foreground="#F8FAFC"
+                                   FontSize="22"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="✕"
+                            Width="32"
+                            Height="32"
+                            Background="Transparent"
+                            Foreground="#94A3B8"
+                            BorderThickness="0"
+                            FontSize="16"
+                            Cursor="Hand"
+                            VerticalAlignment="Top"
+                            Click="BtnClose_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Güncelleme Maddeleri -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="24,18">
+                <ItemsControl x:Name="icNotes">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#1E293B"
+                                    BorderBrush="#334155"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="14,12"
+                                    Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Icon}"
+                                               FontSize="18"
+                                               Margin="0,0,12,0"
+                                               VerticalAlignment="Top"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}"
+                                                   Foreground="#F8FAFC"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding Description}"
+                                                   Foreground="#CBD5E1"
+                                                   FontSize="12.5"
+                                                   TextWrapping="Wrap"
+                                                   LineHeight="18"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Alt Buton -->
+            <Border Grid.Row="2"
+                    Background="#1E293B"
+                    CornerRadius="0,0,16,16"
+                    Padding="24,14"
+                    BorderBrush="#334155"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <TextBlock Text="Bu pencere her yeni güncellemede yalnızca bir kez gösterilir."
+                               Foreground="#64748B"
+                               FontSize="11.5"
+                               VerticalAlignment="Center"/>
+                    <Button Content="Anladım, Devam Et"
+                            HorizontalAlignment="Right"
+                            Padding="22,10"
+                            Background="#FFD026"
+                            Foreground="#0F172A"
+                            FontWeight="Bold"
+                            FontSize="13.5"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="BtnClose_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,8 +1,11 @@
-using System;
-using System.Data.SqlClient;
+﻿using System;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
+using Newtonsoft.Json;
+using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Models;
 
 namespace alpsoftservistakip
 {
@@ -40,7 +43,7 @@ namespace alpsoftservistakip
                 }
                 else
                 {
-                    MessageBox.Show("Girdiğiniz kod hatalı!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Girdiğiniz kod hatalı!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             // AŞAMA 2: ŞİFRE GÜNCELLEME
@@ -51,13 +54,13 @@ namespace alpsoftservistakip
 
                 if (string.IsNullOrEmpty(yeniSifre) || yeniSifre.Length < 4)
                 {
-                    MessageBox.Show("Şifre en az 4 karakter olmalıdır!");
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şifre en az 4 karakter olmalıdır!");
                     return;
                 }
 
                 if (yeniSifre != tekrarSifre)
                 {
-                    MessageBox.Show("Şifreler uyuşmuyor!");
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şifreler uyuşmuyor!");
                     return;
                 }
 
@@ -65,37 +68,38 @@ namespace alpsoftservistakip
             }
         }
 
-        private void SifreyiGuncelle(string sifre)
+        private async void SifreyiGuncelle(string sifre)
         {
             try
             {
                 string hashedSifre = HashSifre(sifre);
-
-                using (SqlConnection conn = new SqlConnection("Server=91.247.168.204,1433;Database=alpsoftservistakip;User Id=sa;Password=Alperengurpinar4160552009;TrustServerCertificate=True;"))
+                var dto = new ResetPasswordDto
                 {
-                    conn.Open();
-                    // Users tablosundaki şifre sütun isminin 'PasswordHash' olduğundan emin ol
-                    string sql = "UPDATE [Users] SET PasswordHash = @pass WHERE Email = @email";
+                    Email = kullaniciEmail,
+                    PasswordHash = hashedSifre
+                };
 
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@pass", hashedSifre);
-                    cmd.Parameters.AddWithValue("@email", kullaniciEmail);
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
+                {
+                    var json = JsonConvert.SerializeObject(dto);
+                    var content = new StringContent(json, Encoding.UTF8, "application/json");
+                    var response = await client.PostAsync($"{ApiConfig.Api}/Auth/reset-password", content);
 
-                    int count = cmd.ExecuteNonQuery();
-                    if (count > 0)
+                    if (response.IsSuccessStatusCode)
                     {
-                        MessageBox.Show("Şifreniz başarıyla güncellendi.", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şifreniz başarıyla güncellendi.", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
                         this.Close();
                     }
                     else
                     {
-                        MessageBox.Show("Kullanıcı bulunamadı.");
+                        var err = await response.Content.ReadAsStringAsync();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şifre güncellenemedi: " + err, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Hata oluştu: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Hata oluştu: " + ex.Message);
             }
         }
 

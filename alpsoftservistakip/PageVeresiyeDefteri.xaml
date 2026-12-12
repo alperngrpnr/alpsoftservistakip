@@ -1,0 +1,386 @@
+<Page x:Class="alpsoftservistakip.PageVeresiyeDefteri"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1100"
+      Title="Veresiye &amp; Cari Borç Defteri"
+      Background="#0D1017"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <!-- Modern Search TextBox with Icon & Watermark -->
+        <Style x:Key="ModernSearchBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#161B26"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🔍" FontSize="13" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="watermark" Grid.Column="1" Text="{TemplateBinding Tag}" Foreground="#64748B" FontSize="12.5" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="watermark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#3B4760"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="border" Property="Background" Value="#1A2232"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Button -->
+        <Style x:Key="ModernBtn" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20,16,20,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Başlık ve Eylemler -->
+            <RowDefinition Height="Auto"/> <!-- KPI Kartları -->
+            <RowDefinition Height="Auto"/> <!-- Arama ve Filtre Çubuğu -->
+            <RowDefinition Height="*"/>    <!-- DataGrid Tablosu -->
+        </Grid.RowDefinitions>
+
+        <!-- 1. BAŞLIK VE HIZLI EYLEMLER -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#FFD026" Width="26" Height="26" CornerRadius="6" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <TextBlock Text="📖" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="VERESİYE &amp; CARİ BORÇ DEFTERİ" FontSize="19" FontWeight="Black" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="Müşteri açık veresiye borçları, tahsilat geçmişi ve otomatik kasa entegrasyonu" FontSize="11.5" Foreground="#94A3B8" Margin="36,2,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="🔧 Servis Kaydını Aç" Style="{StaticResource ModernBtn}" Background="#D97706" Foreground="#FFFFFF" Margin="0,0,8,0" Click="btnSeciliServisAc_Click" ToolTip="Seçili veresiye borcunun bağlı olduğu teknik servis kaydını açar"/>
+                <Button Content="💳 Ödeme Al / Borç Kapat" Style="{StaticResource ModernBtn}" Background="#059669" Foreground="#FFFFFF" Margin="0,0,8,0" Click="btnSeciliOdemeAl_Click"/>
+                <Button Content="💬 WhatsApp Hatırlat" Style="{StaticResource ModernBtn}" Background="#15803D" Foreground="#FFFFFF" Margin="0,0,8,0" Click="btnSeciliWhatsAppHatirlat_Click" ToolTip="Seçili müşteriye WhatsApp üzerinden borç hatırlatma mesajı açar"/>
+                <Button Content="👁️ Ekstre Görüntüle" Style="{StaticResource ModernBtn}" Background="#2563EB" Foreground="#FFFFFF" BorderThickness="0" Margin="0,0,8,0" Click="btnSeciliEkstreYazdir_Click" ToolTip="Seçili müşterinin hesap ekstresini görüntüler, yazdırır veya PDF olarak gönderir"/>
+                <Button Content="🔄 Yenile" Style="{StaticResource ModernBtn}" Background="#1E2638" Foreground="#CBD5E1" Click="btnYenile_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 2. KPI İSTATİSTİK KARTLARI -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Kart 1: Toplam Açık Borç -->
+            <Border Grid.Column="0" Background="#161B26" BorderBrush="#DC2626" BorderThickness="1.5" CornerRadius="12" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="TOPLAM AÇIK VERESİYE" FontSize="11" FontWeight="Bold" Foreground="#F87171"/>
+                        <TextBlock x:Name="txtKpiToplamBorc" Text="0,00 ₺" FontSize="22" FontWeight="Black" Foreground="#EF4444" Margin="0,4,0,0"/>
+                        <TextBlock Text="Müşterilerden beklenen toplam alacak" FontSize="10.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#2B1417" Width="40" Height="40" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="⏳" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Kart 2: Borçlu Müşteri Sayısı -->
+            <Border Grid.Column="2" Background="#161B26" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="12" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="BORÇLU MÜŞTERİ SAYISI" FontSize="11" FontWeight="Bold" Foreground="#60A5FA"/>
+                        <TextBlock x:Name="txtKpiBorcluSayisi" Text="0 Kişi" FontSize="22" FontWeight="Black" Foreground="#38BDF8" Margin="0,4,0,0"/>
+                        <TextBlock Text="Aktif açık hesabı olan cariler" FontSize="10.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#14213D" Width="40" Height="40" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="👥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Kart 3: Bu Ay Yapılan Tahsilat -->
+            <Border Grid.Column="4" Background="#161B26" BorderBrush="#10B981" BorderThickness="1.5" CornerRadius="12" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="BU AY TAHSİL EDİLEN" FontSize="11" FontWeight="Bold" Foreground="#34D399"/>
+                        <TextBlock x:Name="txtKpiBuAyTahsilat" Text="0,00 ₺" FontSize="22" FontWeight="Black" Foreground="#10B981" Margin="0,4,0,0"/>
+                        <TextBlock Text="Kasaya işlenen veresiye tahsilatları" FontSize="10.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="#063528" Width="40" Height="40" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="💰" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 3. ARAMA VE FİLTRELEME ÇUBUĞU -->
+        <Border Grid.Row="2" Background="#131722" BorderBrush="#1E2536" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Arama Kutusu -->
+                <TextBox x:Name="txtArama" Grid.Column="0" Style="{StaticResource ModernSearchBox}" TextChanged="txtArama_TextChanged" Tag="Müşteri adı, telefon veya açıklamada ara..."/>
+
+                <!-- Durum Filtreleri -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="chkSadeceBorclular" Content="Sadece Açık Borçluları Göster" IsChecked="True" Checked="FilterDegisti" Unchecked="FilterDegisti"
+                              Foreground="#F8FAFC" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,16,0" Cursor="Hand"/>
+                    
+                    <TextBlock x:Name="txtKayitSayisi" Text="0 Kayıt Listelendi" Foreground="#94A3B8" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 4. VERESİYE LİSTESİ DATAGRID -->
+        <Border Grid.Row="3" Background="#12151E" BorderBrush="#1F2637" BorderThickness="1.2" CornerRadius="14">
+            <Grid>
+                <Border x:Name="dgVeresiyeClipMask" Background="#12151E" CornerRadius="13" IsHitTestVisible="False"/>
+                <Grid Background="#12151E">
+                    <Grid.OpacityMask>
+                        <VisualBrush Visual="{Binding ElementName=dgVeresiyeClipMask}"/>
+                    </Grid.OpacityMask>
+                    <DataGrid x:Name="dgVeresiye" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#1A2233"
+                              Background="Transparent"
+                              RowBackground="#12151E"
+                              AlternatingRowBackground="#161A24"
+                              Foreground="#F8FAFC"
+                              BorderThickness="0"
+                              FontSize="12.5"
+                              RowHeight="48"
+                              ColumnHeaderHeight="42"
+                              MouseDoubleClick="dgVeresiye_MouseDoubleClick">
+
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#171C28"/>
+                        <Setter Property="Foreground" Value="#94A3B8"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="11"/>
+                        <Setter Property="Padding" Value="12,0"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#222A3B"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="12,0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Background="{TemplateBinding Background}" BorderThickness="0" SnapsToDevicePixels="True">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#1E2A42"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.ContextMenu>
+                    <ContextMenu Background="#1E2433" Foreground="#F8FAFC" BorderBrush="#2D3748">
+                        <MenuItem Header="🔧 İlgili Servis Kaydını Aç" Click="btnSeciliServisAc_Click" Foreground="#F59E0B" FontWeight="Bold"/>
+                        <Separator Background="#2D3748"/>
+                        <MenuItem Header="💳 Ödeme Al / Borç Kapat" Click="btnSeciliOdemeAl_Click" FontWeight="Bold" Foreground="#34D399"/>
+                        <Separator Background="#2D3748"/>
+                        <MenuItem Header="💬 WhatsApp Borç Hatırlatması Gönder" Click="btnSeciliWhatsAppHatirlat_Click" Foreground="#4ADE80"/>
+                        <MenuItem Header="📄 WhatsApp ile PDF Ekstre Gönder" Click="btnSeciliWhatsAppEkstre_Click" Foreground="#38BDF8"/>
+                        <Separator Background="#2D3748"/>
+                        <MenuItem Header="👁️ Hesap Ekstresini Görüntüle / PDF" Click="btnSeciliEkstreYazdir_Click" Foreground="#FBBF24"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
+                <DataGrid.Columns>
+                    <!-- ID / Tarih -->
+                    <DataGridTextColumn Header="TARİH" Binding="{Binding TransactionDate, StringFormat='dd.MM.yyyy HH:mm'}" Width="125"/>
+
+                    <!-- Müşteri Adı -->
+                    <DataGridTemplateColumn Header="MÜŞTERİ ADI" Width="1.8*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="24" Height="24" Background="#1F293D" CornerRadius="12" Margin="0,0,8,0" VerticalAlignment="Center">
+                                        <TextBlock Text="👤" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding CustomerName}" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Telefon -->
+                    <DataGridTextColumn Header="TELEFON" Binding="{Binding Phone}" Width="115"/>
+
+                    <!-- Açıklama -->
+                    <DataGridTemplateColumn Header="AÇIKLAMA / İŞLEM" Width="2.1*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Description}" ToolTip="{Binding Description}" Foreground="#E2E8F0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Vade / Son Ödeme Tarihi -->
+                    <DataGridTemplateColumn Header="VADE TARİHİ" Width="105">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DueDateDisplay}" Foreground="{Binding DueDateColor}" FontWeight="Bold" FontSize="11.5"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Toplam Borç -->
+                    <DataGridTextColumn Header="TOPLAM BORÇ" Binding="{Binding TotalAmount, StringFormat='{}{0:N2} ₺'}" Width="115">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Foreground" Value="#CBD5E1"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Ödenen Tutar -->
+                    <DataGridTextColumn Header="ÖDENEN" Binding="{Binding PaidAmount, StringFormat='{}{0:N2} ₺'}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Foreground" Value="#10B981"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Kalan Bakiye -->
+                    <DataGridTemplateColumn Header="KALAN BORÇ" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding RemainingBalance, StringFormat='{}{0:N2} ₺'}" FontWeight="Black" FontSize="13"
+                                           Foreground="{Binding StatusColor}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Durum Badge -->
+                    <DataGridTemplateColumn Header="DURUM" Width="95">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding StatusBg}" CornerRadius="10" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding DisplayStatus}" Foreground="{Binding StatusColor}" FontSize="11" FontWeight="Bold"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Aksiyon / Ödeme Al & WhatsApp & Servis Butonları -->
+                    <DataGridTemplateColumn Header="İŞLEMLER" Width="250">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Button Content="🔧 Servis" Click="btnRowServisAc_Click" Tag="{Binding}"
+                                            Background="#B45309" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"
+                                            Height="28" Padding="9,0" Margin="0,0,6,0" Cursor="Hand" BorderThickness="0"
+                                            ToolTip="Bu veresiye borcunun bağlı olduğu servis kaydını aç"/>
+
+                                    <Button Content="💳 Öde" Click="btnRowOdemeAl_Click" Tag="{Binding}"
+                                            Background="#047857" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"
+                                            Height="28" Padding="9,0" Margin="0,0,6,0" Cursor="Hand" BorderThickness="0"
+                                            ToolTip="Ödeme al / borç kapat"/>
+
+                                    <Button Content="💬 Hatırlat" Click="btnRowWhatsApp_Click" Tag="{Binding}"
+                                            Background="#15803D" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"
+                                            Height="28" Padding="9,0" Cursor="Hand" BorderThickness="0"
+                                            ToolTip="Müşteriye WhatsApp borç hatırlatması gönder"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

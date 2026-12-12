@@ -119,20 +119,23 @@ namespace alpsoftservistakip
                 var settings = Helpers.PatronRaporSettings.Load();
                 if (!settings.GunSonuRaporAktif || string.IsNullOrWhiteSpace(settings.GunSonuRaporSaati)) return;
 
-                string currentHHmm = DateTime.Now.ToString("HH:mm");
-                if (currentHHmm == settings.GunSonuRaporSaati && _lastGunSonuDate.Date != DateTime.Today)
+                string rawTime = settings.GunSonuRaporSaati.Trim().Replace('.', ':');
+                if (TimeSpan.TryParse(rawTime, out TimeSpan targetTime))
                 {
-                    _lastGunSonuDate = DateTime.Today;
-                    var res = MessageBox.Show(
-                        $"Gün sonu saatine geldiniz ({settings.GunSonuRaporSaati}).\nBugünkü hasılat ve cihaz özetini WhatsApp üzerinden patrona iletmek ister misiniz?",
-                        "📊 Gün Sonu Patron Raporu",
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Question);
-
-                    if (res == MessageBoxResult.Yes)
+                    if (DateTime.Now.TimeOfDay >= targetTime && _lastGunSonuDate.Date != DateTime.Today)
                     {
-                        var result = await Services.NotificationService.SendGunSonuRaporuAsync(settings.PatronTelefon);
-                        if (!result.success) MessageBox.Show(result.message, "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _lastGunSonuDate = DateTime.Today;
+                        var res = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
+                            $"Gün sonu saatine geldiniz ({settings.GunSonuRaporSaati}).\nBugünkü hasılat ve cihaz özetini WhatsApp üzerinden patrona iletmek ister misiniz?",
+                            "📊 Gün Sonu Patron Raporu",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Question);
+
+                        if (res == MessageBoxResult.Yes)
+                        {
+                            var result = await Services.NotificationService.SendGunSonuRaporuAsync(settings.PatronTelefon);
+                            if (!result.success) global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(result.message, "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
                     }
                 }
             }
@@ -263,7 +266,7 @@ namespace alpsoftservistakip
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Geçiş sırasında hata: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Geçiş sırasında hata: " + ex.Message);
             }
         }
 
@@ -284,7 +287,7 @@ namespace alpsoftservistakip
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Geçiş sırasında hata: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Geçiş sırasında hata: " + ex.Message);
                 // fallback: make sure UI isn't stuck invisible
                 OverlayFrame.Visibility = Visibility.Collapsed;
                 OverlayFrame.Content = null;
@@ -311,7 +314,10 @@ namespace alpsoftservistakip
 
         private void KAYITLAR_Closing(object sender, CancelEventArgs e)
         {
-            Application.Current.Shutdown();
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                try { Application.Current?.Shutdown(); } catch { }
+            }));
         }
     }
 }

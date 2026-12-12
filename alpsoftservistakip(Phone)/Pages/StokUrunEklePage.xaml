@@ -47,6 +47,11 @@
                         <controls:GlassPicker x:Name="selModel" Title="Model Seçin" />
                     </Border>
 
+                    <Label Text="Toptancı / Tedarikçi" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16" Padding="12,2">
+                        <controls:GlassPicker x:Name="selTedarikci" Title="Toptancı / Tedarikçi Seçin (Opsiyonel)" />
+                    </Border>
+
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
                             <Label Text="Stok *" Style="{StaticResource FieldLabel}" />

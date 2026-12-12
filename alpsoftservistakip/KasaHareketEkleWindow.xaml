@@ -1,0 +1,371 @@
+<Window x:Class="alpsoftservistakip.KasaHareketEkleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kasa Hareketi Ekle" 
+        Height="520" Width="530"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Foreground="#F8FAFC"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <!-- MODERN TEXTBOX STİLİ -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#181D29"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="border" Property="Background" Value="#1E2638"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- MODERN KOYU COMBOBOX STİLİ (EDITABLE & NORMAL DESTEĞİ) -->
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="#F8FAFC"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Padding" Value="12,9"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="2,1">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#1E293B"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#262112"/>
+                                            <Setter Property="Foreground" Value="#FFD026"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid Cursor="Hand">
+                            <ToggleButton x:Name="ToggleButton" 
+                                          Focusable="False" 
+                                          Cursor="Hand"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" 
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Border" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="34"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="1" Background="Transparent">
+                                                    <Path x:Name="Arrow" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                                          Fill="#94A3B8" Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Border" Property="BorderBrush" Value="#FFD026"/>
+                                                <Setter TargetName="Arrow" Property="Fill" Value="#FFD026"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Border" Property="BorderBrush" Value="#FFD026"/>
+                                                <Setter TargetName="Border" Property="BorderThickness" Value="1.5"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- Non-editable gösterim -->
+                            <ContentPresenter x:Name="ContentSite" 
+                                              IsHitTestVisible="False" 
+                                              Content="{TemplateBinding SelectionBoxItem}" 
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" 
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" 
+                                              VerticalAlignment="Center" 
+                                              HorizontalAlignment="Left" 
+                                              Margin="12,0,34,0"/>
+
+                            <!-- Editable metin kutusu (IsEditable=True olduğunda ASLA BEYAZ OLMAZ) -->
+                            <TextBox x:Name="PART_EditableTextBox"
+                                     HorizontalAlignment="Stretch" 
+                                     VerticalAlignment="Center" 
+                                     Margin="12,0,34,0" 
+                                     Background="Transparent" 
+                                     Foreground="#F8FAFC" 
+                                     CaretBrush="#FFD026" 
+                                     BorderThickness="0" 
+                                     FontSize="13" 
+                                     FontWeight="SemiBold" 
+                                     Focusable="True" 
+                                     Visibility="Collapsed">
+                                <TextBox.Template>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Border Background="Transparent" BorderThickness="0">
+                                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </TextBox.Template>
+                            </TextBox>
+
+                            <!-- Dropdown Popup -->
+                            <Popup x:Name="PART_Popup" 
+                                   Placement="Bottom" 
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" 
+                                   AllowsTransparency="True" 
+                                   Focusable="False" 
+                                   PopupAnimation="Slide">
+                                <Grid x:Name="DropDown" 
+                                      SnapsToDevicePixels="True" 
+                                      MinWidth="{TemplateBinding ActualWidth}" 
+                                      MaxHeight="240">
+                                    <Border x:Name="DropDownBorder" 
+                                            Background="#151923" 
+                                            BorderBrush="#252D3D" 
+                                            BorderThickness="1" 
+                                            CornerRadius="8" 
+                                            Margin="0,4,0,4">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="16" Color="Black" Opacity="0.7" ShadowDepth="4"/>
+                                        </Border.Effect>
+                                        <ScrollViewer Margin="4,6" SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEditable" Value="True">
+                                <Setter TargetName="ContentSite" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- WINDOW OUTER CONTAINER -->
+    <Border Background="#131722" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="14" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="22" Color="Black" Opacity="0.7" ShadowDepth="5"/>
+        </Border.Effect>
+
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,18" MouseDown="Header_MouseDown" Cursor="SizeAll">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="32" Height="32" CornerRadius="8" Background="#262112" BorderBrush="#FFD026" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="💳" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Kasa Hareketi Ekle" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="Günlük kasaya gelir veya gider işlemi kaydedin" FontSize="12" Foreground="#94A3B8" Margin="42,4,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Width="32" Height="32" Background="#1E293B" BorderThickness="0" Foreground="#94A3B8" Click="BtnIptal_Click" Cursor="Hand" VerticalAlignment="Top">
+                    <Button.Resources>
+                        <Style TargetType="Border"><Setter Property="CornerRadius" Value="8"/></Style>
+                    </Button.Resources>
+                    <TextBlock Text="✕" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+
+            <!-- Form Elements -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,5,0">
+                    <!-- İşlem Tipi Seçimi -->
+                    <TextBlock Text="İŞLEM TÜRÜ" Foreground="#94A3B8" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <RadioButton x:Name="rbGelir" Grid.Column="0" Content="GELİR GİRİŞİ (+)" 
+                                     GroupName="IslemTipi" Height="40" FontWeight="Bold" FontSize="12"
+                                     Checked="RbIslemTipi_Checked" Cursor="Hand"
+                                     Style="{x:Null}">
+                            <RadioButton.Template>
+                                <ControlTemplate TargetType="RadioButton">
+                                    <Border x:Name="bd" Background="#11271D" BorderBrush="#1C5C40" BorderThickness="1.5" CornerRadius="8">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="▲" FontSize="11" Foreground="#34D399" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="txtLabel" Text="GELİR (+)" Foreground="#34D399" FontWeight="Bold" FontSize="12.5" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#10B981"/>
+                                            <Setter TargetName="bd" Property="BorderBrush" Value="#34D399"/>
+                                            <Setter TargetName="txtLabel" Property="Foreground" Value="#FFFFFF"/>
+                                            <Setter TargetName="bd" Property="Effect">
+                                                <Setter.Value>
+                                                    <DropShadowEffect Color="#10B981" BlurRadius="12" Opacity="0.4" ShadowDepth="0"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="BorderBrush" Value="#34D399"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </RadioButton.Template>
+                        </RadioButton>
+
+                        <RadioButton x:Name="rbGider" Grid.Column="2" Content="GİDER ÇIKIŞI (-)" 
+                                     GroupName="IslemTipi" Height="40" FontWeight="Bold" FontSize="12"
+                                     IsChecked="True" Checked="RbIslemTipi_Checked" Cursor="Hand"
+                                     Style="{x:Null}">
+                            <RadioButton.Template>
+                                <ControlTemplate TargetType="RadioButton">
+                                    <Border x:Name="bd" Background="#281318" BorderBrush="#5C1F28" BorderThickness="1.5" CornerRadius="8">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="▼" FontSize="11" Foreground="#F87171" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="txtLabel" Text="GİDER (-)" Foreground="#F87171" FontWeight="Bold" FontSize="12.5" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#EF4444"/>
+                                            <Setter TargetName="bd" Property="BorderBrush" Value="#F87171"/>
+                                            <Setter TargetName="txtLabel" Property="Foreground" Value="#FFFFFF"/>
+                                            <Setter TargetName="bd" Property="Effect">
+                                                <Setter.Value>
+                                                    <DropShadowEffect Color="#EF4444" BlurRadius="12" Opacity="0.4" ShadowDepth="0"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="BorderBrush" Value="#F87171"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </RadioButton.Template>
+                        </RadioButton>
+                    </Grid>
+
+                    <!-- Tutar ve Ödeme Türü -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="TUTAR (₺)" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtTutar" Style="{StaticResource ModernTextBoxStyle}" Height="40" FontWeight="Bold" FontSize="14" PreviewTextInput="TxtTutar_PreviewTextInput"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="ÖDEME TÜRÜ" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="cmbOdemeTuru" Style="{StaticResource ModernComboBoxStyle}" Height="40">
+                                <ComboBoxItem Content="Nakit" IsSelected="True"/>
+                                <ComboBoxItem Content="Kredi Kartı"/>
+                                <ComboBoxItem Content="Havale/EFT"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Kategori -->
+                    <TextBlock Text="KATEGORİ" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ComboBox x:Name="cmbKategori" Style="{StaticResource ModernComboBoxStyle}" Height="40" IsEditable="True" Margin="0,0,0,14"/>
+
+                    <!-- Açıklama -->
+                    <TextBlock Text="AÇIKLAMA / NOT" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBox x:Name="txtAciklama" Style="{StaticResource ModernTextBoxStyle}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="12,10"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Actions -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button Content="Vazgeç" Width="100" Height="42" Margin="0,0,10,0"
+                        Background="#1E293B" BorderThickness="0" Foreground="#94A3B8"
+                        FontWeight="SemiBold" FontSize="12.5" Click="BtnIptal_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#252D3D"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button x:Name="btnKaydet" Content="İşlemi Kaydet" Width="150" Height="42"
+                        Background="#FFD026" BorderThickness="0" Foreground="#121418"
+                        FontWeight="Bold" FontSize="13" Click="BtnKaydet_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#FFE066"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

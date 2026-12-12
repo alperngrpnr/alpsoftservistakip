@@ -44,6 +44,7 @@ namespace alpsoftservistakip_Phone_
             builder.Services.AddTransient<CariListesiPage>();
             builder.Services.AddTransient<ToptanciListesiPage>();
             builder.Services.AddTransient<StokTakibiPage>();
+            builder.Services.AddTransient<MalAlimPage>();
             builder.Services.AddTransient<StokSatisPage>();
             builder.Services.AddTransient<TelefonEnvanterPage>();
             builder.Services.AddTransient<RandevularPage>();

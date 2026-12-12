@@ -32,6 +32,8 @@
       <Setter Property="Padding" Value="10,8"/>
       <Setter Property="FontSize" Value="14"/>
       <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="TextBox.CaretBrush" Value="#FFF5C721"/>
+      <Setter Property="PasswordBox.CaretBrush" Value="#FFF5C721"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Control">

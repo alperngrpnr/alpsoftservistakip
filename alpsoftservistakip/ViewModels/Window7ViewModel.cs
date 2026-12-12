@@ -1,19 +1,23 @@
-using System;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Windows;
 using System.Windows.Input;
 using alpsoftservistakip;
+using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Models;
+using Newtonsoft.Json;
 
 namespace alpsoftservistakip.ViewModels
 {
     public class Window7ViewModel : BaseViewModel
     {
-        private const string ConnectionString = "Server=91.247.168.204,1433;Database=alpsoftservistakip;User Id=sa;Password=Alperengurpinar4160552009;TrustServerCertificate=True;";
-
-        private DataView _veriler;
-        public DataView Veriler
+        private IEnumerable _veriler;
+        public IEnumerable Veriler
         {
             get => _veriler;
             set => SetProperty(ref _veriler, value);
@@ -76,63 +80,63 @@ namespace alpsoftservistakip.ViewModels
             VerileriGetir();
         }
 
-        public void VerileriGetir(string arama = "")
+        public async void VerileriGetir(string arama = "")
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(ConnectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    conn.Open();
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
 
-                    string sql = @"SELECT * FROM disserviskayitlarnew 
-                                   WHERE KullaniciID = @KullaniciID
-                                   AND (@arama = '' 
-                                   OR IsimSoyisim LIKE '%' + @arama + '%' 
-                                   OR Marka LIKE '%' + @arama + '%'
-                                   OR YetkiliBayi LIKE '%' + @arama + '%')
-                                   ORDER BY KayitID DESC";
+                    string url = $"{ApiConfig.Api}/DisServis/liste?arama={Uri.EscapeDataString(arama ?? "")}";
 
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@KullaniciID", LoginWindow.aktifKullaniciID);
-                    cmd.Parameters.AddWithValue("@arama", arama);
+                    HttpResponseMessage response = await client.GetAsync(url);
 
-                    DataTable dt = new DataTable();
-                    new SqlDataAdapter(cmd).Fill(dt);
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        if (await alpsoftservistakip.Helpers.SessionHelper.CheckSession(response)) return;
+                        return;
+                    }
 
-                    Veriler = dt.DefaultView;
+                    string json = await response.Content.ReadAsStringAsync();
+                    Veriler = JsonConvert.DeserializeObject<List<DisServisKayitDto>>(json)
+                              ?? new List<DisServisKayitDto>();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Beklenmeyen hata: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Beklenmeyen hata: " + ex.Message);
             }
         }
 
-        private void VerileriGetirTarihFiltresi(DateTime secilenTarih)
+        private async void VerileriGetirTarihFiltresi(DateTime secilenTarih)
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(ConnectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    conn.Open();
-                    string sql = @"SELECT * FROM disserviskayitlarnew 
-                                   WHERE KullaniciID = @KullaniciID 
-                                   AND CAST(KayitTarihi AS DATE) = @secilenTarih
-                                   ORDER BY KayitID DESC";
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
 
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@KullaniciID", LoginWindow.aktifKullaniciID);
-                    cmd.Parameters.AddWithValue("@secilenTarih", secilenTarih.Date);
+                    string url = $"{ApiConfig.Api}/DisServis/tarih-filtrele?tarih={secilenTarih:yyyy-MM-dd}";
 
-                    DataTable dt = new DataTable();
-                    new SqlDataAdapter(cmd).Fill(dt);
+                    HttpResponseMessage response = await client.GetAsync(url);
 
-                    Veriler = dt.DefaultView;
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        if (await alpsoftservistakip.Helpers.SessionHelper.CheckSession(response)) return;
+                        return;
+                    }
+
+                    string json = await response.Content.ReadAsStringAsync();
+                    Veriler = JsonConvert.DeserializeObject<List<DisServisKayitDto>>(json)
+                              ?? new List<DisServisKayitDto>();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Tarih filtreleme hatası: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Tarih filtreleme hatası: " + ex.Message);
             }
         }
 
@@ -176,10 +180,18 @@ namespace alpsoftservistakip.ViewModels
 
         private void KayitDetay(object parameter)
         {
-            if (parameter is DataRowView row)
+            int id = 0;
+            if (parameter is DisServisKayitDto dto)
             {
-                int id = Convert.ToInt32(row["KayitID"]);
+                id = dto.KayitID;
+            }
+            else if (parameter is DataRowView row)
+            {
+                id = Convert.ToInt32(row["KayitID"]);
+            }
 
+            if (id > 0)
+            {
                 Window3 mainWindow = Application.Current.Windows.OfType<Window3>().FirstOrDefault();
                 if (mainWindow != null)
                 {

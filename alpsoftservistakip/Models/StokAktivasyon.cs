@@ -1,0 +1,2 @@
+// Dosya taşındı: StokAktivasyonDto.cs
+

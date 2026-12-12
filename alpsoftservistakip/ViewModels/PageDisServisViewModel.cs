@@ -1,23 +1,26 @@
-using System;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Windows;
 using System.Windows.Input;
+using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Models;
 using alpsoftservistakip.Services;
+using Newtonsoft.Json;
 
 namespace alpsoftservistakip.ViewModels
 {
     public class PageDisServisViewModel : BaseViewModel
     {
-        private readonly string ConnectionString =
-             "Server=91.247.168.204,1433;Database=alpsoftservistakip;User Id=sa;Password=Alperengurpinar4160552009;TrustServerCertificate=True;";
-
-        private DataView _veriler;
+        private IEnumerable _veriler;
         private string _aramaMetni = "İsim veya Model Ara...";
         private DateTime? _secilenTarih;
 
-        public DataView Veriler
+        public IEnumerable Veriler
         {
             get => _veriler;
             set => SetProperty(ref _veriler, value);
@@ -71,6 +74,7 @@ namespace alpsoftservistakip.ViewModels
         public ICommand GeriDonCommand { get; }
         public ICommand KayitDetayCommand { get; }
         public ICommand FisiYazdirCommand { get; }
+        public ICommand EtiketiYazdirCommand { get; }
 
         public PageDisServisViewModel()
         {
@@ -80,66 +84,68 @@ namespace alpsoftservistakip.ViewModels
             GeriDonCommand = new RelayCommand(_ => GeriDon());
             KayitDetayCommand = new RelayCommand<object>(KayitDetay);
             FisiYazdirCommand = new RelayCommand<object>(FisiYazdir);
+            EtiketiYazdirCommand = new RelayCommand<object>(EtiketiYazdir);
 
             VerileriGetir();
         }
 
-        public void VerileriGetir(string arama = "")
+        public async void VerileriGetir(string arama = "")
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(ConnectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    conn.Open();
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
 
-                    string sql = @"SELECT * FROM disserviskayitlarnew 
-                                   WHERE KullaniciID = @KullaniciID
-                                   AND (@arama = '' 
-                                   OR IsimSoyisim LIKE '%' + @arama + '%' 
-                                   OR Marka LIKE '%' + @arama + '%'
-                                   OR YetkiliBayi LIKE '%' + @arama + '%')
-                                   ORDER BY KayitID DESC";
+                    string url = $"{ApiConfig.Api}/DisServis/liste?arama={Uri.EscapeDataString(arama ?? "")}";
 
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@KullaniciID", LoginWindow.aktifKullaniciID);
-                    cmd.Parameters.AddWithValue("@arama", arama);
+                    HttpResponseMessage response = await client.GetAsync(url);
 
-                    DataTable dt = new DataTable();
-                    new SqlDataAdapter(cmd).Fill(dt);
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        if (await alpsoftservistakip.Helpers.SessionHelper.CheckSession(response)) return;
+                        return;
+                    }
 
-                    Veriler = dt.DefaultView;
+                    string json = await response.Content.ReadAsStringAsync();
+                    Veriler = JsonConvert.DeserializeObject<List<DisServisKayitDto>>(json)
+                              ?? new List<DisServisKayitDto>();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Beklenmeyen hata: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Beklenmeyen hata: " + ex.Message);
             }
         }
 
-        private void TarihFiltrele(DateTime secilenTarih)
+        private async void TarihFiltrele(DateTime secilenTarih)
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(ConnectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    conn.Open();
-                    string sql = @"SELECT * FROM disserviskayitlarnew 
-                                   WHERE KullaniciID = @KullaniciID 
-                                   AND CAST(KayitTarihi AS DATE) = @secilenTarih
-                                   ORDER BY KayitID DESC";
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
 
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@KullaniciID", LoginWindow.aktifKullaniciID);
-                    cmd.Parameters.AddWithValue("@secilenTarih", secilenTarih.Date);
+                    string url = $"{ApiConfig.Api}/DisServis/tarih-filtrele?tarih={secilenTarih:yyyy-MM-dd}";
 
-                    DataTable dt = new DataTable();
-                    new SqlDataAdapter(cmd).Fill(dt);
-                    Veriler = dt.DefaultView;
+                    HttpResponseMessage response = await client.GetAsync(url);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        if (await alpsoftservistakip.Helpers.SessionHelper.CheckSession(response)) return;
+                        return;
+                    }
+
+                    string json = await response.Content.ReadAsStringAsync();
+                    Veriler = JsonConvert.DeserializeObject<List<DisServisKayitDto>>(json)
+                              ?? new List<DisServisKayitDto>();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Tarih filtreleme hatası: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Tarih filtreleme hatası: " + ex.Message);
             }
         }
 
@@ -172,7 +178,7 @@ namespace alpsoftservistakip.ViewModels
             {
                 if (window is Window3 window3)
                 {
-                    window3.HideOverlay();
+                    window3.GoBack();
                     break;
                 }
                 else if (window is Window5 window5)
@@ -196,6 +202,7 @@ namespace alpsoftservistakip.ViewModels
                     var vm = detay.DataContext as ViewModels.PageKayitOlusturViewModel;
                     if (vm != null)
                     {
+                        vm.IsFromDisServis = true;
                         if (id > 0)
                         {
                             vm.CarregarKayit(id);
@@ -238,9 +245,29 @@ namespace alpsoftservistakip.ViewModels
         {
             try
             {
-                if (parameter is DataRowView row)
+                Models.ServisKayitFisiData fisiData = null;
+
+                if (parameter is DisServisKayitDto dto)
                 {
-                    var fisiData = new Models.ServisKayitFisiData
+                    fisiData = new Models.ServisKayitFisiData
+                    {
+                        KayitID = dto.KayitID,
+                        KayitTarihi = dto.KayitTarihi,
+                        IsimSoyisim = dto.IsimSoyisim ?? "",
+                        CepTelefonu = dto.CepTelefonu ?? "",
+                        BayiAdi = dto.BayiAdi ?? "",
+                        Marka = dto.Marka ?? "",
+                        Model = dto.Model ?? "",
+                        Ariza = dto.Ariza ?? "",
+                        ImeiNo = dto.IMEI ?? dto.ImeiNo ?? "",
+                        ServisDurumu = dto.ServisDurumu ?? "",
+                        IlgiliTeknisyen = dto.IlgiliTeknisyen ?? dto.ServisTeknisyen ?? "",
+                        EkBilgiler = dto.EkBilgiler ?? ""
+                    };
+                }
+                else if (parameter is DataRowView row)
+                {
+                    fisiData = new Models.ServisKayitFisiData
                     {
                         KayitID = Convert.ToInt32(row["KayitID"]),
                         KayitTarihi = Convert.ToDateTime(row["KayitTarihi"]),
@@ -255,7 +282,10 @@ namespace alpsoftservistakip.ViewModels
                         IlgiliTeknisyen = row["ServisTeknisyen"]?.ToString() ?? "",
                         EkBilgiler = row["EkBilgiler"]?.ToString() ?? ""
                     };
+                }
 
+                if (fisiData != null)
+                {
                     var fisi = new alpsoftservistakip.Controls.ServisKayitFisi()
                     {
                         DataContext = fisiData
@@ -265,12 +295,49 @@ namespace alpsoftservistakip.ViewModels
                 }
                 else
                 {
-                    MessageBox.Show("Lütfen bir kayıt seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen bir kayıt seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fiş yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Fiş yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void EtiketiYazdir(object parameter)
+        {
+            try
+            {
+                if (parameter is DisServisKayitDto dto)
+                {
+                    string srvNo = dto.KayitID > 0 ? $"SRV-{dto.KayitID:D6}" : "SRV-000000";
+                    var model = new Models.CihazEtiketiModel
+                    {
+                        ServisNo = srvNo,
+                        MusteriAdi = dto.IsimSoyisim ?? "",
+                        Telefon = dto.CepTelefonu ?? "",
+                        Marka = dto.Marka ?? "",
+                        Model = dto.Model ?? "",
+                        Ariza = dto.Ariza ?? "",
+                        CihazSifresi = dto.EkBilgiler ?? "",
+                        KayitTarihi = dto.KayitTarihi != default ? dto.KayitTarihi : DateTime.Now,
+                        FirmaAdi = Services.NotificationService.GetGecerliFirmaAdi()
+                    };
+
+                    var win = new WindowCihazEtiketYazdir(model)
+                    {
+                        Owner = Application.Current.MainWindow
+                    };
+                    win.ShowDialog();
+                }
+                else
+                {
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen bir kayıt seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Etiket yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

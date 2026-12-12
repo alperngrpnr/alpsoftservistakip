@@ -57,7 +57,7 @@ public partial class YeniServisPage : ContentPage
             var noTask = _apiService.GetAsync<string>("kayitlicihazlar/siradaki-no");
             var subeTask = _apiService.GetBranchesAsync();
             var topTask = _apiService.GetAsync<List<ToptanciListeDto>>("Toptanci/liste");
-            var kurTask = _apiService.GetAsync<AylikMuhasebeOzetDto>($"Muhasebe/aylik?yil={DateTime.Today.Year}&ay={DateTime.Today.Month}");
+            var kurTask = DovizKuruService.GetGuncelKurlarAsync();
 
             await Task.WhenAll(noTask, subeTask, topTask, kurTask);
 
@@ -86,12 +86,15 @@ public partial class YeniServisPage : ContentPage
                 pckToptanci.ItemsSource = _toptancilar.Select(t => t.FirmaAdi).ToList();
             }
 
-            // Canlı kur varsa güncelle
-            var (okKur, ozet, _) = kurTask.Result;
-            if (okKur && ozet != null)
-            {
-                lblKurBilgi.Text = $"Kur: {_usdKur:N2} ₺";
-            }
+            // Canlı TCMB / piyasa dolar kuruyla güncelle
+            var kurlar = kurTask.Result;
+            if (kurlar != null && kurlar.UsdSatis > 0)
+                _usdKur = kurlar.UsdSatis;
+
+            lblKurBilgi.Text = kurlar != null && kurlar.CanliVeri
+                ? $"Kur: {_usdKur:N2} ₺ ({kurlar.Kaynak})"
+                : $"Kur: {_usdKur:N2} ₺";
+            GuncelleMaliyetOzet();
 
             if (_kayitId > 0)
                 await LoadMevcutKayitAsync();
@@ -376,9 +379,9 @@ public partial class YeniServisPage : ContentPage
     {
         lblParcaSayisi.Text = $"{_parcalar.Count} Parça";
         decimal toplamUsd = _parcalar.Sum(p => p.ToplamTutar);
-        decimal toplamTl = toplamUsd * _usdKur;
+        decimal toplamTl = Math.Round(toplamUsd * _usdKur, 2);
         TryParseDecimal(txtFiyat.Text, out var servisUcreti);
-        decimal netKar = servisUcreti - toplamTl;
+        decimal netKar = Math.Round(servisUcreti - toplamTl, 2);
 
         lblMaliyetOzet.Text = $"{_parcalar.Count} Parça: ${toplamUsd:N2} (~{toplamTl:N2} ₺) | Net Kâr: {(netKar >= 0 ? "+" : "")}{netKar:N2} ₺";
         lblMaliyetOzet.TextColor = netKar >= 0 ? Color.FromArgb("#10B981") : Color.FromArgb("#EF4444");

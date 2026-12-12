@@ -9,7 +9,9 @@ public partial class StokTakibiPage : ContentPage
 {
     private readonly ApiService _apiService;
     private List<StokUrunListeDto> _tumUrunler = new();
+    private List<StokMalAlimKayitDto> _tumAlimlar = new();
     private string _filtre = "Tum";
+    private string _anaTab = "stok";
 
     public StokTakibiPage(ApiService apiService)
     {
@@ -28,15 +30,31 @@ public partial class StokTakibiPage : ContentPage
         refreshView.IsRefreshing = true;
         try
         {
-            var (ok, liste, err) = await _apiService.GetAsync<List<StokUrunListeDto>>("Stok/Listele");
-            if (ok && liste != null)
+            if (_anaTab == "stok")
             {
-                _tumUrunler = liste;
-                Filtrele();
+                var (ok, liste, err) = await _apiService.GetAsync<List<StokUrunListeDto>>("Stok/Listele");
+                if (ok && liste != null)
+                {
+                    _tumUrunler = liste;
+                    Filtrele();
+                }
+                else if (!string.IsNullOrWhiteSpace(err))
+                {
+                    await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
+                }
             }
-            else if (!string.IsNullOrWhiteSpace(err))
+            else
             {
-                await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
+                var (ok, liste, err) = await _apiService.GetAsync<List<StokMalAlimKayitDto>>("Stok/MalAlimlari");
+                if (ok && liste != null)
+                {
+                    _tumAlimlar = liste.OrderByDescending(x => x.AlimTarihi).ToList();
+                    Filtrele();
+                }
+                else if (!string.IsNullOrWhiteSpace(err))
+                {
+                    await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
+                }
             }
         }
         finally
@@ -47,21 +65,58 @@ public partial class StokTakibiPage : ContentPage
 
     private void Filtrele()
     {
-        IEnumerable<StokUrunListeDto> kaynak = _tumUrunler;
-        if (_filtre == "Kritik") kaynak = kaynak.Where(x => x.IsKritik);
-        else if (_filtre == "Stokta") kaynak = kaynak.Where(x => x.MevcutStok > 0);
+        var q = txtAra.Text?.Trim().ToLowerInvariant() ?? "";
 
-        var q = txtAra.Text?.Trim().ToLowerInvariant();
-        if (!string.IsNullOrWhiteSpace(q))
+        if (_anaTab == "stok")
         {
-            kaynak = kaynak.Where(x =>
-                (x.UrunAdi ?? "").ToLowerInvariant().Contains(q) ||
-                (x.Barkod ?? "").ToLowerInvariant().Contains(q) ||
-                (x.Marka ?? "").ToLowerInvariant().Contains(q) ||
-                (x.Model ?? "").ToLowerInvariant().Contains(q));
-        }
+            IEnumerable<StokUrunListeDto> kaynak = _tumUrunler;
+            if (_filtre == "Kritik") kaynak = kaynak.Where(x => x.IsKritik);
+            else if (_filtre == "Stokta") kaynak = kaynak.Where(x => x.MevcutStok > 0);
 
-        cvStok.ItemsSource = kaynak.ToList();
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                kaynak = kaynak.Where(x =>
+                    (x.UrunAdi ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.Barkod ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.Marka ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.Model ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.ToptanciAdi ?? "").ToLowerInvariant().Contains(q));
+            }
+
+            cvStok.ItemsSource = kaynak.ToList();
+        }
+        else
+        {
+            IEnumerable<StokMalAlimKayitDto> kaynak = _tumAlimlar;
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                kaynak = kaynak.Where(x =>
+                    (x.UrunAdi ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.TedarikciAdi ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.Barkod ?? "").ToLowerInvariant().Contains(q) ||
+                    (x.Aciklama ?? "").ToLowerInvariant().Contains(q));
+            }
+
+            cvAlimlar.ItemsSource = kaynak.ToList();
+        }
+    }
+
+    private async void BtnAnaTab_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button btn || btn.CommandParameter is not string tab) return;
+        _anaTab = tab;
+
+        bool stok = tab == "stok";
+        btnTabStok.BackgroundColor = Color.FromArgb(stok ? "#FFD026" : "#121722");
+        btnTabStok.TextColor = Color.FromArgb(stok ? "#0B0F17" : "#94A3B8");
+        btnTabAlimlar.BackgroundColor = Color.FromArgb(!stok ? "#FFD026" : "#121722");
+        btnTabAlimlar.TextColor = Color.FromArgb(!stok ? "#0B0F17" : "#94A3B8");
+
+        pnlStokFiltre.IsVisible = stok;
+        cvStok.IsVisible = stok;
+        cvAlimlar.IsVisible = !stok;
+
+        await YukleAsync();
     }
 
     private void TxtAra_TextChanged(object? sender, TextChangedEventArgs e) => Filtrele();
@@ -73,6 +128,7 @@ public partial class StokTakibiPage : ContentPage
             MainThread.BeginInvokeOnMainThread(() => txtAra.Text = kod.Trim());
         }));
     }
+
     private async void RefreshView_Refreshing(object? sender, EventArgs e) => await YukleAsync();
 
     private void BtnFiltre_Clicked(object? sender, EventArgs e)
@@ -88,6 +144,9 @@ public partial class StokTakibiPage : ContentPage
         Filtrele();
     }
 
+    private async void BtnMalAlim_Clicked(object? sender, EventArgs e) =>
+        await Navigation.PushAsync(new MalAlimPage(_apiService));
+
     private async void BtnSatis_Clicked(object? sender, EventArgs e) =>
         await Navigation.PushAsync(new StokSatisPage(_apiService));
 
@@ -97,21 +156,55 @@ public partial class StokTakibiPage : ContentPage
     private async void BtnKategoriler_Clicked(object? sender, EventArgs e) =>
         await Navigation.PushAsync(new KategoriMarkaModelPage(_apiService));
 
+    private async void CvAlimlar_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is not StokMalAlimKayitDto kayit) return;
+        cvAlimlar.SelectedItem = null;
+
+        string detay = $"Ürün: {kayit.UrunAdi}\n" +
+                       $"Tedarikçi: {kayit.TedarikciGoster}\n" +
+                       $"Miktar: {kayit.Adet} Adet × ${kayit.BirimAlisFiyati:N2}\n" +
+                       $"Toplam: ${kayit.ToplamTutar:N2}\n" +
+                       $"Durum: {kayit.OdemeDurumu} (Kalan: ${kayit.KalanBorc:N2})\n" +
+                       $"Tarih: {kayit.TarihStr}" +
+                       (string.IsNullOrWhiteSpace(kayit.Aciklama) ? "" : $"\nNot: {kayit.Aciklama}");
+
+        if (kayit.BorcVarMi)
+        {
+            bool ode = await GlassModal.ConfirmAsync(this, "Mal Alım Detayı", detay, "Borcu Ödendi İşaretle", "Kapat");
+            if (ode)
+            {
+                var (ok, _, err) = await _apiService.PostAsync<object, object>($"Stok/MalAlimBorcKapat/{kayit.AlimID}", new { });
+                if (ok) await YukleAsync();
+                else await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
+            }
+        }
+        else
+        {
+            await GlassModal.AlertAsync(this, "Mal Alım Detayı", detay, "Tamam");
+        }
+    }
+
     private async void CvStok_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not StokUrunListeDto urun) return;
         cvStok.SelectedItem = null;
 
-        var secim = await GlassModal.SheetAsync(this, 
+        var secim = await GlassModal.SheetAsync(this,
             $"{urun.UrunAdi} ({urun.StokStr} · {urun.FiyatStr})",
             "İptal",
             "🗑️ Ürünü Sil",
+            "📥 Mal Alımı Yap",
             "➕ Stok +1 Artır",
             "➖ Stok -1 Azalt",
             "✏️ Fiyat / Stok Düzenle",
             "🚚 Şubeye Transfer Et");
 
-        if (secim == "➕ Stok +1 Artır")
+        if (secim == "📥 Mal Alımı Yap")
+        {
+            await Navigation.PushAsync(new MalAlimPage(_apiService, urun.UrunID));
+        }
+        else if (secim == "➕ Stok +1 Artır")
         {
             await GuncelleUrunAsync(urun, urun.MevcutStok + 1, urun.SatisFiyati);
         }
@@ -179,7 +272,9 @@ public partial class StokTakibiPage : ContentPage
             MevcutStok = yeniStok,
             AlisFiyati = urun.AlisFiyati,
             SatisFiyati = yeniFiyat,
-            KritikStokSeviyesi = urun.KritikStokSeviyesi
+            KritikStokSeviyesi = urun.KritikStokSeviyesi,
+            ToptanciID = urun.ToptanciID,
+            ToptanciAdi = urun.ToptanciAdi
         };
         var (ok, _, err) = await _apiService.PostAsync<StokUrunKaydetDto, object>("Stok/urun-kaydet", dto);
         if (ok) await YukleAsync();

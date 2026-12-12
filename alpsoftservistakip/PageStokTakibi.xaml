@@ -1,0 +1,1299 @@
+<Page x:Class="alpsoftservistakip.PageStokTakibi"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="780" d:DesignWidth="1240"
+      Title="Stok &amp; Tedarik Yönetimi" Background="#0D1017" Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <!-- DataGrid Stili -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#151923" />
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="#151923" />
+            <Setter Property="AlternatingRowBackground" Value="#121620" />
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="RowHeight" Value="56"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1E2638"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="#151923"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#1A2438"/>
+                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1C2536"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#181D29"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,11"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}" Padding="8,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Container Stili -->
+        <Style x:Key="CardPannel" TargetType="Border">
+            <Setter Property="Background" Value="#151923"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#181D29"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#334155"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FFD026"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Buton Tabanı -->
+        <Style x:Key="ModernButtonBase" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.8"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Koyu ContextMenu Stili -->
+        <Style x:Key="DarkContextMenu" TargetType="ContextMenu">
+            <Setter Property="Background" Value="#151923"/>
+            <Setter Property="BorderBrush" Value="#2D3748"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="#151923" BorderBrush="#2D3748" BorderThickness="1" CornerRadius="10" Padding="6">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="20" Color="Black" Opacity="0.65" ShadowDepth="4"/>
+                            </Border.Effect>
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkMenuItem" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="12,8" Margin="0,1">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#252D3D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modal Kapatma ve Adet Butonları -->
+        <Style x:Key="ModalCloseBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EF4444"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModalQtyBtn" TargetType="Button">
+            <Setter Property="Background" Value="#FFD026"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EAB308"/>
+                                <Setter Property="Foreground" Value="#121418"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Tablo İçi Küçük +/- Buton Stili -->
+        <Style x:Key="InlineStepBtn" TargetType="Button">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Background" Value="#FFD026"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EAB308"/>
+                                <Setter Property="Foreground" Value="#121418"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20,16,20,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- 0: Üst Başlık ve Ana Aksiyonlar -->
+            <RowDefinition Height="Auto"/> <!-- 1: 4'lü Özet KPI Şeridi -->
+            <RowDefinition Height="*"/>    <!-- 2: Tam Genişlik Ürün Tablosu ve Akıllı Filtreler -->
+        </Grid.RowDefinitions>
+
+        <!-- SATIR 0: SADE VE NET ÜST YÖNETİM PANELİ -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sol Başlık -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="btnGeri" Style="{StaticResource ModernButtonBase}" Width="40" Height="40" Padding="0" Margin="0,0,12,0" Background="#1E293B" BorderThickness="0" Click="btnGeri_Click" ToolTip="Geri Dön">
+                    <TextBlock Text="←" FontSize="18" Foreground="#FFFFFF" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Button>
+                <Border Width="42" Height="42" CornerRadius="10" Background="#1E293B" BorderBrush="#252D3D" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Text="📦" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Stok &amp; Tedarik Yönetimi" FontSize="21" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock Text="Envanter takibi, kimden ne kadar mal alındığı ve hızlı satış merkezi" FontSize="12" Foreground="#94A3B8" Margin="0,1,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Sağ Ana Aksiyonlar (Sadeleştirilmiş, Karmaşadan Uzak) -->
+            <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <!-- 1. Tedarikçiden Mal Al / Stok Girişi -->
+                <Button x:Name="btnMalAlimAc" Style="{StaticResource ModernButtonBase}" Background="#1D4ED8" BorderThickness="0" Foreground="#FFFFFF" Height="40" Padding="15,0" Margin="4,3" Click="btnMalAlimAc_Click" ToolTip="Gelen ürünleri adedi, alış fiyatı ve stok tedarikçisiyle stoğa ekle (Servis toptancılarına karışmaz)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📥" FontSize="14" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                        <TextBlock Text="MAL AL / STOK GİRİŞİ" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 1B. Bağımsız Mal Alım Kayıtları Listesi -->
+                <Button x:Name="btnMalAlimListesiAc" Style="{StaticResource ModernButtonBase}" Background="#2563EB" BorderThickness="0" Foreground="#FFFFFF" Height="40" Padding="14,0" Margin="4,3" Click="btnMalAlimListesiAc_Click" ToolTip="Yalnızca stok için yapılan tüm mal alımlarını (kimden, ne zaman, kaç adet, kaça alındı) görüntüle">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📑" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="MAL ALIMLARI" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 2. Perakende Hızlı Satış -->
+                <Button x:Name="btnHizliSatis" Style="{StaticResource ModernButtonBase}" Background="#059669" BorderThickness="0" Foreground="#FFFFFF" Height="40" Padding="16,0" Margin="4,3" Click="btnHizliSatis_Click" ToolTip="Perakende müşterisine barkodlu veya seçerek anında satış yap">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚡" FontSize="15" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="HIZLI SATIŞ" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 3. Cari / Sepetli Satış -->
+                <Button x:Name="btnSatisYap" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#FFFFFF" Height="40" Padding="14,0" Margin="4,3" Click="btnSatisYap_Click" ToolTip="Cari hesaba veya çoklu ürün sepetiyle satış yap">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🛒" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="SEPET / CARİ SATIŞ" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 4. Yeni Ürün Kartı -->
+                <Button x:Name="btnYeniUrun" Style="{StaticResource ModernButtonBase}" Background="#FFD026" BorderThickness="0" Foreground="#121418" Height="40" Padding="16,0" Margin="4,3" Click="btnYeniUrun_Click" ToolTip="Envantere sıfırdan yeni ürün kartı tanımla">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="➕" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="YENİ ÜRÜN" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 5. Diğer İşlemler Açılır Menüsü (Kalabalık yapan ikincil butonları tek çatı altında toplar) -->
+                <Button x:Name="btnDigerIslemler" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#E2E8F0" Height="40" Padding="14,0" Margin="4,3,0,3" Click="btnDigerIslemler_Click" ToolTip="Excel aktarımı, toplu barkod basımı, şube transferi ve kategori yönetimi">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource DarkContextMenu}">
+                            <MenuItem Style="{StaticResource DarkMenuItem}" Header="📊  Excel / CSV'den Toplu Ürün Aktar" Click="btnExcelAktar_Click"/>
+                            <MenuItem Style="{StaticResource DarkMenuItem}" Header="🏷️  Toplu Barkod Etiketi Basım Merkezi" Click="btnTopluBarkodBas_Click"/>
+                            <MenuItem Style="{StaticResource DarkMenuItem}" Header="🔁  Şubeler Arası Stok Transferi" Click="btnStokTransfer_Click"/>
+                            <MenuItem Style="{StaticResource DarkMenuItem}" Header="📁  Kategori, Marka &amp; Model Yönetimi" Click="btnKategoriYonetimi_Click"/>
+                            <MenuItem Style="{StaticResource DarkMenuItem}" Header="📜  Tüm Satış Geçmişini Görüntüle" Click="btnSatisGecmisi_Click"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚙️" FontSize="13" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="ARAÇLAR ▾" FontSize="12" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+            </WrapPanel>
+        </Grid>
+
+        <!-- SATIR 1: FERAH 4'LÜ ÖZET KPI KARTLARI -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- KPI 1: Toplam Ürün & Adet -->
+            <Border Grid.Column="0" Style="{StaticResource CardPannel}" Padding="16,12" Cursor="Hand" MouseLeftButtonUp="kpiTumu_Click" ToolTip="Tüm ürünleri göstermek için tıklayın">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="TOPLAM ENVANTER" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="lblToplamUrun" Text="0 Çeşit" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,3,0,0"/>
+                        <TextBlock x:Name="lblToplamStokAdet" Text="Toplam 0 adet ürün rafta" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="10" Background="#1E293B" VerticalAlignment="Center">
+                        <TextBlock Text="📦" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- KPI 2: Toplam Stok Alış Değeri -->
+            <Border Grid.Column="2" Style="{StaticResource CardPannel}" Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="STOK MALİYET DEĞERİ" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="lblStokDegeri" Text="$0.00" FontSize="18" FontWeight="Bold" Foreground="#FFD026" Margin="0,3,0,0"/>
+                        <TextBlock x:Name="lblStokDegeriTl" Text="≈ 0,00 ₺ güncel kur karşılığı" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="10" Background="#262112" VerticalAlignment="Center">
+                        <TextBlock Text="💰" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- KPI 3: Kritik & Biten Stok (Tıklanabilir Hızlı Filtre) -->
+            <Border x:Name="borderKritikStok" Grid.Column="4" Background="#1F1318" BorderBrush="#7F1D1D" BorderThickness="1" CornerRadius="12" Padding="16,12" Cursor="Hand" MouseLeftButtonUp="pnlKritikStok_MouseLeftButtonUp" ToolTip="Kritik seviyedeki veya tükenen ürünleri filtrelemek için tıklayın">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel x:Name="pnlKritikStok">
+                        <TextBlock Text="KRİTİK &amp; TÜKENEN STOK" FontSize="10.5" FontWeight="Bold" Foreground="#FCA5A5"/>
+                        <TextBlock x:Name="lblKritikSayi" Text="0 Ürün" FontSize="18" FontWeight="Bold" Foreground="#EF4444" Margin="0,3,0,0"/>
+                        <TextBlock x:Name="lblKritikStokYok" Text="Filtrelemek için tıklayın" FontSize="11.5" Foreground="#F87171" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="10" Background="#3B1219" VerticalAlignment="Center">
+                        <TextBlock Text="⚠️" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- KPI 4: Bugünün Satışları (Tıklanabilir) -->
+            <Border Grid.Column="6" Style="{StaticResource CardPannel}" Padding="16,12" Cursor="Hand" MouseLeftButtonUp="kpiBugunSatis_Click" ToolTip="Tüm satış geçmişini açmak için tıklayın">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="BUGÜNÜN STOK SATIŞI" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="lblBugunSatisTutar" Text="$0.00" FontSize="18" FontWeight="Bold" Foreground="#10B981" Margin="0,3,0,0"/>
+                        <TextBlock x:Name="lblBugunSatisAlt" Text="0 işlem • Satış geçmişi →" FontSize="11.5" Foreground="#34D399" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="10" Background="#064E3B" VerticalAlignment="Center">
+                        <TextBlock Text="🛍️" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- SATIR 2: TAM GENİŞLİK ENVANTER KARTI (AKILLI TEK ARAMA + CANLI FİLTRE + DATAGRID) -->
+        <Border Style="{StaticResource CardPannel}" Grid.Row="2" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Akıllı Arama & Canlı Filtre Çubuğu -->
+                    <RowDefinition Height="*"/>    <!-- Ürün Tablosu -->
+                </Grid.RowDefinitions>
+
+                <!-- ÜST FİLTRE & ARAMA ÇUBUĞU -->
+                <Border Grid.Row="0" Background="#181D29" CornerRadius="12,12,0,0" BorderBrush="#252D3D" BorderThickness="0,0,0,1" Padding="14,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.6*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="175"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="185"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Tek Akıllı Arama Kutusu (Barkod + Ürün + Marka + Toptancı) -->
+                        <Grid Grid.Column="0">
+                            <TextBox x:Name="txtGenelArama" Style="{StaticResource ModernTextBox}" Height="38" Background="#0D1017" Padding="34,0,10,0" TextChanged="txtGenelArama_TextChanged" KeyDown="txtGenelArama_KeyDown"/>
+                            <TextBlock Text="🔍" FontSize="13" Foreground="#64748B" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="11,0,0,0" IsHitTestVisible="False"/>
+                            <TextBlock x:Name="lblAramaPlaceholder" Text="Barkod okutun veya ürün adı, marka, model, toptancı yazın... (Enter: Barkod Hızlı Seçim)" Foreground="#64748B" FontSize="12.5" VerticalAlignment="Center" Margin="36,0,10,0" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+
+                        <!-- Kategori Hızlı Seçim -->
+                        <ComboBox x:Name="cmbKategoriFiltre" Grid.Column="2" Height="38" SelectionChanged="FiltreCombo_SelectionChanged" ToolTip="Kategoriye göre filtrele"/>
+
+                        <!-- Toptancı (Kimden Alındı) Hızlı Seçim -->
+                        <ComboBox x:Name="cmbToptanciFiltre" Grid.Column="4" Height="38" SelectionChanged="FiltreCombo_SelectionChanged" ToolTip="Malın alındığı toptancıya göre filtrele"/>
+
+                        <!-- Hızlı Durum Hapları (Pills) -->
+                        <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="btnPillTumu" Content="Tümü" Style="{StaticResource ModernButtonBase}" Height="36" Padding="12,0" FontSize="12" Background="#FFD026" Foreground="#121418" BorderThickness="0" Margin="0,0,6,0" Click="btnPillTumu_Click"/>
+                            <Button x:Name="btnPillKritik" Content="⚠️ Kritik / Biten" Style="{StaticResource ModernButtonBase}" Height="36" Padding="12,0" FontSize="12" Background="#151923" Foreground="#FFFFFF" BorderThickness="0" Margin="0,0,6,0" Click="btnPillKritik_Click"/>
+                            <Button x:Name="btnPillStokta" Content="✅ Stokta Var" Style="{StaticResource ModernButtonBase}" Height="36" Padding="12,0" FontSize="12" Background="#1E293B" Foreground="#94A3B8" BorderThickness="0" Margin="0,0,8,0" Click="btnPillStokta_Click"/>
+                            <Button x:Name="btnFiltreTemizle" Content="↺ Sıfırla" Style="{StaticResource ModernButtonBase}" Height="36" Padding="10,0" FontSize="12" Background="#1E293B" Foreground="#CBD5E1" BorderThickness="0" Click="btnFiltreTemizle_Click" ToolTip="Arama ve filtreleri sıfırla"/>
+
+                            <!-- Gizli uyumluluk kontrolleri -->
+                            <ComboBox x:Name="cmbSubeFiltre" Visibility="Collapsed" SelectionChanged="cmbSubeFiltre_SelectionChanged" DisplayMemberPath="BranchName" SelectedValuePath="BranchId"/>
+                            <CheckBox x:Name="chkKritikStok" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- FERAH ÜRÜN LİSTESİ (Çift tıklayınca Alım & Hareket Geçmişi açılır) -->
+                <DataGrid x:Name="dgUrunler" Grid.Row="1" Margin="0"
+                          MouseDoubleClick="dgUrunler_MouseDoubleClick"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.CanContentScroll="True">
+                    <DataGrid.Columns>
+                        <!-- 1. Barkod / Kod -->
+                        <DataGridTemplateColumn Header="BARKOD / KOD" Width="130" MinWidth="110">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="#262112" BorderBrush="#503E15" BorderThickness="1" CornerRadius="6" Padding="7,4" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding BarkodVeyaKod}" FontFamily="Consolas, Segoe UI" Foreground="#FFD026" FontSize="11.5" FontWeight="SemiBold"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 2. Ürün Adı + Marka/Model Alt Bilgisi -->
+                        <DataGridTemplateColumn Header="ÜRÜN ADI &amp; MODEL" Width="1.8*" MinWidth="200">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding UrunAdi}" FontWeight="Bold" FontSize="13.5" Foreground="#F8FAFC" TextTrimming="CharacterEllipsis" ToolTip="{Binding UrunAdi}"/>
+                                        <TextBlock Text="{Binding MarkaModelOzet}" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" Visibility="{Binding HasAltBilgi, Converter={StaticResource BoolToVis}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 3. Kategori -->
+                        <DataGridTemplateColumn Header="KATEGORİ" Width="115" MinWidth="95">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="7,3" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding KategoriGoster}" Foreground="#CBD5E1" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 4. KİMDEN ALINDI (TOPTANCI) & NE KADAR ALINDI -->
+                        <DataGridTemplateColumn Header="KİMDEN ALINDI (TOPTANCI)" Width="1.2*" MinWidth="155">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <Border x:Name="brdToptanci" CornerRadius="6" Padding="7,3" HorizontalAlignment="Left">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock x:Name="icoTop" Text="🏢 " FontSize="11" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="txtTop" Text="{Binding ToptanciGoster}" FontSize="11.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="txtAlimOzet" Text="{Binding AlimOzetGoster}" FontSize="10.5" Foreground="#64748B" Margin="2,2,0,0"/>
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding ToptanciVarMi}" Value="True">
+                                            <Setter TargetName="brdToptanci" Property="Background" Value="#0F2942"/>
+                                            <Setter TargetName="brdToptanci" Property="BorderBrush" Value="#1D4ED8"/>
+                                            <Setter TargetName="brdToptanci" Property="BorderThickness" Value="1"/>
+                                            <Setter TargetName="txtTop" Property="Foreground" Value="#60A5FA"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ToptanciVarMi}" Value="False">
+                                            <Setter TargetName="brdToptanci" Property="Background" Value="Transparent"/>
+                                            <Setter TargetName="icoTop" Property="Visibility" Value="Collapsed"/>
+                                            <Setter TargetName="txtTop" Property="Foreground" Value="#475569"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding AlimOzetGoster}" Value="">
+                                            <Setter TargetName="txtAlimOzet" Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 5. MEVCUT STOK (Hızlı - / + Butonlarıyla) -->
+                        <DataGridTemplateColumn Header="MEVCUT STOK" Width="135" MinWidth="125">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Content="−" Style="{StaticResource InlineStepBtn}" Click="btnRowStokAzalt_Click" ToolTip="Stoktan 1 adet düş"/>
+                                        <Border x:Name="brdStok" CornerRadius="6" Padding="8,3" Margin="5,0" MinWidth="46">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock x:Name="txtKritikIcon" Text="⚠️ " FontSize="10" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="txtStok" Text="{Binding MevcutStok}" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Button Content="+" Style="{StaticResource InlineStepBtn}" Click="btnRowStokArtir_Click" ToolTip="Stoğu 1 adet artır"/>
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsKritik}" Value="False">
+                                            <Setter TargetName="brdStok" Property="Background" Value="#064E3B"/>
+                                            <Setter TargetName="brdStok" Property="BorderBrush" Value="#059669"/>
+                                            <Setter TargetName="brdStok" Property="BorderThickness" Value="1"/>
+                                            <Setter TargetName="txtStok" Property="Foreground" Value="#34D399"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsKritik}" Value="True">
+                                            <Setter TargetName="brdStok" Property="Background" Value="#7F1D1D"/>
+                                            <Setter TargetName="brdStok" Property="BorderBrush" Value="#EF4444"/>
+                                            <Setter TargetName="brdStok" Property="BorderThickness" Value="1"/>
+                                            <Setter TargetName="txtStok" Property="Foreground" Value="#FCA5A5"/>
+                                            <Setter TargetName="txtKritikIcon" Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 6. Alış ($) -->
+                        <DataGridTemplateColumn Header="ALIŞ ($)" Width="90" MinWidth="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding AlisFiyati, StringFormat=${0:N2}}" Foreground="#CBD5E1" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 7. Satış ($ ve Canlı ₺ Karşılığı) -->
+                        <DataGridTemplateColumn Header="SATIŞ ($ / ₺)" Width="115" MinWidth="105">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0">
+                                        <TextBlock Text="{Binding SatisFiyati, StringFormat=${0:N2}}" Foreground="#10B981" FontWeight="Bold" FontSize="13" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding SatisFiyatiTlGoster}" Foreground="#64748B" FontSize="10.5" HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- 8. SADELEŞTİRİLMİŞ NET İŞLEMLER -->
+                        <DataGridTemplateColumn Header="İŞLEMLER" Width="Auto">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Mal Al -->
+                                        <Button Content="📥 Mal Al" Style="{StaticResource ModernButtonBase}" Background="#2563EB" BorderThickness="0" Foreground="#FFFFFF" FontWeight="Bold" Padding="8,2" Height="28" FontSize="11.5" Click="btnRowMalAl_Click" ToolTip="Bu ürüne toptancıdan yeni stok girişi yap" Margin="0,0,4,0"/>
+                                        <!-- Hızlı Sat -->
+                                        <Button Content="⚡ Sat" Style="{StaticResource ModernButtonBase}" Background="#059669" BorderThickness="0" Foreground="#FFFFFF" FontWeight="Bold" Padding="8,2" Height="28" FontSize="11.5" Click="btnHizliSatRow_Click" ToolTip="Perakende hızlı satış yap" Margin="0,0,4,0"/>
+                                        <!-- Geçmiş / Kimden Ne Kadar Alındı -->
+                                        <Button Content="📋 Geçmiş" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#E2E8F0" FontWeight="SemiBold" Padding="8,2" Height="28" FontSize="11.5" Click="btnRowGecmis_Click" ToolTip="Kimden, ne zaman, kaç adet alındı ve satış geçmişini gör" Margin="0,0,4,0"/>
+                                        <!-- Diğer Satır Aksiyonları (⋯) -->
+                                        <Button Content="⋯" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#CBD5E1" FontWeight="Bold" Width="30" Padding="0" Height="28" FontSize="14" Click="btnRowMenu_Click" ToolTip="Düzenle, Barkod Bas, Transfer Et, Sil">
+                                            <Button.ContextMenu>
+                                                <ContextMenu Style="{StaticResource DarkContextMenu}">
+                                                    <MenuItem Style="{StaticResource DarkMenuItem}" Header="✏️  Ürün Kartını Düzenle" Click="menuRowDuzenle_Click"/>
+                                                    <MenuItem Style="{StaticResource DarkMenuItem}" Header="🖨️  Barkod Etiketi Yazdır" Click="menuRowBarkod_Click"/>
+                                                    <MenuItem Style="{StaticResource DarkMenuItem}" Header="🔁  Başka Şubeye Transfer Et" Click="menuRowTransfer_Click"/>
+                                                    <MenuItem Style="{StaticResource DarkMenuItem}" Header="🗑️  Ürünü Envanterden Sil" Foreground="#FCA5A5" Click="menuRowSil_Click"/>
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- ========================================================================= -->
+        <!-- OVERLAY 1: 📥 TOPTANCIDAN MAL ALIM / STOK GİRİŞİ MODALI                    -->
+        <!-- ========================================================================= -->
+        <Grid x:Name="OverlayMalAlim" Grid.RowSpan="3" Margin="-20,-16,-20,-20" Panel.ZIndex="1010" Background="#CC090D16" Visibility="Collapsed" KeyDown="OverlayMalAlim_KeyDown">
+            <Border Width="590" MaxHeight="720" Background="#131722" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="16" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="35" Color="Black" Opacity="0.82" ShadowDepth="8"/>
+                </Border.Effect>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Başlık -->
+                        <Grid Margin="0,0,0,16">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="40" Height="40" CornerRadius="10" Background="#0F2942" BorderBrush="#2563EB" BorderThickness="1" Margin="0,0,12,0">
+                                    <TextBlock Text="📥" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Mal Alım &amp; Stok Girişi" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    <TextBlock Text="Malı kimden, kaç adet ve kaça aldığınızı kaydedin; stoğa otomatik eklensin" FontSize="12" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Button HorizontalAlignment="Right" Click="btnMalAlimKapat_Click" Style="{StaticResource ModalCloseBtn}" Width="32" Height="32" Content="✕"/>
+                        </Grid>
+
+                        <!-- Ürün Seçimi / Barkod Arama -->
+                        <Border Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Stok Girişi Yapılacak Ürün (Barkod Okutun veya Listeden Seçin)" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <ComboBox x:Name="cmbMalAlimUrun" Height="38" IsEditable="True" DisplayMemberPath="UrunAdi" SelectedValuePath="UrunID" SelectionChanged="cmbMalAlimUrun_SelectionChanged" KeyDown="cmbMalAlimUrun_KeyDown"/>
+                                <TextBlock x:Name="lblMalAlimMevcutBilgi" Text="Seçili ürün yok" FontSize="11.5" Foreground="#60A5FA" FontWeight="SemiBold" Margin="2,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Kimden Alındı (Bağımsız Stok Tedarikçisi) -->
+                        <TextBlock Text="🏢 Kimden Alındı? (Stok Tedarikçisi Adı)" Foreground="#38BDF8" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="cmbMalAlimToptanci" Height="38" IsEditable="True" DisplayMemberPath="TedarikciAdi" SelectedValuePath="TedarikciID" TextSearch.TextPath="TedarikciAdi" MaxDropDownHeight="260" Margin="0,0,0,14" ToolTip="Kayıtlı toptancılardan / tedarikçilerden seçin veya yeni tedarikçi adını doğrudan yazın"/>
+
+                        <!-- Alınan Adet + Birim Alış Fiyatı ($) + Satış Fiyatı ($) -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.1*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Adet -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Alınan Adet *" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="36"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="−" Click="btnMalAlimAdetAzalt_Click" Style="{StaticResource ModalQtyBtn}"/>
+                                    <TextBox x:Name="txtMalAlimAdet" Grid.Column="1" Text="1" Style="{StaticResource ModernTextBox}" Height="38" TextAlignment="Center" FontWeight="Bold" FontSize="14" Margin="4,0" TextChanged="MalAlimHesapla_TextChanged"/>
+                                    <Button Grid.Column="2" Content="+" Click="btnMalAlimAdetArtir_Click" Style="{StaticResource ModalQtyBtn}"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Birim Alış ($) -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Birim Alış Fiyatı ($)" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtMalAlimBirimFiyat" Style="{StaticResource ModernTextBox}" Height="38" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC" TextAlignment="Right" TextChanged="MalAlimHesapla_TextChanged"/>
+                            </StackPanel>
+
+                            <!-- Güncel Satış ($) -->
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Satış Fiyatı ($)" Foreground="#FFD026" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtMalAlimSatisFiyat" Style="{StaticResource ModernTextBox}" Height="38" FontWeight="Bold" FontSize="14" Foreground="#10B981" TextAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Alım Ödeme Durumu (Bağımsız Stok Mal Alımları Tablosu) -->
+                        <Border Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="💳 Alım Ödeme Durumu (Stok Mal Alımları Tablosuna Kaydedilir)" Foreground="#F8FAFC" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <CheckBox x:Name="chkMalAlimToptanciIsle" IsChecked="True" Visibility="Collapsed"/>
+                                <StackPanel x:Name="pnlMalAlimOdemeDetay">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <RadioButton x:Name="rbMalAlimPesin" Content="Peşin Ödendi" IsChecked="True" GroupName="MalAlimOdeme" Foreground="#34D399" FontSize="12" FontWeight="SemiBold" Margin="0,0,18,0" Checked="MalAlimOdemeTipi_Changed"/>
+                                        <RadioButton x:Name="rbMalAlimAcikHesap" Content="Açık Hesap (Vadeli)" GroupName="MalAlimOdeme" Foreground="#FCA5A5" FontSize="12" FontWeight="SemiBold" Margin="0,0,18,0" Checked="MalAlimOdemeTipi_Changed"/>
+                                        <RadioButton x:Name="rbMalAlimKismi" Content="Kısmi Ödeme" GroupName="MalAlimOdeme" Foreground="#FFD026" FontSize="12" FontWeight="SemiBold" Checked="MalAlimOdemeTipi_Changed"/>
+                                    </StackPanel>
+                                    <StackPanel x:Name="pnlMalAlimKismiTutar" Orientation="Horizontal" Visibility="Collapsed" Margin="0,6,0,2">
+                                        <TextBlock Text="Şimdi Ödenen Tutar ($):" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBox x:Name="txtMalAlimOdenenUsd" Width="120" Text="0" Style="{StaticResource ModernTextBox}" Height="32" TextAlignment="Right"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <TextBlock Text="ℹ️ Servis toptancı yönetimine karışmaz; yalnızca bağımsız Stok Mal Alımları listesinde tutulur." Foreground="#64748B" FontSize="11" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Açıklama -->
+                        <TextBlock Text="Alım Notu / Fatura No (Opsiyonel)" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="txtMalAlimNot" Style="{StaticResource ModernTextBox}" Height="36" Margin="0,0,0,16"/>
+
+                        <!-- Alt Özet ve Kaydet Butonu -->
+                        <Border Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="12" Padding="16">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="TOPLAM ALIM MALİYETİ" Foreground="#94A3B8" FontWeight="Bold" FontSize="10.5"/>
+                                        <TextBlock x:Name="lblMalAlimStokSonrasi" Text="Stok: 0 → 1 Adet olacak" Foreground="#60A5FA" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock x:Name="lblMalAlimToplamUsd" Text="$0.00" FontSize="22" FontWeight="Bold" Foreground="#FFD026" HorizontalAlignment="Right"/>
+                                        <TextBlock x:Name="lblMalAlimToplamTl" Text="≈ 0,00 ₺" FontSize="11.5" Foreground="#94A3B8" HorizontalAlignment="Right"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="110"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="btnMalAlimKaydet" Grid.Column="0" Click="btnMalAlimKaydet_Click" Style="{StaticResource ModernButtonBase}" Background="#2563EB" Foreground="#FFFFFF" Height="44" FontWeight="Bold" FontSize="13">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="✓" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="MAL ALIMINI KAYDET &amp; STOĞA EKLE" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Grid.Column="2" Content="Vazgeç" Click="btnMalAlimKapat_Click" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#94A3B8" Height="44"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- ========================================================================= -->
+        <!-- OVERLAY 2: 📋 ÜRÜN ALIM & STOK HAREKET GEÇMİŞİ MODALI                      -->
+        <!-- ========================================================================= -->
+        <Grid x:Name="OverlayHareketGecmisi" Grid.RowSpan="3" Margin="-20,-16,-20,-20" Panel.ZIndex="1015" Background="#CC090D16" Visibility="Collapsed" KeyDown="OverlayHareketGecmisi_KeyDown">
+            <Border Width="820" Height="620" Background="#131722" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="16" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="35" Color="Black" Opacity="0.85" ShadowDepth="8"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Başlık -->
+                        <RowDefinition Height="Auto"/> <!-- 4'lü Ürün Alım/Satım Özeti -->
+                        <RowDefinition Height="*"/>    <!-- Hareket Tablosu -->
+                        <RowDefinition Height="Auto"/> <!-- Alt Kısayol Butonları -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Başlık -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="10" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" Margin="0,0,12,0">
+                                <TextBlock Text="📋" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="lblGecmisUrunAdi" Text="Ürün Alım &amp; Hareket Geçmişi" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock x:Name="lblGecmisUrunAlt" Text="Bu ürün kimden, ne zaman, kaç adet alındı ve kime satıldı" FontSize="12" Foreground="#94A3B8"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right" Click="btnGecmisKapat_Click" Style="{StaticResource ModalCloseBtn}" Width="32" Height="32" Content="✕"/>
+                    </Grid>
+
+                    <!-- 4'lü Ürün Şecere Özeti -->
+                    <Grid Grid.Row="1" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="0.9*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock Text="SON TEDARİKÇİ / TOPTANCI" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblGecmisToptanci" Text="-" FontSize="14" FontWeight="Bold" Foreground="#60A5FA" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock Text="TOPLAM ALINAN MİKTAR" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblGecmisToplamAlim" Text="0 Adet ($0.00)" FontSize="14" FontWeight="Bold" Foreground="#FFD026" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock Text="TOPLAM SATILAN" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblGecmisToplamSatis" Text="0 Adet ($0.00)" FontSize="14" FontWeight="Bold" Foreground="#10B981" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="6" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock Text="MEVCUT KALAN" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblGecmisMevcutStok" Text="0 Adet" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Hareket Tablosu -->
+                    <Border Grid.Row="2" Background="#151923" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="0">
+                        <Grid>
+                            <DataGrid x:Name="dgUrunHareketleri" RowHeight="44" FontSize="12.5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="TARİH" Binding="{Binding IslemTarihi, StringFormat='dd.MM.yyyy HH:mm'}" Width="125">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#CBD5E1"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="İŞLEM TÜRÜ" Binding="{Binding HareketTipi}" Width="125">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="Foreground" Value="#F8FAFC"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="KİMDEN ALINDI / KİME SATILDI" Binding="{Binding KarsiTarafGoster}" Width="155">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#60A5FA"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTemplateColumn Header="MİKTAR" Width="95">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock x:Name="txtMiktar" Text="{Binding AdetFormatli}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsGiris}" Value="True">
+                                                        <Setter TargetName="txtMiktar" Property="Foreground" Value="#34D399"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsGiris}" Value="False">
+                                                        <Setter TargetName="txtMiktar" Property="Foreground" Value="#FCA5A5"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="BİRİM ($)" Binding="{Binding BirimFiyat, StringFormat=${0:N2}}" Width="85">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#CBD5E1"/>
+                                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="TOPLAM ($)" Binding="{Binding ToplamTutar, StringFormat=${0:N2}}" Width="95">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#FFD026"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="NOT / DETAY" Binding="{Binding Aciklama}" Width="*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#94A3B8"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="lblGecmisBosUyari" Text="Bu ürüne ait kayıtlı alım veya satış hareketi henüz bulunmuyor." Foreground="#64748B" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Alt Kısayollar -->
+                    <Grid Grid.Row="3" Margin="0,14,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="📥 Bu Üründen Yeni Mal Alımı Gir" Style="{StaticResource ModernButtonBase}" Background="#2563EB" Foreground="#FFFFFF" Height="38" Padding="16,0" Margin="0,0,10,0" Click="btnGecmistenMalAl_Click"/>
+                            <Button Content="✏️ Ürün Kartını Düzenle" Style="{StaticResource ModernButtonBase}" Background="#FFD026" BorderThickness="0" Foreground="#121418" Height="38" Padding="14,0" Click="btnGecmistenDuzenle_Click"/>
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right" Content="Kapat" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#CBD5E1" Height="38" Padding="20,0" Click="btnGecmisKapat_Click"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ========================================================================= -->
+        <!-- OVERLAY 2B: 📑 BAĞIMSIZ STOK MAL ALIM KAYITLARI TABLOSU                    -->
+        <!-- ========================================================================= -->
+        <Grid x:Name="OverlayMalAlimListesi" Grid.RowSpan="3" Margin="-20,-16,-20,-20" Panel.ZIndex="1020" Background="#CC090D16" Visibility="Collapsed" KeyDown="OverlayMalAlimListesi_KeyDown">
+            <Border Width="940" Height="640" Background="#131722" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="16" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="35" Color="Black" Opacity="0.86" ShadowDepth="8"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Başlık -->
+                        <RowDefinition Height="Auto"/> <!-- Özet KPI -->
+                        <RowDefinition Height="Auto"/> <!-- Arama & Tedarikçi Filtresi -->
+                        <RowDefinition Height="*"/>    <!-- Mal Alımları Tablosu -->
+                        <RowDefinition Height="Auto"/> <!-- Alt Kısayollar -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Başlık -->
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="40" Height="40" CornerRadius="10" Background="#0F2942" BorderBrush="#2563EB" BorderThickness="1" Margin="0,0,12,0">
+                                <TextBlock Text="📑" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Stok Mal Alım Kayıtları (Bağımsız Tedarik Defteri)" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Text="Servis toptancılarından tamamen bağımsız, yalnızca stok için yapılan tüm mal alımları" FontSize="12" Foreground="#94A3B8"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right" Click="btnMalAlimListesiKapat_Click" Style="{StaticResource ModalCloseBtn}" Width="32" Height="32" Content="✕"/>
+                    </Grid>
+
+                    <!-- 3'lü Mal Alım Özeti -->
+                    <Grid Grid.Row="1" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="TOPLAM ALIM KAYDI &amp; ADET" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblAlimListeToplamAdet" Text="0 Kayıt (0 Adet)" FontSize="15" FontWeight="Bold" Foreground="#60A5FA" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="TOPLAM MAL ALIM TUTARI" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblAlimListeToplamTutar" Text="$0.00" FontSize="15" FontWeight="Bold" Foreground="#FFD026" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="4" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="AÇIK (VADELİ) ALIM BAKİYESİ" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="lblAlimListeKalanBorc" Text="$0.00" FontSize="15" FontWeight="Bold" Foreground="#FCA5A5" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Arama & Tedarikçi Seçimi -->
+                    <Grid Grid.Row="2" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="220"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <TextBox x:Name="txtMalAlimListeArama" Style="{StaticResource ModernTextBox}" Height="36" Background="#0D1017" Padding="32,0,10,0" TextChanged="txtMalAlimListeArama_TextChanged"/>
+                            <TextBlock Text="🔍" FontSize="12" Foreground="#64748B" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0" IsHitTestVisible="False"/>
+                            <TextBlock x:Name="lblMalAlimListePlaceholder" Text="Ürün adı, barkod, tedarikçi adı veya not ara..." Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="32,0,10,0" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ComboBox x:Name="cmbMalAlimListeTedarikci" Grid.Column="2" Height="36" SelectionChanged="cmbMalAlimListeTedarikci_SelectionChanged"/>
+                    </Grid>
+
+                    <!-- StokMalAlimlari Tablosu -->
+                    <Border Grid.Row="3" Background="#151923" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10">
+                        <Grid>
+                            <DataGrid x:Name="dgMalAlimKayitlari" RowHeight="46" FontSize="12.5">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ALIM TARİHİ" Binding="{Binding AlimTarihi, StringFormat='dd.MM.yyyy HH:mm'}" Width="120">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#CBD5E1"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="ALINAN ÜRÜN" Binding="{Binding UrunAdi}" Width="1.4*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#F8FAFC"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="KİMDEN ALINDI" Binding="{Binding TedarikciAdi}" Width="1.1*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#60A5FA"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="ADET" Binding="{Binding Adet, StringFormat='+{0}'}" Width="65">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#34D399"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="BİRİM ($)" Binding="{Binding BirimAlisFiyati, StringFormat=${0:N2}}" Width="85">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#CBD5E1"/>
+                                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTextColumn Header="TOPLAM ($)" Binding="{Binding ToplamTutar, StringFormat=${0:N2}}" Width="90">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#FFD026"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <DataGridTemplateColumn Header="ÖDEME DURUMU" Width="175">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="txtOdemeDurum" Text="{Binding OdemeOzetGoster}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                    <Button Content="✓ Öde" Visibility="{Binding BorcVarMi, Converter={StaticResource BoolToVis}}" Click="btnMalAlimBorcKapat_Click" Style="{StaticResource ModernButtonBase}" Background="#059669" BorderThickness="0" Foreground="#FFFFFF" Height="24" Padding="7,0" FontSize="11" Margin="6,0,0,0" ToolTip="Bu mal alımının açık bakiyesini ödendi olarak işaretle"/>
+                                                </StackPanel>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding BorcVarMi}" Value="True">
+                                                        <Setter TargetName="txtOdemeDurum" Property="Foreground" Value="#FCA5A5"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding BorcVarMi}" Value="False">
+                                                        <Setter TargetName="txtOdemeDurum" Property="Foreground" Value="#34D399"/>
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="lblMalAlimListeBos" Text="Henüz kayıtlı mal alımı bulunmuyor." Foreground="#64748B" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Alt Kısayollar -->
+                    <Grid Grid.Row="4" Margin="0,14,0,0">
+                        <Button HorizontalAlignment="Left" Content="📥 Yeni Mal Alımı Ekle" Style="{StaticResource ModernButtonBase}" Background="#2563EB" Foreground="#FFFFFF" Height="38" Padding="16,0" Click="btnAlimListesindenYeniAlim_Click"/>
+                        <Button HorizontalAlignment="Right" Content="Kapat" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#CBD5E1" Height="38" Padding="20,0" Click="btnMalAlimListesiKapat_Click"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ========================================================================= -->
+        <!-- OVERLAY 3: ⚡ HIZLI PERAKENDE SATIŞI MODALI (MEVCUT AKIŞ %100 KORUNDU)     -->
+        <!-- ========================================================================= -->
+        <Grid x:Name="OverlayHizliSatis" Grid.RowSpan="3" Margin="-20,-16,-20,-20" Panel.ZIndex="1000" Background="#CC090D16" Visibility="Collapsed" KeyDown="OverlayHizliSatis_KeyDown">
+            <Border Width="560" MaxHeight="680" Background="#131722" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="16" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="35" Color="Black" Opacity="0.8" ShadowDepth="8"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- 1. BAŞLIK -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="38" Height="38" CornerRadius="10" Background="#064E3B" BorderBrush="#10B981" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                <TextBlock Text="⚡" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Hızlı Perakende Satışı" FontSize="18" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Text="Perakende müşterisi için anında satış &amp; stok düşümü" FontSize="12" Foreground="#94A3B8"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right" Click="btnHizliSatisKapat_Click" Style="{StaticResource ModalCloseBtn}" Width="32" Height="32" Content="✕"/>
+                    </Grid>
+
+                    <!-- 2. BARKOD / ÜRÜN ARAMA -->
+                    <Border Grid.Row="1" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Barkod Okut veya Ürün Ara (Enter)" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <Grid Grid.Row="1">
+                                <TextBox x:Name="txtHizliSatisBarkod" Style="{StaticResource ModernTextBox}" Height="36" Background="#0D1017" BorderBrush="#252D3D" Foreground="#FFFFFF" Padding="10,0" FontSize="13" KeyDown="txtHizliSatisBarkod_KeyDown" TextChanged="txtHizliSatisBarkod_TextChanged"/>
+                                <TextBlock x:Name="lblHizliSatisBarkodPlaceholder" Text="Barkod tarayıcı ile okutun veya ürün adı yazın..." Foreground="#64748B" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- 3. SEÇİLİ ÜRÜN BİLGİ KARTI -->
+                    <Border Grid.Row="2" Background="#181D29" BorderBrush="#2A3447" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock x:Name="lblHizliUrunAdi" Text="Lütfen bir ürün seçin veya barkod okutun" FontWeight="Bold" FontSize="15" Foreground="#F8FAFC" TextTrimming="CharacterEllipsis"/>
+                                <WrapPanel Margin="0,5,0,0">
+                                    <TextBlock x:Name="lblHizliUrunBarkod" Text="Barkod: -" Foreground="#FFD026" FontSize="12" Margin="0,0,12,0" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblHizliUrunKategori" Text="Kategori: -" Foreground="#94A3B8" FontSize="12" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                    <Border Background="#262112" BorderBrush="#FFD026" BorderThickness="1" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                        <TextBlock x:Name="lblHizliKurBilgisi" Text="Kur: 1 $ = 0,00 ₺" Foreground="#FFD026" FontSize="11" FontWeight="SemiBold"/>
+                                    </Border>
+                                </WrapPanel>
+                            </StackPanel>
+                            <Border Grid.Column="1" x:Name="pnlHizliStokBadge" Background="#064E3B" BorderBrush="#059669" BorderThickness="1" CornerRadius="8" Padding="10,5" VerticalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Mevcut Stok" Foreground="#94A3B8" FontSize="10" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="lblHizliMevcutStok" Text="0 Adet" Foreground="#34D399" FontWeight="Bold" FontSize="13" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- 4. SATIŞ DETAYLARI -->
+                    <Grid Grid.Row="3" Margin="0,0,0,16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Satış Miktarı (Adet)" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="38"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="-" Click="btnAdetAzalt_Click" Style="{StaticResource ModalQtyBtn}"/>
+                                    <TextBox x:Name="txtHizliSatisAdet" Grid.Column="1" Text="1" Style="{StaticResource ModernTextBox}" Height="38" Margin="4,0" TextAlignment="Center" FontWeight="Bold" FontSize="14" TextChanged="txtHizliSatisHesapla_TextChanged" KeyDown="txtHizliSatisInputs_KeyDown"/>
+                                    <Button Grid.Column="2" Content="+" Click="btnAdetArtir_Click" Style="{StaticResource ModalQtyBtn}"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Text="Birim Satış Fiyatı (₺)" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock Text=" (TL Karşılığı)" Foreground="#34D399" FontSize="11" FontWeight="Bold" Margin="4,0,0,0"/>
+                                </StackPanel>
+                                <TextBox x:Name="txtHizliSatisBirimFiyat" Style="{StaticResource ModernTextBox}" Height="38" FontWeight="Bold" FontSize="14" Foreground="#10B981" TextAlignment="Right" Padding="10,0" TextChanged="txtHizliSatisHesapla_TextChanged" KeyDown="txtHizliSatisInputs_KeyDown"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Ödeme Türü" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="rbHizliNakit" Content="Nakit" IsChecked="True" GroupName="HizliOdeme" Foreground="#F8FAFC" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <RadioButton x:Name="rbHizliKart" Content="Kart" GroupName="HizliOdeme" Foreground="#F8FAFC" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <RadioButton x:Name="rbHizliHavale" Content="Havale" GroupName="HizliOdeme" Foreground="#F8FAFC" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Açıklama / Not (Opsiyonel)" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtHizliSatisNot" Style="{StaticResource ModernTextBox}" Height="36" Text="Perakende Satış" Foreground="#F8FAFC" FontSize="12" KeyDown="txtHizliSatisInputs_KeyDown"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 5. GENEL TOPLAM VE ONAY BUTONU -->
+                    <Border Grid.Row="4" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="12" Padding="16">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,14">
+                                <TextBlock Text="ÖDENECEK TOPLAM TUTAR" Foreground="#94A3B8" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="lblHizliSatisGenelToplam" Text="0,00 ₺" FontSize="26" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="110"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button x:Name="btnHizliSatisOnayla" Grid.Column="0" Click="btnHizliSatisOnayla_Click" Height="44" Style="{StaticResource ModernButtonBase}" Background="#10B981" BorderThickness="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✓" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="SATIŞI TAMAMLA &amp; STOKTAN DÜŞ" Foreground="White" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Grid.Column="2" Content="Vazgeç" Click="btnHizliSatisKapat_Click" Height="44" Style="{StaticResource ModernButtonBase}" Background="#1E293B" BorderThickness="0" Foreground="#94A3B8"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

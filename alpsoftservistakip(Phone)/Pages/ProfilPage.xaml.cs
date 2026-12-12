@@ -25,6 +25,7 @@ public partial class ProfilPage : ContentPage
             lblSirketAdi.Text = AppSession.CompanyName;
             lblEmail.Text = AppSession.Email;
             lblSurum.Text = $"Sürüm: v{AppUpdateService.CurrentVersionName} (Build {AppUpdateService.CurrentVersionCode})";
+            btnPersonel.IsVisible = AppSession.IsAdmin || AppSession.HasPermission("PersonelYonetimi");
 
             swBiometric.IsToggled = await AppSession.IsBiometricEnabledAsync();
             UpdateLanguageButtons();
@@ -89,6 +90,12 @@ public partial class ProfilPage : ContentPage
 
     private async void BtnPersonel_Clicked(object? sender, EventArgs e)
     {
+        if (!AppSession.IsAdmin && !AppSession.HasPermission("PersonelYonetimi"))
+        {
+            await GlassModal.AlertAsync(this, "Yetki Yetersiz", "Personel Yönetimi paneline yalnızca yönetici (Admin) veya yetkili kullanıcılar erişebilir.", "Tamam");
+            return;
+        }
+
         var (ok, users, err) = await _apiService.GetAsync<List<UserItemDto>>("Users/workers");
         if (!ok)
         {

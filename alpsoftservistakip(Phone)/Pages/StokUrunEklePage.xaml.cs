@@ -11,6 +11,7 @@ public partial class StokUrunEklePage : ContentPage
     private List<KategoriMarkaModelPage.KategoriDto> _kategoriler = new();
     private List<KategoriMarkaModelPage.MarkaDto> _markalar = new();
     private List<KategoriMarkaModelPage.ModelDto> _tumModeller = new();
+    private List<StokTedarikciDto> _tedarikciler = new();
 
     public StokUrunEklePage(ApiService apiService)
     {
@@ -47,6 +48,36 @@ public partial class StokUrunEklePage : ContentPage
         var (mdOk, modeller, _) = await _apiService.GetAsync<List<KategoriMarkaModelPage.ModelDto>>("Stok/modeller");
         if (mdOk && modeller != null)
             _tumModeller = modeller;
+
+        var birlesik = new List<StokTedarikciDto>();
+        var eklenenler = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        var (tOk, tedList, _) = await _apiService.GetAsync<List<StokTedarikciDto>>("Stok/Tedarikciler");
+        if (tOk && tedList != null)
+        {
+            foreach (var t in tedList)
+            {
+                if (string.IsNullOrWhiteSpace(t.TedarikciAdi)) continue;
+                var ad = t.TedarikciAdi.Trim();
+                if (eklenenler.Add(ad))
+                    birlesik.Add(new StokTedarikciDto { TedarikciID = t.TedarikciID, TedarikciAdi = ad });
+            }
+        }
+
+        var (topOk, topList, _) = await _apiService.GetAsync<List<ToptanciListeDto>>("Toptanci/liste");
+        if (topOk && topList != null)
+        {
+            foreach (var top in topList)
+            {
+                if (string.IsNullOrWhiteSpace(top.FirmaAdi)) continue;
+                var ad = top.FirmaAdi.Trim();
+                if (eklenenler.Add(ad))
+                    birlesik.Add(new StokTedarikciDto { TedarikciID = 0, TedarikciAdi = ad });
+            }
+        }
+
+        _tedarikciler = birlesik.OrderBy(x => x.TedarikciAdi, StringComparer.CurrentCultureIgnoreCase).ToList();
+        selTedarikci.ItemsSource = _tedarikciler.Select(t => t.TedarikciAdi).ToList();
     }
 
     private void SelMarka_Changed(object? sender, EventArgs e)
@@ -109,6 +140,15 @@ public partial class StokUrunEklePage : ContentPage
         decimal.TryParse((txtAlis.Text ?? "0").Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out var alis);
         decimal.TryParse((txtSatis.Text ?? "0").Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out var satis);
 
+        int? tedarikciId = null;
+        string tedarikciAdi = string.Empty;
+        if (selTedarikci.SelectedIndex >= 0 && selTedarikci.SelectedIndex < _tedarikciler.Count)
+        {
+            var ted = _tedarikciler[selTedarikci.SelectedIndex];
+            if (ted.TedarikciID > 0) tedarikciId = ted.TedarikciID;
+            tedarikciAdi = ted.TedarikciAdi;
+        }
+
         var dto = new StokUrunKaydetDto
         {
             UrunAdi = urunAdi,
@@ -118,7 +158,9 @@ public partial class StokUrunEklePage : ContentPage
             Model = selModel.SelectedItem?.ToString() ?? "",
             MevcutStok = stok,
             AlisFiyati = alis,
-            SatisFiyati = satis
+            SatisFiyati = satis,
+            ToptanciID = tedarikciId,
+            ToptanciAdi = tedarikciAdi
         };
 
         var (ok, _, err) = await _apiService.PostAsync<StokUrunKaydetDto, object>("Stok/urun-kaydet", dto);

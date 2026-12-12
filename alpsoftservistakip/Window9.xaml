@@ -211,18 +211,46 @@
             Background="White"
             BorderBrush="#2E2E2E" 
             BorderThickness="1"
-            Padding="8" Margin="23,92,889,726" Height="47">
+            Padding="8,5" Margin="23,92,889,726" Height="47">
                 <Border.Effect>
                     <DropShadowEffect Color="#000000" BlurRadius="12" ShadowDepth="2" Opacity="0.35"/>
                 </Border.Effect>
 
-                <TextBox x:Name="adsoyad_skayit"
-                Text="Ad Soyad*"
-                GotFocus="adsoyad_skayit_GotFocus"
-                LostFocus="adsoyad_skayit_LostFocus"
-                Background="White" BorderThickness="0"
-                Foreground="#FF848484" FontSize="14"
-                VerticalContentAlignment="Center" Padding="5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="adsoyad_skayit"
+                    Grid.Column="0"
+                    Text="Ad Soyad*"
+                    GotFocus="adsoyad_skayit_GotFocus"
+                    LostFocus="adsoyad_skayit_LostFocus"
+                    Background="White" BorderThickness="0"
+                    Foreground="#FF848484" FontSize="14"
+                    VerticalContentAlignment="Center" Padding="5"/>
+
+                    <Button x:Name="btnMusteriAra_W9" Grid.Column="1" Click="btnMusteriAra_Click"
+                            ToolTip="Kayıtlı Müşteri Ara ve Doldur" Cursor="Hand" Background="#FFD026"
+                            BorderThickness="0" Height="28" Padding="8,2" Margin="4,0,0,0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="🔍" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Ara" FontSize="11.5" FontWeight="Bold" Foreground="#121418" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#FFE066"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
             </Border>
             <Border x:Name="ceptelefonu_skayit1"
             CornerRadius="10" Background="White"

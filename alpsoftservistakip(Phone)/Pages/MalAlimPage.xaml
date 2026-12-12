@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:alpsoftservistakip_Phone_.Controls"
+             x:Class="alpsoftservistakip_Phone_.Pages.MalAlimPage"
+             Title="Mal Alımı &amp; Stok Girişi">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#060913" Offset="0.0" />
+            <GradientStop Color="#0E172A" Offset="0.55" />
+            <GradientStop Color="#070B14" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ÜRÜN VE TEDARİKÇİ" Style="{StaticResource SectionTitle}" />
+
+                    <Label Text="Ürün *" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <controls:GlassPicker x:Name="pckUrun" Title="Ürün Seçin" SelectedIndexChanged="PckUrun_Changed" />
+                        </Border>
+                        <Button Grid.Column="1" Text="Barkod" Style="{StaticResource BtnSecondary}" Padding="12,0" Clicked="BtnBarkod_Clicked" />
+                    </Grid>
+                    <Label x:Name="lblUrunBilgi" Text="Seçili ürün yok" TextColor="#60A5FA" FontSize="11.5" FontAttributes="Bold" />
+
+                    <Label Text="Kimden Alındı? (Toptancı / Tedarikçi)" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                            <controls:GlassPicker x:Name="pckTedarikci" Title="Toptancı / Tedarikçi Seçin" SelectedIndexChanged="PckTedarikci_Changed" />
+                        </Border>
+                        <Button Grid.Column="1" Text="+ Yeni" Style="{StaticResource BtnSecondary}" Padding="12,0" Clicked="BtnYeniTedarikci_Clicked" />
+                    </Grid>
+
+                    <Border x:Name="pnlYeniTedarikci" IsVisible="False" Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtYeniTedarikci" Placeholder="Yeni tedarikçi adı yazın..." PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" StrokeShape="RoundRectangle 18" Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="MİKTAR VE FİYATLANDIRMA" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Label x:Name="lblKurBilgi" Grid.Column="1" Text="Kur: 38,50 ₺" TextColor="#94A3B8" FontSize="11" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Adet *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtAdet" Text="1" Keyboard="Numeric" TextColor="White" HorizontalTextAlignment="Center" TextChanged="Hesapla_TextChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Birim Alış ($)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtAlisUsd" Text="0" Keyboard="Numeric" TextColor="#38BDF8" TextChanged="Hesapla_TextChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="Satış ($)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                                <Entry x:Name="txtSatisUsd" Text="0" Keyboard="Numeric" TextColor="#34D399" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Ödeme Durumu" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <controls:GlassPicker x:Name="pckOdemeDurumu" Title="Ödeme Durumu" SelectedIndexChanged="PckOdemeDurumu_Changed">
+                            <controls:GlassPicker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Peşin Ödendi</x:String>
+                                    <x:String>Açık Hesap</x:String>
+                                    <x:String>Kısmi Ödeme</x:String>
+                                </x:Array>
+                            </controls:GlassPicker.ItemsSource>
+                        </controls:GlassPicker>
+                    </Border>
+
+                    <Border x:Name="pnlOdenen" IsVisible="False" Style="{StaticResource InputBorder}" Stroke="#10B981" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtOdenenUsd" Placeholder="Ödenen Tutar ($)" Keyboard="Numeric" PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+
+                    <Label Text="Not / Fatura Açıklaması" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputBorder}" StrokeShape="RoundRectangle 16">
+                        <Entry x:Name="txtNot" Placeholder="Opsiyonel açıklama veya fatura no" PlaceholderColor="#64748B" TextColor="White" />
+                    </Border>
+
+                    <Border BackgroundColor="#18FFD026" Stroke="#44FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="TOPLAM ALIM TUTARI" TextColor="#CBD5E1" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label x:Name="lblToplam" Grid.Column="1" Text="$0.00 (~0,00 ₺)" TextColor="#FFD026" FontSize="14" FontAttributes="Bold" />
+                        </Grid>
+                    </Border>
+
+                    <Button x:Name="btnKaydet" Text="Mal Alımını Kaydet" Style="{StaticResource BtnPrimary}" HeightRequest="48" Margin="0,4,0,0" Clicked="BtnKaydet_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

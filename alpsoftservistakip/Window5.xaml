@@ -15,6 +15,7 @@
     <Window.Resources>
         <!-- DatePicker Style -->
         <Style TargetType="{x:Type DatePicker}">
+            <Setter Property="CalendarStyle" Value="{DynamicResource ModernDarkCalendarStyle}"/>
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderBrush" Value="#DCDDE1"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -52,7 +53,7 @@
                                     Cursor="Hand"
                                     Focusable="False">
                                         <Path Data="M19,4H5A2,2 0 0,0 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M5,8V6H19V8H5M7,12H12V17H7V12Z" 
-                                      Fill="#3498DB" 
+                                      Fill="#FFD026" 
                                       Stretch="Uniform" 
                                       Width="18" 
                                       Height="18"/>
@@ -68,7 +69,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="BorderBrush" Value="#3498DB"/>
+                                <Setter Property="BorderBrush" Value="#FFD026"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -169,8 +170,8 @@
                     <Setter Property="Background" Value="#F9FBFF"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E6F2FF"/>
-                    <Setter Property="Foreground" Value="#007ACC"/>
+                    <Setter Property="Background" Value="#E5E7EB"/>
+                    <Setter Property="Foreground" Value="#111827"/>
                     <Setter Property="FontWeight" Value="SemiBold"/>
                 </Trigger>
             </Style.Triggers>
@@ -242,9 +243,47 @@
                         Content="🗑 Filtreyi Kaldır" 
                         Margin="15,0,0,0" 
                         Height="40" 
-                        Width="150"
+                        Width="130"
                         Style="{StaticResource ModernButtonStyle}"
                         Command="{Binding FiltreTemizleCommand}"/>
+
+                <!-- Müşteriye Bildir Butonu -->
+                <Button Content="💬 Müşteriye Bildir" 
+                        Margin="15,0,0,0" 
+                        Height="40" 
+                        Padding="14,0"
+                        Background="#059669"
+                        Foreground="#FFFFFF"
+                        BorderThickness="0"
+                        FontWeight="Bold"
+                        Cursor="Hand"
+                        Command="{Binding MusteriyeBildirCommand}"
+                        CommandParameter="{Binding ElementName=dgVeriler, Path=SelectedItem}">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Cihaz Etiketi Yazdır Butonu -->
+                <Button Content="🏷️ Etiket Yazdır" 
+                        Margin="12,0,0,0" 
+                        Height="40" 
+                        Padding="14,0"
+                        Background="#FFD026"
+                        Foreground="#121418"
+                        BorderThickness="0"
+                        FontWeight="Bold"
+                        Cursor="Hand"
+                        Command="{Binding EtiketiYazdirCommand}"
+                        CommandParameter="{Binding ElementName=dgVeriler, Path=SelectedItem}">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
             </StackPanel>
 
             <!-- Geri Dön Butonu -->
@@ -282,11 +321,33 @@
                       HorizontalScrollBarVisibility="Auto"
                       VerticalScrollBarVisibility="Auto">
 
+                <DataGrid.ContextMenu>
+                    <ContextMenu Background="#151923" BorderBrush="#252D3D" BorderThickness="1">
+                        <MenuItem Header="💬 Müşteriye Bildir (WhatsApp / SMS)" 
+                                  Command="{Binding MusteriyeBildirCommand}" 
+                                  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContextMenu}, Path=PlacementTarget.SelectedItem}"
+                                  Foreground="#22C55E" FontWeight="Bold"/>
+                        <Separator Background="#252D3D"/>
+                        <MenuItem Header="🖨️ Fiş Yazdır" 
+                                  Command="{Binding FisiYazdirCommand}" 
+                                  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContextMenu}, Path=PlacementTarget.SelectedItem}"
+                                  Foreground="#F8FAFC"/>
+                        <MenuItem Header="🏷️ Cihaz Etiketi Yazdır" 
+                                  Command="{Binding EtiketiYazdirCommand}" 
+                                  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContextMenu}, Path=PlacementTarget.SelectedItem}"
+                                  Foreground="#FFD026" FontWeight="Bold"/>
+                        <MenuItem Header="✏️ Kayıt Detayı / Düzenle" 
+                                  Command="{Binding KayitDetayCommand}" 
+                                  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=ContextMenu}, Path=PlacementTarget.SelectedItem}"
+                                  Foreground="#F8FAFC"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="60"/>
 
                     <DataGridTextColumn Header="GİRİŞ TARİHİ" 
-                                        Binding="{Binding ServisTarihi, StringFormat='\{0:dd.MM.yyyy HH:mm\}'}" 
+                                        Binding="{Binding KayitTarihi, StringFormat='\{0:dd.MM.yyyy HH:mm\}'}" 
                                         Width="150"/>
 
                     <DataGridTextColumn Header="BAYİ ADI" Binding="{Binding BayiAdi}" Width="150"/>
@@ -311,6 +372,16 @@
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
                                 <Setter Property="TextAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="ŞUBE" Binding="{Binding BranchName}" Width="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="#2980B9"/>
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
                             </Style>
                         </DataGridTextColumn.ElementStyle>
                     </DataGridTextColumn>

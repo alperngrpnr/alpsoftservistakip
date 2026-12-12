@@ -69,8 +69,24 @@ namespace alpsoftservistakip
             Loaded += MusteriOnayAlertWindow_Loaded;
         }
 
+        private bool _isClosing = false;
+
+        private void SafeClose()
+        {
+            if (_isClosing) return;
+            _isClosing = true;
+            try { _autoCloseTimer?.Stop(); } catch { }
+            try { Close(); } catch { }
+        }
+
         private void MusteriOnayAlertWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            Closed += (_, __) =>
+            {
+                _isClosing = true;
+                try { _autoCloseTimer?.Stop(); } catch { }
+            };
+
             // Sağ alt köşeye konumlandır
             var workingArea = SystemParameters.WorkArea;
             this.Left = workingArea.Right - this.ActualWidth - 20;
@@ -81,18 +97,13 @@ namespace alpsoftservistakip
             {
                 Interval = TimeSpan.FromSeconds(15)
             };
-            _autoCloseTimer.Tick += (s, ev) =>
-            {
-                _autoCloseTimer.Stop();
-                this.Close();
-            };
+            _autoCloseTimer.Tick += (s, ev) => SafeClose();
             _autoCloseTimer.Start();
         }
 
         private void BtnKapat_Click(object sender, RoutedEventArgs e)
         {
-            _autoCloseTimer?.Stop();
-            this.Close();
+            SafeClose();
         }
 
         private void BtnAksiyon_Click(object sender, RoutedEventArgs e)
@@ -118,7 +129,7 @@ namespace alpsoftservistakip
                 catch { }
             }
 
-            this.Close();
+            SafeClose();
         }
 
         public static void ShowAlert(string srvNo, string musteri, string cihaz, string tutar, bool isApproved)

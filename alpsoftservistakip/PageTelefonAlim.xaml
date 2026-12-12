@@ -1,0 +1,232 @@
+<Page x:Class="alpsoftservistakip.PageTelefonAlim"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="PageTelefonAlim"
+      Background="#0D1017"
+      Foreground="#F8FAFC">
+
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#181D29"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+        </Style>
+
+        <Style TargetType="Button" x:Key="PrimaryBtn">
+            <Setter Property="Background" Value="#10B981"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#FFD026"/>
+            <Setter Property="Background" Value="#151923"/>
+            <Setter Property="Padding" Value="15"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Background="#0D1017" Margin="20">
+            <!-- Başlık -->
+            <TextBlock Text="📥 YENİ TELEFON ALIMI (STOK GİRİŞİ)" 
+                       FontSize="20" FontWeight="Bold" Foreground="#FFFFFF"
+                       Margin="0,0,0,25"/>
+
+            <!-- CİHAZ BİLGİLERİ Section -->
+            <GroupBox Header="1️⃣ CİHAZ BİLGİLERİ" Padding="15" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Satır 1: Marka, Model, IMEI -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,15">
+                        <TextBlock Text="Marka *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtMarka" Text="{Binding YeniAlim.Marka}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,15">
+                        <TextBlock Text="Model *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtModel" Text="{Binding YeniAlim.Model}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="IMEI" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtIMEI" Text="{Binding YeniAlim.IMEI}"/>
+                    </StackPanel>
+
+                    <!-- Satır 2: Hafıza, RAM, Renk -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,15">
+                        <TextBlock Text="Hafıza (GB)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtHafiza" Text="{Binding YeniAlim.Hafiza}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,12,15">
+                        <TextBlock Text="RAM (GB)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtRam" Text="{Binding YeniAlim.Ram}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Renk" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtRenk" Text="{Binding YeniAlim.Renk}"/>
+                    </StackPanel>
+
+                    <!-- Satır 3: Garanti, Alış Fiyatı, Satış Fiyatı -->
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="Garanti Durumu" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtGaranti" Text="{Binding YeniAlim.GarantiDurumu}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="Alış Fiyatı (₺) *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtAlisHiyati" Text="{Binding YeniAlim.AlisHiyati}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,0">
+                        <TextBlock Text="Satış Fiyatı (₺) *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtSatisHiyati" Text="{Binding YeniAlim.SatisHiyati}"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- FİZİKSEL AYIRINTI Section -->
+            <GroupBox Header="2️⃣ FİZİKSEL ÖZELLIKLERI" Padding="15" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,15">
+                        <TextBlock Text="Adet (Kaç tane?) *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtAdedi" Text="{Binding YeniAlim.Adedi}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,15">
+                        <TextBlock Text="Cihaz Durumu" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <ComboBox Padding="10" Background="#3E3E42" Foreground="#E0E0E0" BorderBrush="#007ACC" BorderThickness="1">
+                            <ComboBoxItem>Yeni</ComboBoxItem>
+                            <ComboBoxItem>Mint (Çoğu yeni)</ComboBoxItem>
+                            <ComboBoxItem>İyi Durumda</ComboBoxItem>
+                            <ComboBoxItem>Kullanılmış</ComboBoxItem>
+                            <ComboBoxItem>Hasarlı (Detaylı Bilgi Gerekli)</ComboBoxItem>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,0">
+                        <TextBlock Text="Cihaz Fotoğrafı" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <Button Content="📷 Fotoğraf Yükle" Background="#007ACC" Foreground="White" Padding="10,8" Cursor="Hand" Margin="0,0,10,0"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- ALIŞ YAPILAN KİŞİ BİLGİLERİ Section -->
+            <GroupBox Header="3️⃣ ALIŞ YAPILAN KİŞİ BİLGİLERİ" Padding="15" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,15">
+                        <TextBlock Text="Ad Soyadı *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtMusteriAd" Text="{Binding YeniAlim.MusteriAdSoyad}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,15">
+                        <TextBlock Text="TC Kimlik No. (Zorunlu Değil)" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtMusteriTC" Text="{Binding YeniAlim.MusteriTcNo}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Telefon No. *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtMusteriTel" Text="{Binding YeniAlim.MusteriTelefonNo}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,0">
+                        <TextBlock Text="Notlar / Açıklama" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBox x:Name="TxtNotlar" Text="{Binding YeniAlim.Notlar}" Height="60" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- ÖZET BİLGİLER Section -->
+            <GroupBox Header="📋 ÖZET BİLGİLER" Padding="15" Margin="0,0,0,20" Background="#2D2D30">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Marka &amp; Model:" FontWeight="SemiBold" Width="150"/>
+                        <TextBlock Text="{Binding YeniAlim.Marka}" Foreground="#00D4FF" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding YeniAlim.Model}" Foreground="#00D4FF"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Alış Fiyatı:" FontWeight="SemiBold" Width="150"/>
+                        <TextBlock Text="{Binding YeniAlim.AlisHiyati, StringFormat='₺{0:N2}'}" Foreground="#4CAF50"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Satış Fiyatı:" FontWeight="SemiBold" Width="150"/>
+                        <TextBlock Text="{Binding YeniAlim.SatisHiyati, StringFormat='₺{0:N2}'}" Foreground="#2196F3"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Kar Marjı:" FontWeight="SemiBold" Width="150"/>
+                        <TextBlock Text="{Binding YeniAlim.SatisHiyati, StringFormat='₺{0:N2}'}" Foreground="#FF9800"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Tarih:" FontWeight="SemiBold" Width="150"/>
+                        <TextBlock Text="{Binding YeniAlim.AlimTarihi, StringFormat='dd.MM.yyyy HH:mm'}" Foreground="#E0E0E0"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- AKSIYON BUTONLARI Section -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="✓ ENVANTERe EKLE" Style="{StaticResource PrimaryBtn}"
+                        Command="{Binding TelefonEkleCommand}"
+                        Background="#4CAF50" Margin="0,0,10,0"/>
+                <Button Content="✖ Temizle" Background="#F44336" Foreground="White" Padding="15,8" 
+                        FontSize="12" BorderThickness="0" Cursor="Hand"
+                        Command="{Binding TemizleFormlarCommand}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

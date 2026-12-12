@@ -113,6 +113,12 @@
     <Reference Include="Squirrel, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\squirrel.windows.2.0.1\lib\Net45\Squirrel.dll</HintPath>
     </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Configuration.ConfigurationManager, Version=10.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -125,6 +131,12 @@
     <Reference Include="System.Xml" />
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry">
+      <HintPath>..\packages\Microsoft.Win32.Registry.5.0.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Velopack">
+      <HintPath>..\packages\Velopack.1.2.161\lib\net472\Velopack.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -139,6 +151,7 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Security" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -170,6 +183,8 @@
     <Compile Include="Models\DisServisKayitDto.cs" />
     <Compile Include="Models\DisServisTasimaDto.cs" />
     <Compile Include="Helper\ApiConfig.cs" />
+    <Compile Include="Helpers\LocalizationService.cs" />
+    <Compile Include="Helpers\SavedAccountsService.cs" />
     <Compile Include="Helpers\PatronRaporSettings.cs" />
     <Compile Include="Helpers\SoundHelper.cs" />
     <Compile Include="Models\MusteriOnayItemDto.cs" />
@@ -206,7 +221,15 @@
       <DependentUpon>PageCariDetay.xaml</DependentUpon>
     </Compile>
     <Compile Include="Services\WpfPrintService.cs" />
+    <Compile Include="Services\PdfExportService.cs" />
     <Compile Include="ViewModels\TelefonEnvanterViewModel.cs" />
+    <Compile Include="CariOdemeAlWindow.xaml.cs">
+      <DependentUpon>CariOdemeAlWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\UpdateNotesService.cs" />
+    <Compile Include="UpdateNotesWindow.xaml.cs">
+      <DependentUpon>UpdateNotesWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Window10.xaml.cs">
       <DependentUpon>Window10.xaml</DependentUpon>
     </Compile>
@@ -320,10 +343,20 @@
     <Compile Include="PageVeresiyeDefteri.xaml.cs">
       <DependentUpon>PageVeresiyeDefteri.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PageKismiOdemeler.xaml.cs">
+      <DependentUpon>PageKismiOdemeler.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Models\ServisParcaItemDto.cs" />
     <Compile Include="Helper\KasaDataService.cs" />
     <Compile Include="Helper\TelefonEnvanterDataService.cs" />
+    <Compile Include="Helper\DirectShowWebcam.cs" />
     <Compile Include="Helper\ImageHelper.cs" />
+    <Compile Include="TelefonFotoGaleriControl.xaml.cs">
+      <DependentUpon>TelefonFotoGaleriControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WebcamCaptureWindow.xaml.cs">
+      <DependentUpon>WebcamCaptureWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="FotoGoruntuleWindow.xaml.cs">
       <DependentUpon>FotoGoruntuleWindow.xaml</DependentUpon>
     </Compile>
@@ -362,6 +395,7 @@
     <Compile Include="Helpers\BarcodeGenerator.cs" />
     <Compile Include="Helpers\TurkishStringHelper.cs" />
     <Compile Include="Helpers\QrCodeHelper.cs" />
+    <Compile Include="Helpers\PriceParser.cs" />
     <Compile Include="Models\TanexTemplates.cs" />
     <Compile Include="WindowBarkodYazdir.xaml.cs">
       <DependentUpon>WindowBarkodYazdir.xaml</DependentUpon>
@@ -369,8 +403,20 @@
     <Compile Include="CariFisAyarWindow.xaml.cs">
       <DependentUpon>CariFisAyarWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Models\TopluMesajDtos.cs" />
+    <Compile Include="PageTopluMesaj.xaml.cs">
+      <DependentUpon>PageTopluMesaj.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TopluMesajAsistanWindow.xaml.cs">
+      <DependentUpon>TopluMesajAsistanWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PersonelYetkiWindow.xaml.cs">
+      <DependentUpon>PersonelYetkiWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\YetkiSabitleri.cs" />
     <Compile Include="Models\AppSession.cs" />
     <Compile Include="Models\BasitEkleDto.cs" />
+    <Compile Include="Models\BayiDetayDto.cs" />
     <Compile Include="Models\CariComboDto.cs" />
     <Compile Include="Models\CariDetayDto.cs" />
     <Compile Include="Models\CariEkleDto.cs" />
@@ -435,6 +481,10 @@
     <Compile Include="SubeSecimWindow.xaml.cs">
       <DependentUpon>SubeSecimWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Models\MusteriAramaDto.cs" />
+    <Compile Include="MusteriSecimWindow.xaml.cs">
+      <DependentUpon>MusteriSecimWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="PageSubeYonetimi.xaml.cs">
       <DependentUpon>PageSubeYonetimi.xaml</DependentUpon>
     </Compile>
@@ -492,6 +542,26 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="PageTopluMesaj.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TopluMesajAsistanWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PersonelYetkiWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CariOdemeAlWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UpdateNotesWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Window10.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -529,6 +599,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="SubeSecimWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MusteriSecimWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -660,6 +734,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="TelefonFotoGaleriControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WebcamCaptureWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="TelefonAlimWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -688,6 +770,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="PageKismiOdemeler.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -707,6 +793,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Resources\i18n_translations.json" />
     <None Include="alpsoftservistakip_TemporaryKey.pfx" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

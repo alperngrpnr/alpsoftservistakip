@@ -1,0 +1,483 @@
+<Window x:Class="alpsoftservistakip.TelefonAlimWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:alpsoftservistakip"
+        Title="Yeni Telefon Alımı &amp; İlan" Height="700" Width="980"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BgCard" Color="#151923"/>
+        <SolidColorBrush x:Key="BgInput" Color="#181D29"/>
+        <SolidColorBrush x:Key="BorderNormal" Color="#252D3D"/>
+        <SolidColorBrush x:Key="BorderFocus" Color="#FFD026"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <SolidColorBrush x:Key="AccentGold" Color="#FFD026"/>
+
+        <!-- TextBox Stili -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderNormal}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource BorderFocus}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- MODERN KOYU COMBOBOX STİLİ (BEYAZ ARKA PLAN ASLA OLMAZ) -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="2,1">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#1E293B"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#262112"/>
+                                            <Setter Property="Foreground" Value="#FFD026"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid Cursor="Hand">
+                            <ToggleButton x:Name="ToggleButton" 
+                                          Focusable="False" 
+                                          Cursor="Hand"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" 
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Border" Background="#181D29" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="34"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="1" Background="Transparent">
+                                                    <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Border" Property="BorderBrush" Value="#FFD026"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Border" Property="BorderBrush" Value="#FFD026"/>
+                                                <Setter TargetName="Border" Property="BorderThickness" Value="1.5"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- Non-editable gösterim -->
+                            <ContentPresenter x:Name="ContentSite" 
+                                              IsHitTestVisible="False" 
+                                              Content="{TemplateBinding SelectionBoxItem}" 
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" 
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" 
+                                              VerticalAlignment="Center" 
+                                              HorizontalAlignment="Left" 
+                                              Margin="12,0,34,0"/>
+
+                            <!-- Editable metin kutusu (IsEditable=True olduğunda ASLA BEYAZ OLMAZ) -->
+                            <TextBox x:Name="PART_EditableTextBox"
+                                     HorizontalAlignment="Stretch" 
+                                     VerticalAlignment="Center" 
+                                     Margin="12,0,34,0" 
+                                     Background="Transparent" 
+                                     Foreground="#F8FAFC" 
+                                     CaretBrush="#FFD026" 
+                                     BorderThickness="0" 
+                                     FontSize="13" 
+                                     Focusable="True" 
+                                     Visibility="Collapsed">
+                                <TextBox.Template>
+                                    <ControlTemplate TargetType="TextBox">
+                                        <Border Background="Transparent" BorderThickness="0">
+                                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </TextBox.Template>
+                            </TextBox>
+
+                            <!-- Dropdown Popup -->
+                            <Popup x:Name="PART_Popup" 
+                                   Placement="Bottom" 
+                                   IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" 
+                                   AllowsTransparency="True" 
+                                   Focusable="False" 
+                                   PopupAnimation="Slide">
+                                <Grid x:Name="DropDown" 
+                                      SnapsToDevicePixels="True" 
+                                      MinWidth="{TemplateBinding ActualWidth}" 
+                                      MaxHeight="220">
+                                    <Border x:Name="DropDownBorder" 
+                                            Background="#151923" 
+                                            BorderBrush="#252D3D" 
+                                            BorderThickness="1" 
+                                            CornerRadius="8" 
+                                            Margin="0,4,0,4">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="15" ShadowDepth="5" Opacity="0.5" Color="#000000"/>
+                                        </Border.Effect>
+                                        <ScrollViewer Margin="4" SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEditable" Value="True">
+                                <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="ContentSite" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="14" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.55" Color="#000000"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Başlık -->
+            <Border Grid.Row="0" Background="#11141C" CornerRadius="14,14,0,0" Padding="20,16" BorderBrush="{StaticResource BorderNormal}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="38" Height="38" CornerRadius="9" Background="#262112" BorderBrush="{StaticResource AccentGold}" BorderThickness="1" Margin="0,0,14,0">
+                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource AccentGold}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Yeni Telefon Girişi (Alım &amp; İlan Ekle)" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock Text="Cihaz özellikleri, fotoğrafı, alış-satış fiyatları ve müşteri kaydı" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Click="btnKapat_Click" Width="34" Height="34" Padding="0" Background="#1E2638" BorderThickness="0" Cursor="Hand" Content="✕" FontSize="13" FontWeight="Bold" Foreground="#94A3B8"/>
+                </Grid>
+            </Border>
+
+            <!-- Form Alanı -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,20">
+                <StackPanel>
+                    <!-- Bölüm 1: CİHAZ BİLGİLERİ VE FOTOĞRAF -->
+                    <Border Background="#181D29" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="22"/>
+                                <ColumnDefinition Width="270"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Sol Taraf: Cihaz Bilgileri -->
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource AccentGold}" FontSize="13" Margin="0,2,8,0"/>
+                                    <TextBlock Text="CİHAZ VE DONANIM BİLGİLERİ" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGold}"/>
+                                </StackPanel>
+
+                                <!-- Marka & Model -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Marka *" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbMarka" IsEditable="True">
+                                            <ComboBoxItem Content="Apple"/>
+                                            <ComboBoxItem Content="Samsung"/>
+                                            <ComboBoxItem Content="Xiaomi"/>
+                                            <ComboBoxItem Content="Redmi"/>
+                                            <ComboBoxItem Content="Huawei"/>
+                                            <ComboBoxItem Content="Oppo"/>
+                                            <ComboBoxItem Content="Realme"/>
+                                            <ComboBoxItem Content="Vivo"/>
+                                            <ComboBoxItem Content="POCO"/>
+                                            <ComboBoxItem Content="Honor"/>
+                                            <ComboBoxItem Content="Diğer"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Model *" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="txtModel"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- IMEI & Renk -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.4*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="IMEI / Seri Numarası" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="txtIMEI" FontFamily="Consolas"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Renk" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <TextBox x:Name="txtRenk"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Hafıza, RAM, Garanti -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Hafıza" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbHafiza" IsEditable="True">
+                                            <ComboBoxItem Content="64 GB"/>
+                                            <ComboBoxItem Content="128 GB"/>
+                                            <ComboBoxItem Content="256 GB"/>
+                                            <ComboBoxItem Content="512 GB"/>
+                                            <ComboBoxItem Content="1 TB"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="RAM" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbRam" IsEditable="True">
+                                            <ComboBoxItem Content="4 GB"/>
+                                            <ComboBoxItem Content="6 GB"/>
+                                            <ComboBoxItem Content="8 GB"/>
+                                            <ComboBoxItem Content="12 GB"/>
+                                            <ComboBoxItem Content="16 GB"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Garanti Durumu" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbGaranti" IsEditable="True">
+                                            <ComboBoxItem Content="Yok"/>
+                                            <ComboBoxItem Content="Var - 6 Ay"/>
+                                            <ComboBoxItem Content="Var - 1 Yıl"/>
+                                            <ComboBoxItem Content="Var - 2 Yıl"/>
+                                            <ComboBoxItem Content="Servis Garantili"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Sahibinden Tarzı: Pil Sağlığı & Kozmetik Durumu -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Pil Sağlığı (%)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbPil" IsEditable="True">
+                                            <ComboBoxItem Content="%100 (Sıfır)"/>
+                                            <ComboBoxItem Content="%95"/>
+                                            <ComboBoxItem Content="%90"/>
+                                            <ComboBoxItem Content="%85"/>
+                                            <ComboBoxItem Content="%80"/>
+                                            <ComboBoxItem Content="Yeni Değişti"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Kozmetik Durum" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                        <ComboBox x:Name="cmbKozmetik" IsEditable="True">
+                                            <ComboBoxItem Content="10/10 Sıfır / Jelatinli"/>
+                                            <ComboBoxItem Content="9.5/10 Çiziksiz Temiz"/>
+                                            <ComboBoxItem Content="9/10 Çok Temiz"/>
+                                            <ComboBoxItem Content="8/10 Kılcal Çizikler Var"/>
+                                            <ComboBoxItem Content="7/10 Kullanım İzleri Var"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Sağ Taraf: ÇOKLU FOTOĞRAF & KAMERA GALERİSİ -->
+                            <local:TelefonFotoGaleriControl x:Name="galeriKontrol" Grid.Column="2" VerticalAlignment="Center" ZoomTitle="Yeni Telefon Alımı"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Bölüm 2: FİYAT & ADET -->
+                    <Border Background="#181D29" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <TextBlock Text="&#xE1D0;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource AccentGold}" FontSize="13" Margin="0,2,8,0"/>
+                                <TextBlock Text="FİYAT VE ADET BİLGİSİ" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGold}"/>
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Alış Maliyeti (₺) *" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtAlisFiyati" Text="0,00" FontWeight="Bold" Foreground="#38BDF8"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Hedef Satış Fiyatı (₺)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtSatisFiyati" Text="0,00" FontWeight="Bold" Foreground="#10B981"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="Adet" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtAdet" Text="1" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bölüm 3: ALINAN KİŞİ (MÜŞTERİ) -->
+                    <Border Background="#181D29" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource AccentGold}" FontSize="13" Margin="0,2,8,0"/>
+                                <TextBlock Text="CİHAZIN ALINDIĞI KİŞİ (MÜŞTERİ)" FontWeight="Bold" FontSize="13" Foreground="{StaticResource AccentGold}"/>
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Ad Soyad" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtMusteriAd"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Telefon Numarası" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtMusteriTel"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="T.C. Kimlik No" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,6"/>
+                                    <TextBox x:Name="txtMusteriTc"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bölüm 4: KASA ENTEGRASYONU VE NOTLAR -->
+                    <Border Background="#181D29" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox x:Name="chkKasadanDus" Content="Alış tutarı Kasadan 'Gider' olarak düşülsün" 
+                                          Foreground="{StaticResource TextPrimary}" FontWeight="SemiBold" VerticalAlignment="Center" IsChecked="False"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock Text="Ödeme:" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="11"/>
+                                    <ComboBox x:Name="cmbOdemeTuru" Width="130" SelectedIndex="0">
+                                        <ComboBoxItem Content="Nakit"/>
+                                        <ComboBoxItem Content="Havale/EFT"/>
+                                        <ComboBoxItem Content="Kredi Kartı"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Text="Cihaz Durumu, Aksesuarlar &amp; İlan Notları" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
+                            <TextBox x:Name="txtNotlar" Height="76" Padding="10,8" VerticalContentAlignment="Top" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AcceptsReturn="True"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Alt Butonlar -->
+            <Border Grid.Row="2" Background="#11141C" CornerRadius="0,0,14,14" Padding="22,14" BorderBrush="{StaticResource BorderNormal}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Click="btnKapat_Click" Content="İptal" MinWidth="110" Height="40" Padding="18,0" Background="#1E2433" Foreground="#CBD5E1" FontWeight="SemiBold" BorderThickness="0" Margin="0,0,12,0" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <Button Click="btnKaydet_Click" MinWidth="195" Height="40" Padding="22,0" Background="#10B981" Foreground="#FFFFFF" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Envantere Kaydet" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -10,30 +10,27 @@ namespace alpsoftservistakip
     public partial class Page5 : Page
     {
         public Window5ViewModel ViewModel { get; private set; }
+        private bool _initialVisibleHandled = false;
 
         public Page5()
         {
             InitializeComponent();
             ViewModel = new Window5ViewModel();
             DataContext = ViewModel;
-            
-            if (dgVeriler != null)
+
+            this.IsVisibleChanged += (s, e) =>
             {
-                dgVeriler.MouseDoubleClick += dgVeriler_MouseDoubleClick;
-            }
-            
-            if (dtpServisTarihi != null)
-            {
-                dtpServisTarihi.SelectedDateChanged += DtpServisTarihi_SelectedDateChanged;
-            }
-        }
-        
-        private void DtpServisTarihi_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (dtpServisTarihi != null && ViewModel != null)
-            {
-                ViewModel.SecilenTarih = dtpServisTarihi.SelectedDate;
-            }
+                if (this.IsVisible)
+                {
+                    if (!_initialVisibleHandled)
+                    {
+                        _initialVisibleHandled = true;
+                        return;
+                    }
+                    string arama = (ViewModel?.AramaMetni == "Servis kaydı ara..." || ViewModel?.AramaMetni == "Arama") ? "" : (ViewModel?.AramaMetni ?? "");
+                    ViewModel?.KayitlariListele(arama);
+                }
+            };
         }
 
         private void dgVeriler_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -48,7 +45,7 @@ namespace alpsoftservistakip
             {
                 if (window is Window3 window3)
                 {
-                    window3.HideOverlay();
+                    window3.GoBackFrom<Page5>();
                     break;
                 }
             }

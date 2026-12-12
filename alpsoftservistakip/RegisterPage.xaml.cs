@@ -1,4 +1,4 @@
-using alpsoftservistakip.Helpers;
+﻿using alpsoftservistakip.Helpers;
 using Newtonsoft.Json;
 using System;
 using System.Net.Http;
@@ -41,14 +41,14 @@ namespace alpsoftservistakip
             // 1. Zorunlu Alan Kontrolü
             if (string.IsNullOrEmpty(adSoyad) || string.IsNullOrEmpty(eposta) || string.IsNullOrEmpty(sifre) || string.IsNullOrEmpty(sirketAdi))
             {
-                MessageBox.Show("Lütfen zorunlu alanları eksiksiz doldurun!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen zorunlu alanları eksiksiz doldurun!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             // 2. Şifre Eşleşme Kontrolü
             if (sifre != sifreTekrar)
             {
-                MessageBox.Show("Şifreler uyuşmuyor!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şifreler uyuşmuyor!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -87,7 +87,7 @@ namespace alpsoftservistakip
                     Properties.Settings.Default.HatirlananEposta = eposta;
                     Properties.Settings.Default.Save();
 
-                    MessageBox.Show("Şirket kaydı başarıyla oluşturuldu! Giriş ekranına yönlendiriliyorsunuz.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Şirket kaydı başarıyla oluşturuldu! Giriş ekranına yönlendiriliyorsunuz.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     // 4. KAYIT BAŞARILI: Kullanıcıyı akıcı bir şekilde giriş sayfasına geri gönderiyoruz
                     NavigationService?.Navigate(new LoginPage());
@@ -96,12 +96,12 @@ namespace alpsoftservistakip
                 {
                     string errorResult = await response.Content.ReadAsStringAsync();
                     string errorMessage = $"Kayıt başarısız - Status: {(int)response.StatusCode}\n\nDetay: {errorResult}";
-                    MessageBox.Show(errorMessage, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(errorMessage, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"API Bağlantı Hatası: {ex.Message}", "Sistem Hatası", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage($"API Bağlantı Hatası: {ex.Message}", "Sistem Hatası", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

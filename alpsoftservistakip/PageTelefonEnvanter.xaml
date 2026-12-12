@@ -1,0 +1,602 @@
+<Page x:Class="alpsoftservistakip.PageTelefonEnvanter"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="900" d:DesignWidth="1300"
+      Background="#0D1017"
+      Title="Telefon Envanteri"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <!-- Theme Colors -->
+        <SolidColorBrush x:Key="BgPage" Color="#0D1017"/>
+        <SolidColorBrush x:Key="BgCard" Color="#151923"/>
+        <SolidColorBrush x:Key="BgInput" Color="#181D29"/>
+        <SolidColorBrush x:Key="BorderNormal" Color="#252D3D"/>
+        <SolidColorBrush x:Key="BorderFocus" Color="#FFD026"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <SolidColorBrush x:Key="AccentGold" Color="#FFD026"/>
+
+        <!-- DataGrid Styles -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderNormal}"/>
+            <Setter Property="RowHeight" Value="82"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1E2535"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#11141C"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,12"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderNormal}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#131722"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1E2638"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#0A0E17"/>
+                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}" Padding="8,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource BgPage}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. Üst Başlık Barı -->
+        <Grid Grid.Row="0" Margin="24,20,24,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="4" Height="30" Background="{StaticResource AccentGold}" Margin="0,0,12,0" CornerRadius="2"/>
+                <Border Width="34" Height="34" CornerRadius="8" Background="#262112" BorderBrush="{StaticResource AccentGold}" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource AccentGold}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Telefon Envanteri (Alım &amp; Satım)" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="Sahibinden usulü ilan ve cihaz yönetimi, fotoğraflı envanter, kâr takibi" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Grid.Column="1" Click="btnGeri_Click" Cursor="Hand" Background="#1E293B" BorderThickness="0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8" Padding="14,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="{StaticResource TextSecondary}" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Ana Menü" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#252D3D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+
+        <!-- 2. KPI / Özet İstatistik Kartları -->
+        <Grid Grid.Row="1" Margin="24,0,24,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Kart 1: Stoktaki Cihazlar -->
+            <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="STOKTAKİ CİHAZLAR" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtStokAdet" Text="0 Cihaz" FontSize="20" FontWeight="Black" Foreground="#38BDF8"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="36" Height="36" CornerRadius="8" Background="#14263B" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#38BDF8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Kart 2: Stok Maliyeti -->
+            <Border Grid.Column="2" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="TOPLAM STOK MALİYETİ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtStokMaliyet" Text="0,00 ₺" FontSize="20" FontWeight="Black" Foreground="#F59E0B"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="36" Height="36" CornerRadius="8" Background="#2B2112" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE1D0;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#F59E0B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Kart 3: Satılan Cihazlar -->
+            <Border Grid.Column="4" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="SATILAN CİHAZLAR" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtSatilanAdet" Text="0 Adet" FontSize="20" FontWeight="Black" Foreground="#818CF8"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="36" Height="36" CornerRadius="8" Background="#1E1D38" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#818CF8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Kart 4: Toplam Net Kâr -->
+            <Border Grid.Column="6" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="TOPLAM NET KÂR" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="txtToplamKar" Text="0,00 ₺" FontSize="20" FontWeight="Black" Foreground="#10B981"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="36" Height="36" CornerRadius="8" Background="#132B20" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 3. Filtreleme ve Aksiyon Barı -->
+        <Grid Grid.Row="2" Margin="24,0,24,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Arama Kutusu -->
+                <Border Width="340" Height="38" CornerRadius="8" Background="{StaticResource BgInput}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{StaticResource TextMuted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" x:Name="txtArama" Background="Transparent" BorderThickness="0" Padding="0,0,10,0" VerticalContentAlignment="Center" FontSize="13" Foreground="{StaticResource TextPrimary}" CaretBrush="#FFD026" TextChanged="txtArama_TextChanged"/>
+                        <TextBlock Grid.Column="1" Text="Marka, Model, IMEI veya Müşteri Ara..." Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" IsHitTestVisible="False" FontSize="12">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=txtArama}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Filtre Tabları (Tümü / Stoktakiler / Satılanlar) -->
+                <Border Margin="14,0,0,0" Background="{StaticResource BgInput}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="8" Padding="4">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="rbFiltreTumu" Content="Tümü" GroupName="FiltreDurum" IsChecked="True" Checked="Filtre_Changed" Margin="0,0,4,0">
+                            <RadioButton.Style>
+                                <Style TargetType="RadioButton">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="12,6"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="RadioButton">
+                                                <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="bd" Property="Background" Value="#252D3D"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </RadioButton.Style>
+                        </RadioButton>
+
+                        <RadioButton x:Name="rbFiltreStok" Content="Stoktakiler" GroupName="FiltreDurum" Checked="Filtre_Changed" Margin="0,0,4,0">
+                            <RadioButton.Style>
+                                <Style TargetType="RadioButton">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="12,6"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="RadioButton">
+                                                <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="bd" Property="Background" Value="#132B20"/>
+                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </RadioButton.Style>
+                        </RadioButton>
+
+                        <RadioButton x:Name="rbFiltreSatilan" Content="Satılanlar" GroupName="FiltreDurum" Checked="Filtre_Changed">
+                            <RadioButton.Style>
+                                <Style TargetType="RadioButton">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="12,6"/>
+                                    <Setter Property="Cursor" Value="Hand"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="RadioButton">
+                                                <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="bd" Property="Background" Value="#14263B"/>
+                                                        <Setter Property="Foreground" Value="#38BDF8"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </RadioButton.Style>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Sağ Butonlar -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!-- Yenile Butonu -->
+                <Button Click="btnYenile_Click" Height="38" Width="38" Margin="0,0,10,0" Background="#1E293B" BorderThickness="0" Cursor="Hand" ToolTip="Listeyi Yenile">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                                <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#252D3D"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Yeni Telefon Alımı Butonu -->
+                <Button Click="btnYeniAlim_Click" Height="38" Background="#10B981" Foreground="#FFFFFF" FontWeight="Bold" BorderThickness="0" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="16,0">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Yeni Telefon Girişi (Alım)" FontSize="13" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#059669"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- 4. Ana DataGrid (Sahibinden Tarzı Liste) -->
+        <Border Grid.Row="3" Margin="24,0,24,20" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderNormal}" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+            <DataGrid x:Name="dgTelefonlar" AlternationCount="2">
+                <DataGrid.Columns>
+                    <!-- 1. FOTOĞRAF KOLONU (Sahibinden Küçük Resim / Thumbnail) -->
+                    <DataGridTemplateColumn Header="Fotoğraf" Width="90">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Width="68" Height="68" CornerRadius="8" Background="#0C0F17" BorderBrush="#252D3D" BorderThickness="1" Margin="2" Cursor="Hand" ToolTip="Fotoğrafı Büyüt" MouseLeftButtonDown="btnFotoOnizle_Click">
+                                    <Grid>
+                                        <!-- Fotoğraf Var ise -->
+                                        <Image Source="{Binding FotoImageSource}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasFoto}" Value="False">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+
+                                        <!-- Fotoğraf Yok ise Placeholder -->
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasFoto}" Value="False">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="&#xE722;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#475569" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="Foto Yok" FontSize="9" Foreground="#475569" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Hover Büyüteç İkonu (Fotoğraf varsa) -->
+                                        <Border Background="#99000000" CornerRadius="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="3" Visibility="{Binding HasFoto, Converter={x:Null}}">
+                                            <TextBlock Text="&#xE71E;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#F8FAFC"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- 2. CİHAZ BAŞLIĞI VE SAHİBİNDEN ROZETLERİ -->
+                    <DataGridTemplateColumn Header="Cihaz &amp; İlan Bilgisi (Model / Özellikler)" Width="3*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Center" Margin="4,0">
+                                    <!-- Cihaz Başlığı (Marka & Model) -->
+                                    <TextBlock Text="{Binding CihazAdi}" FontWeight="Bold" FontSize="14" Foreground="{StaticResource TextPrimary}"/>
+
+                                    <!-- Sahibinden Tarzı Donanım & Özellik Rozetleri -->
+                                    <Border Margin="0,4,0,3" Background="#18202F" BorderBrush="#26344A" BorderThickness="1" CornerRadius="5" Padding="6,2" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding SahibindenEtiketler}" FontSize="11" FontWeight="SemiBold" Foreground="#38BDF8"/>
+                                    </Border>
+
+                                    <!-- IMEI ve Alım Tarihi -->
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="IMEI: " FontSize="10" Foreground="{StaticResource TextMuted}"/>
+                                        <TextBlock Text="{Binding IMEI}" FontFamily="Consolas" FontSize="11" FontWeight="SemiBold" Foreground="#FFD026" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{Binding AlisBaslamaTarihi, StringFormat='Giriş: {0:dd.MM.yyyy}'}" FontSize="10" Foreground="{StaticResource TextMuted}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- 3. FİYAT BİLGİSİ (Sahibinden Belirgin Fiyat) -->
+                    <DataGridTemplateColumn Header="Fiyat Bilgisi" Width="1.5*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Center">
+                                    <!-- Satış / Hedef Fiyat -->
+                                    <TextBlock Text="{Binding SatisFiyatiFormatli}" FontWeight="Black" FontSize="15" Foreground="#10B981"/>
+                                    <!-- Alış Fiyatı (Maliyet) -->
+                                    <TextBlock Text="{Binding AlisFiyatiFormatli, StringFormat='Alış: {0}'}" FontSize="11" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                                    <!-- Satıldıysa Net Kâr -->
+                                    <TextBlock Text="{Binding KarTutariFormatli, StringFormat='Kâr: {0}'}" FontSize="11" FontWeight="Bold" Foreground="#34D399">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AlisDurumu}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- 4. DURUM BADGE -->
+                    <DataGridTemplateColumn Header="Durum" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="12" Padding="12,5" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding AlisDurumu}" Value="0">
+                                                    <Setter Property="Background" Value="#132B20"/>
+                                                    <Setter Property="BorderBrush" Value="#10B981"/>
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding AlisDurumu}" Value="1">
+                                                    <Setter Property="Background" Value="#14263B"/>
+                                                    <Setter Property="BorderBrush" Value="#38BDF8"/>
+                                                    <Setter Property="BorderThickness" Value="1"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock FontSize="11" FontWeight="Bold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AlisDurumu}" Value="0">
+                                                        <Setter Property="Text" Value="● Stokta"/>
+                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding AlisDurumu}" Value="1">
+                                                        <Setter Property="Text" Value="✓ Satıldı"/>
+                                                        <Setter Property="Foreground" Value="#38BDF8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- 5. MÜŞTERİ BİLGİSİ (Alınan / Satılan Kişi) -->
+                    <DataGridTemplateColumn Header="Müşteri &amp; Cari" Width="1.7*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Center">
+                                    <!-- Alınan Kişi -->
+                                    <TextBlock Text="{Binding AlisMusteriAdSoyad, StringFormat='Alıcı/Satıcı: {0}'}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextPrimary}"/>
+                                    <TextBlock Text="{Binding AlisMusteriTelefonNo}" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,1,0,0"/>
+
+                                    <!-- Satılan Kişi (Satıldıysa) -->
+                                    <TextBlock Text="{Binding SatisMusteriAdSoyad, StringFormat='Satılan: {0}'}" FontSize="11" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,2,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AlisDurumu}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- 6. İŞLEMLER / AKSİYON BUTONLARI -->
+                    <DataGridTemplateColumn Header="İşlemler" Width="180">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <!-- Satış Yap Butonu (Yalnızca stoktaysa) -->
+                                    <Button Click="btnSatirSatis_Click" Height="30" Padding="10,0" Background="#10B981" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11" BorderThickness="0" Margin="0,0,6,0" Cursor="Hand" ToolTip="Satış Kaydı Yap">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AlisDurumu}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,1,5,0" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="Satış Yap" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+
+                                    <!-- Detay / Düzenle Butonu -->
+                                    <Button Click="btnSatirDetay_Click" Height="30" Width="32" Background="#2563EB" Foreground="#FFFFFF" BorderThickness="0" Margin="0,0,6,0" Cursor="Hand" ToolTip="Detay &amp; Düzenle">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                                    <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+
+                                    <!-- Sil Butonu -->
+                                    <Button Click="btnSatirSil_Click" Height="30" Width="32" Background="#DC2626" Foreground="#FFFFFF" BorderThickness="0" Cursor="Hand" ToolTip="Envanterden Sil">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

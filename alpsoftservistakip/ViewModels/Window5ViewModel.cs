@@ -27,6 +27,7 @@ namespace alpsoftservistakip.ViewModels
         }
 
         private System.Threading.CancellationTokenSource _aramaCts;
+        private System.Threading.CancellationTokenSource _fetchCts;
 
         public string AramaMetni
         {
@@ -47,13 +48,23 @@ namespace alpsoftservistakip.ViewModels
                         _aramaCts = new System.Threading.CancellationTokenSource();
                         var token = _aramaCts.Token;
 
-                        System.Threading.Tasks.Task.Delay(120, token).ContinueWith(t =>
+                        _ = System.Threading.Tasks.Task.Run(async () =>
                         {
-                            if (!t.IsCanceled)
+                            try
                             {
-                                App.Current?.Dispatcher?.Invoke(() => KayitlariListele(duzeltilmis));
+                                await System.Threading.Tasks.Task.Delay(150, token);
+                                if (!token.IsCancellationRequested)
+                                {
+                                    Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
+                                    {
+                                        if (!token.IsCancellationRequested)
+                                            KayitlariListele(duzeltilmis);
+                                    }));
+                                }
                             }
-                        }, System.Threading.Tasks.TaskScheduler.Default);
+                            catch (OperationCanceledException) { }
+                            catch { }
+                        });
                     }
                 }
             }
@@ -113,57 +124,73 @@ namespace alpsoftservistakip.ViewModels
 
         public async void KayitlariListele(string aramaMetni = "")
         {
+            _fetchCts?.Cancel();
+            var cts = _fetchCts = new System.Threading.CancellationTokenSource();
+            var token = cts.Token;
+
             try
             {
-                using (HttpClient client = new HttpClient())
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     string branchParam = Class1.AktifSubeId > 0 ? $"&branchId={Class1.AktifSubeId}" : "";
                     string url = $"{ApiConfig.Api}/KayitliCihazlar?arama={Uri.EscapeDataString(aramaMetni ?? "")}{branchParam}";
-                    var response = await client.GetAsync(url);
+                    var response = await client.GetAsync(url, token);
+                    if (token.IsCancellationRequested) return;
                     if (response.IsSuccessStatusCode)
                     {
                         var json = await response.Content.ReadAsStringAsync();
+                        if (token.IsCancellationRequested) return;
                         Kayitlar = JsonConvert.DeserializeObject<List<KayitliCihazDto>>(json);
                     }
                     else
                     {
                         var err = await response.Content.ReadAsStringAsync();
-                        MessageBox.Show("Veri çekme hatası: " + err);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Veri çekme hatası: " + err);
                     }
                 }
             }
+            catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                MessageBox.Show("Veri çekme hatası: " + ex.Message);
+                if (!token.IsCancellationRequested)
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Veri çekme hatası: " + ex.Message);
             }
         }
 
         private async void TarihFiltrele(DateTime secilenTarih)
         {
+            _fetchCts?.Cancel();
+            var cts = _fetchCts = new System.Threading.CancellationTokenSource();
+            var token = cts.Token;
+
             try
             {
-                using (HttpClient client = new HttpClient())
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     string branchParam = Class1.AktifSubeId > 0 ? $"&branchId={Class1.AktifSubeId}" : "";
                     string url = $"{ApiConfig.Api}/KayitliCihazlar/tarih-filtrele?tarih={secilenTarih:yyyy-MM-dd}{branchParam}";
-                    var response = await client.GetAsync(url);
+                    var response = await client.GetAsync(url, token);
+                    if (token.IsCancellationRequested) return;
                     if (response.IsSuccessStatusCode)
                     {
                         var json = await response.Content.ReadAsStringAsync();
+                        if (token.IsCancellationRequested) return;
                         Kayitlar = JsonConvert.DeserializeObject<List<KayitliCihazDto>>(json);
                     }
                     else
                     {
                         var err = await response.Content.ReadAsStringAsync();
-                        MessageBox.Show("Tarih filtreleme hatası: " + err);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Tarih filtreleme hatası: " + err);
                     }
                 }
             }
+            catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                MessageBox.Show("Tarih filtreleme hatası: " + ex.Message);
+                if (!token.IsCancellationRequested)
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Tarih filtreleme hatası: " + ex.Message);
             }
         }
 
@@ -225,6 +252,9 @@ namespace alpsoftservistakip.ViewModels
             Window3 mainWindow = Application.Current.Windows.OfType<Window3>().FirstOrDefault();
             if (mainWindow != null)
             {
+                if (mainWindow.OverlayHost?.CurrentPage is PageKayitOlustur)
+                    return;
+
                 PageKayitOlustur detay = new PageKayitOlustur();
                 // ViewModel'e ID'yi geç
                 var viewModel = detay.DataContext as ViewModels.PageKayitOlusturViewModel;
@@ -240,9 +270,8 @@ namespace alpsoftservistakip.ViewModels
                 // Window3 bulunamazsa eski yöntemle aç
                 Window9 detay = new Window9(id);
                 detay.ShowDialog();
+                VerileriYukle();
             }
-
-            VerileriYukle();
         }
 
         public void VerileriYukle()
@@ -269,6 +298,7 @@ namespace alpsoftservistakip.ViewModels
                         Marka = dto.Marka ?? "",
                         Model = dto.Model ?? "",
                         Ariza = dto.Ariza ?? "",
+                        YapilanIslem = dto.YapilanIslem ?? "",
                         ImeiNo = dto.IMEI ?? "",
                         ServisDurumu = dto.ServisDurumu ?? "",
                         IlgiliTeknisyen = dto.ServisTeknisyen ?? "",
@@ -305,12 +335,12 @@ namespace alpsoftservistakip.ViewModels
                 }
                 else
                 {
-                    MessageBox.Show("Lütfen bir kayıt seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen bir kayıt seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fiş yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Fiş yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -336,12 +366,12 @@ namespace alpsoftservistakip.ViewModels
                 }
                 else
                 {
-                    MessageBox.Show("Lütfen etiketini yazdırmak istediğiniz servisi seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen etiketini yazdırmak istediğiniz servisi seçin!", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Etiket yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Etiket yazdırma hatası: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -354,6 +384,7 @@ namespace alpsoftservistakip.ViewModels
                 string marka = "";
                 string model = "";
                 string ariza = "";
+                string yapilanIslem = "";
                 string durum = "";
                 string fiyat = "";
                 int id = 0;
@@ -366,6 +397,7 @@ namespace alpsoftservistakip.ViewModels
                     marka = dto.Marka ?? "";
                     model = dto.Model ?? "";
                     ariza = dto.Ariza ?? "";
+                    yapilanIslem = dto.YapilanIslem ?? "";
                     durum = dto.ServisDurumu ?? "";
                     fiyat = dto.FiyatBilgisi ?? "";
                 }
@@ -383,23 +415,25 @@ namespace alpsoftservistakip.ViewModels
 
                 if (id <= 0)
                 {
-                    MessageBox.Show("Lütfen önce tablodan bildirim göndermek istediğiniz servis kaydını seçin.", "Kayıt Seçilmedi", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen önce tablodan bildirim göndermek istediğiniz servis kaydını seçin.", "Kayıt Seçilmedi", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(telefon))
                 {
-                    MessageBox.Show("Seçilen kayıtta geçerli bir cep telefonu bulunamadı.", "Telefon Eksik", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Seçilen kayıtta geçerli bir cep telefonu bulunamadı.", "Telefon Eksik", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 var ctx = new Services.NotificationContext
                 {
+                    KayitId = id,
                     MusteriAdi = musteriAdi,
                     Telefon = telefon,
                     Cihaz = $"{marka} {model}".Trim(),
                     ServisNo = $"SRV-{id:D6}",
                     Ariza = ariza,
+                    YapilanIslem = yapilanIslem,
                     Tutar = fiyat,
                     Durum = durum
                 };
@@ -410,12 +444,16 @@ namespace alpsoftservistakip.ViewModels
                 else if (durum == "Teslim Edildi") template = Services.NotificationTemplateType.TeslimEdildi;
 
                 var wnd = new MusteriBildirimWindow(ctx, template);
+                wnd.OnFiyatOnaySent = (yeniTutar) =>
+                {
+                    KayitlariListele(AramaMetni);
+                };
                 wnd.Owner = Application.Current.MainWindow;
                 wnd.ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Bildirim penceresi açılırken hata: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Bildirim penceresi açılırken hata: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

@@ -1,10 +1,12 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
 using System.IO;
 using System.IO.Packaging;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using Services = alpsoftservistakip.Services;
@@ -14,6 +16,8 @@ using System.Windows.Shapes;
 using System.Windows.Xps;
 using System.Windows.Xps.Packaging;
 using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Models;
+using Newtonsoft.Json;
 
 namespace alpsoftservistakip
 {
@@ -22,9 +26,6 @@ namespace alpsoftservistakip
         private readonly int _kayitId;
         private bool _degisiklikVar = false;
         private bool _yuklemeDevamEdiyor = true;
-
-        // SQL Bağlantı Dizesi
-        private const string connectionString = "Server=91.247.168.204,1433;Database=alpsoftservistakip;User Id=sa;Password=Alperengurpinar4160552009;TrustServerCertificate=True;";
 
         // PLACEHOLDER Metinleri
         private const string PlaceholderTeknisyen = "İlgili Teknisyen";
@@ -64,7 +65,7 @@ namespace alpsoftservistakip
         {
             if (_degisiklikVar)
             {
-                var sonuc = MessageBox.Show(
+                var sonuc = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
                     "Kaydedilmemiş değişiklikler var. Çıkmak istiyor musunuz?",
                     "Uyarı",
                     MessageBoxButton.YesNo,
@@ -126,37 +127,35 @@ namespace alpsoftservistakip
         // =========================
         // KAYDETME İŞLEMİ (INSERT)
         // =========================
-        private void Insert()
+        private async void Insert()
         {
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    con.Open();
-                    string query = @"INSERT INTO disserviskayitlarnew 
-                           (IsimSoyisim, TelefonNumarasi, Marka, Model, Ariza, KullaniciID, İlgiliTeknisyen, YetkiliBayi, KayitTarihi) 
-                           VALUES (@i, @t, @m, @mo, @a, @k, @it, @yb, @dt)";
-
-                    SqlCommand cmd = new SqlCommand(query, con);
-
-                    cmd.Parameters.AddWithValue("@i", isimsoyisimdisservis.Text == PlaceholderAdSoyad ? "" : isimsoyisimdisservis.Text);
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     string temizTel = new string(telefonnumarasidisservis.Text.Where(char.IsDigit).ToArray());
-                    cmd.Parameters.AddWithValue("@t", temizTel);
-                    cmd.Parameters.AddWithValue("@m", markadisservis.Text == PlaceholderMarka ? "" : markadisservis.Text);
-                    cmd.Parameters.AddWithValue("@mo", modeldisservis.Text == PlaceholderModel ? "" : modeldisservis.Text);
-                    cmd.Parameters.AddWithValue("@a", arizadisservis.Text == PlaceholderAriza ? "" : arizadisservis.Text);
-                    cmd.Parameters.AddWithValue("@k", Class1.AktifKullanici.ID);
-                    cmd.Parameters.AddWithValue("@it", ilgiliteknisyendisservis.Text == PlaceholderTeknisyen ? "" : ilgiliteknisyendisservis.Text);
-                    cmd.Parameters.AddWithValue("@yb", bayiadidisservis.Text == PlaceholderBayi ? "" : bayiadidisservis.Text);
-                    cmd.Parameters.AddWithValue("@dt", DateTime.Now);
 
-                    int rowsAffected = cmd.ExecuteNonQuery();
-
-                    if (rowsAffected > 0)
+                    var dto = new DisServisKayitDto
                     {
-                        MessageBox.Show("✅ Kayıt başarıyla eklendi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
+                        IsimSoyisim = isimsoyisimdisservis.Text == PlaceholderAdSoyad ? "" : isimsoyisimdisservis.Text,
+                        CepTelefonu = temizTel,
+                        Marka = markadisservis.Text == PlaceholderMarka ? "" : markadisservis.Text,
+                        Model = modeldisservis.Text == PlaceholderModel ? "" : modeldisservis.Text,
+                        Ariza = arizadisservis.Text == PlaceholderAriza ? "" : arizadisservis.Text,
+                        IlgiliTeknisyen = ilgiliteknisyendisservis.Text == PlaceholderTeknisyen ? "" : ilgiliteknisyendisservis.Text,
+                        YetkiliBayi = bayiadidisservis.Text == PlaceholderBayi ? "" : bayiadidisservis.Text,
+                        KayitTarihi = DateTime.Now
+                    };
 
-                        MessageBoxResult res = MessageBox.Show("Fiş yazdırmak istiyor musunuz?", "Yazdır", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    var content = new StringContent(JsonConvert.SerializeObject(dto), Encoding.UTF8, "application/json");
+                    var response = await client.PostAsync($"{ApiConfig.Api}/DisServis", content);
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("✅ Kayıt başarıyla eklendi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                        MessageBoxResult res = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Fiş yazdırmak istiyor musunuz?", "Yazdır", MessageBoxButton.YesNo, MessageBoxImage.Question);
                         if (res == MessageBoxResult.Yes)
                         {
                             FisYazdir(isimsoyisimdisservis.Text, markadisservis.Text, arizadisservis.Text, telefonnumarasidisservis.Text);
@@ -166,11 +165,16 @@ namespace alpsoftservistakip
                         Window7TablosunuYenile();
                         this.Close();
                     }
+                    else
+                    {
+                        var err = await response.Content.ReadAsStringAsync();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("❌ KAYIT HATASI: " + err, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("❌ KAYIT HATASI: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("❌ KAYIT HATASI: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -212,49 +216,47 @@ namespace alpsoftservistakip
         // =========================
         // GÜNCELLEME İŞLEMİ (UPDATE)
         // =========================
-        private void Update()
+        private async void Update()
         {
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    con.Open();
-                    string query = @"UPDATE disserviskayitlarnew SET 
-                                   IsimSoyisim=@i, TelefonNumarasi=@t, Marka=@m, Model=@mo, 
-                                   Ariza=@a, İlgiliTeknisyen=@it, YetkiliBayi=@yb 
-                                   WHERE KayitID=@id";
-
-                    SqlCommand cmd = new SqlCommand(query, con);
-                    cmd.Parameters.AddWithValue("@id", _kayitId);
-                    cmd.Parameters.AddWithValue("@i", isimsoyisimdisservis.Text == PlaceholderAdSoyad ? "" : isimsoyisimdisservis.Text);
-
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     string temizTel = new string(telefonnumarasidisservis.Text.Where(char.IsDigit).ToArray());
-                    cmd.Parameters.AddWithValue("@t", temizTel);
 
-                    cmd.Parameters.AddWithValue("@m", markadisservis.Text == PlaceholderMarka ? "" : markadisservis.Text);
-                    cmd.Parameters.AddWithValue("@mo", modeldisservis.Text == PlaceholderModel ? "" : modeldisservis.Text);
-                    cmd.Parameters.AddWithValue("@a", arizadisservis.Text == PlaceholderAriza ? "" : arizadisservis.Text);
-                    cmd.Parameters.AddWithValue("@it", ilgiliteknisyendisservis.Text == PlaceholderTeknisyen ? "" : ilgiliteknisyendisservis.Text);
-                    cmd.Parameters.AddWithValue("@yb", bayiadidisservis.Text == PlaceholderBayi ? "" : bayiadidisservis.Text);
-
-                    int etkilenenSatir = cmd.ExecuteNonQuery();
-
-                    if (etkilenenSatir == 0)
+                    var dto = new DisServisKayitDto
                     {
-                        MessageBox.Show($"⚠️ Hiçbir satır güncellenmedi!\n\nID: {_kayitId}", "Uyarı");
-                        return;
+                        KayitID = _kayitId,
+                        IsimSoyisim = isimsoyisimdisservis.Text == PlaceholderAdSoyad ? "" : isimsoyisimdisservis.Text,
+                        CepTelefonu = temizTel,
+                        Marka = markadisservis.Text == PlaceholderMarka ? "" : markadisservis.Text,
+                        Model = modeldisservis.Text == PlaceholderModel ? "" : modeldisservis.Text,
+                        Ariza = arizadisservis.Text == PlaceholderAriza ? "" : arizadisservis.Text,
+                        IlgiliTeknisyen = ilgiliteknisyendisservis.Text == PlaceholderTeknisyen ? "" : ilgiliteknisyendisservis.Text,
+                        YetkiliBayi = bayiadidisservis.Text == PlaceholderBayi ? "" : bayiadidisservis.Text
+                    };
+
+                    var content = new StringContent(JsonConvert.SerializeObject(dto), Encoding.UTF8, "application/json");
+                    var response = await client.PutAsync($"{ApiConfig.Api}/DisServis/{_kayitId}", content);
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("✅ Kayıt başarıyla güncellendi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _degisiklikVar = false;
+                        Window7TablosunuYenile();
+                        this.Close();
                     }
-
-                    MessageBox.Show("✅ Kayıt başarıyla güncellendi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                    _degisiklikVar = false;
-                    Window7TablosunuYenile();
-                    this.Close();
+                    else
+                    {
+                        var err = await response.Content.ReadAsStringAsync();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("❌ GÜNCELLEME HATASI: " + err, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("❌ GÜNCELLEME HATASI: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("❌ GÜNCELLEME HATASI: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -273,38 +275,10 @@ namespace alpsoftservistakip
         {
             try
             {
-                // Veritabanından güncel verileri çek
                 string guncelMadi = madi;
                 string guncelCihaz = cihaz;
                 string guncelAriza = ariza;
                 string guncelTel = tel;
-
-                if (_kayitId > 0)
-                {
-                    using (SqlConnection con = new SqlConnection(connectionString))
-                    {
-                        con.Open();
-                        SqlCommand cmd = new SqlCommand("SELECT * FROM disserviskayitlarnew WHERE KayitID=@id", con);
-                        cmd.Parameters.AddWithValue("@id", _kayitId);
-                        using (SqlDataReader r = cmd.ExecuteReader())
-                        {
-                            if (r.Read())
-                            {
-                                guncelMadi = r["IsimSoyisim"]?.ToString() ?? "";
-                                guncelTel = r["TelefonNumarasi"]?.ToString() ?? "";
-
-                                // Marka + Model birleştir
-                                string marka = r["Marka"]?.ToString() ?? "";
-                                string model = r["Model"]?.ToString() ?? "";
-                                guncelCihaz = string.IsNullOrWhiteSpace(marka) ? model :
-                                             string.IsNullOrWhiteSpace(model) ? marka :
-                                             $"{marka} {model}";
-
-                                guncelAriza = r["Ariza"]?.ToString() ?? "";
-                            }
-                        }
-                    }
-                }
 
                 FlowDocument doc = olusturFlowDoc(guncelMadi, guncelCihaz, guncelAriza, guncelTel);
 
@@ -326,7 +300,7 @@ namespace alpsoftservistakip
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Yazdırma hatası: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Yazdırma hatası: " + ex.Message);
             }
         }
 
@@ -667,33 +641,10 @@ namespace alpsoftservistakip
             panel.Children.Add(itemPanel);
         }
 
-        // Şirket adını veritabanından çek
+        // Şirket adını çek
         private string GetSirketAdi()
         {
-            try
-            {
-                using (SqlConnection con = new SqlConnection(connectionString))
-                {
-                    con.Open();
-
-                    // Varsayılan olarak ilk şirketi al (veya kullanıcı ID'sine göre belirle)
-                    SqlCommand cmd = new SqlCommand(@"
-                SELECT TOP 1 CompanyName FROM Companies 
-                ORDER BY Id", con);
-
-                    object result = cmd.ExecuteScalar();
-                    if (result != null && !string.IsNullOrWhiteSpace(result.ToString()))
-                    {
-                        return result.ToString().ToUpper();
-                    }
-                }
-            }
-            catch
-            {
-                // Hata olursa varsayılan
-            }
-
-            return "SERVİS TAKİP";
+            return Class1.AktifKullanici?.SirketKisaAdi ?? "TEKNİK SERVİS";
         }
 
         // Yardımcı metodlar
@@ -791,13 +742,13 @@ namespace alpsoftservistakip
                     }
                     else
                     {
-                        MessageBox.Show("API üzerinden dış servis kaydı bulunamadı.", "Hata", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("API üzerinden dış servis kaydı bulunamadı.", "Hata", MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Veri yükleme hatası: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Veri yükleme hatası: " + ex.Message);
             }
         }
 
@@ -829,7 +780,7 @@ namespace alpsoftservistakip
         {
             if (_degisiklikVar)
             {
-                var sonuc = MessageBox.Show(
+                var sonuc = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
                     "Kaydedilmemiş değişiklikler var. Geri dönmek istiyor musunuz?",
                     "Uyarı",
                     MessageBoxButton.YesNo,

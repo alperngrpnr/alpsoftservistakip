@@ -5,7 +5,7 @@ namespace alpsoftservistakip.Models
     public class ServisModel
     {
         public int ID { get; set; }
-        // SQL'de sütun adýn neyse (GirisTarihi ise) burayý ona göre eþitleyeceðiz
+        // SQL'de sï¿½tun adï¿½n neyse (GirisTarihi ise) burayï¿½ ona gï¿½re eï¿½itleyeceï¿½iz
         public DateTime ServisTarihi { get; set; }
         public string BayiAdi { get; set; }
         public string IsimSoyisim { get; set; }

@@ -1,0 +1,368 @@
+<Window x:Class="alpsoftservistakip.PersonelYetkiWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Personel Yetki Yönetimi" 
+        Height="720" Width="740"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="#0F1218"
+        BorderBrush="#2A3142"
+        BorderThickness="1.5">
+
+    <Window.Resources>
+        <!-- Modern CheckBox Style -->
+        <Style x:Key="YetkiCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="boxBorder" Background="#161C28" BorderBrush="#2A354A" BorderThickness="1.5" CornerRadius="8" Padding="12,10" Margin="0,3">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Custom Checkbox indicator -->
+                                <Border x:Name="chkIndicator" Grid.Column="0" Width="20" Height="20" CornerRadius="5" Background="#0F141F" BorderBrush="#38455E" BorderThickness="1.5" VerticalAlignment="Center">
+                                    <TextBlock x:Name="chkCheck" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#121418" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                </Border>
+
+                                <!-- Content presenter -->
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="chkIndicator" Property="Background" Value="#FFD026"/>
+                                <Setter TargetName="chkIndicator" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="chkCheck" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="boxBorder" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="boxBorder" Property="Background" Value="#1C2333"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="boxBorder" Property="BorderBrush" Value="#E2E8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Quick Action Button Style -->
+        <Style x:Key="PresetButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#182030"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#EAB308"/>
+                                <Setter Property="Foreground" Value="#121418"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="65"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Title Bar -->
+        <Border Grid.Row="0" Background="#141822" BorderBrush="#1F2636" BorderThickness="0,0,0,1" MouseDown="TitleBar_MouseDown">
+            <Grid Margin="18,0,12,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="#FFD026" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="PERSONEL BÖLÜM YETKİLERİ" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center"/>
+                    <Border Background="#252F42" CornerRadius="10" Padding="8,2" Margin="10,0,0,0">
+                        <TextBlock Text="Yönetici Paneli" Foreground="#94A3B8" FontSize="10.5" FontWeight="SemiBold"/>
+                    </Border>
+                </StackPanel>
+
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="32" Height="32" Background="Transparent" BorderThickness="0" Click="btnKapat_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="b" Background="Transparent" CornerRadius="6">
+                                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="b" Property="Background" Value="#EF4444"/>
+                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Personnel Summary & Presets Header -->
+        <Border Grid.Row="1" Background="#121620" BorderBrush="#1C2333" BorderThickness="0,0,0,1" Padding="20,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- User Info Card -->
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Width="44" Height="44" CornerRadius="22" Background="#1E283A" BorderBrush="#3B82F6" BorderThickness="1.5" Margin="0,0,14,0">
+                        <TextBlock x:Name="txtAvatarLetter" Text="P" Foreground="#60A5FA" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="txtPersonelAdi" Text="Personel Adı" Foreground="#F8FAFC" FontSize="16" FontWeight="Bold"/>
+                            <Border x:Name="bdRolTag" Background="#1E293B" CornerRadius="6" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="txtPersonelRol" Text="Personel" Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="txtPersonelEmail" Text="personel@sirket.com" Foreground="#94A3B8" FontSize="12.5" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <!-- Selected Count Badge -->
+                    <Border Grid.Column="2" Background="#162030" BorderBrush="#FFD026" BorderThickness="1" CornerRadius="12" Padding="12,6" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Seçili Yetkiler: " Foreground="#94A3B8" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtSeciliSayisi" Text="12 / 16" Foreground="#FFD026" FontSize="11" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Quick Preset Buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                    <TextBlock Text="Hızlı Şablonlar:" Foreground="#64748B" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button Style="{StaticResource PresetButtonStyle}" Content="✓ Tümünü Seç" Click="btnTumunuSec_Click"/>
+                    <Button Style="{StaticResource PresetButtonStyle}" Content="✗ Tümünü Kaldır" Click="btnTumunuKaldir_Click"/>
+                    <Button Style="{StaticResource PresetButtonStyle}" Content="🛡️ Standart Personel (Kasa Kapalı)" Click="btnStandartPersonel_Click" ToolTip="Kasa, Aylık Muhasebe ve Şube Yönetimini kapatır; Servis ve Satış yetkilerini açar."/>
+                    <Button Style="{StaticResource PresetButtonStyle}" Content="💰 Kasa &amp; Muhasebeyi Kilitle" Click="btnKasaKilitle_Click" ToolTip="Personelin para, kasa ve borç ekranlarını görmesini engeller."/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Scrollable Module Permission Categories -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,12">
+            <StackPanel>
+
+                <!-- 1. SERVİS YÖNETİMİ -->
+                <Border Background="#131722" BorderBrush="#20283A" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="🛠️" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="SERVİS YÖNETİMİ BÖLÜMLERİ" Foreground="#FFD026" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkKayitlar" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Servis Kayıtları Listesi" FontWeight="Bold"/>
+                                <TextBlock Text="Cihaz kabul listesini ve durumlarını görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkKayitOlustur" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Yeni Servis Kaydı Oluşturma" FontWeight="Bold"/>
+                                <TextBlock Text="Müşteriden yeni cihaz kabul fişi açabilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkDisServis" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Dış Servis Takibi" FontWeight="Bold"/>
+                                <TextBlock Text="Dış tamirciye/servise giden cihazları takip edebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkRandevular" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Servis Randevuları" FontWeight="Bold"/>
+                                <TextBlock Text="Randevu ajandasını görebilir ve yeni randevu kaydedebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkTopluMesaj" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Toplu SMS Bildirimi &amp; Duyuru" FontWeight="Bold"/>
+                                <TextBlock Text="Müşterilere toplu SMS kampanya ve duyuru mesajı gönderebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. STOK & TOPTANCI -->
+                <Border Background="#131722" BorderBrush="#20283A" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="📦" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="STOK, SATIŞ VE TOPTANCI BÖLÜMLERİ" Foreground="#38BDF8" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkStokTakibi" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Stok Takibi &amp; Ürün Yönetimi" FontWeight="Bold"/>
+                                <TextBlock Text="Yedek parça, ürün listesi ve stok girişi yapabilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkHizliSatis" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Hızlı Perakende Satış" FontWeight="Bold"/>
+                                <TextBlock Text="Barkodlu / parça hızlı satış ekranını kullanabilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkTelefonEnvanter" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Telefon Alım - Satım Envanteri" FontWeight="Bold"/>
+                                <TextBlock Text="2. El ve Sıfır telefon stokları ve alım sözleşmelerini görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkSatisGecmisi" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Satış Geçmişi &amp; Fişler" FontWeight="Bold"/>
+                                <TextBlock Text="Geçmiş satış kayıtlarını ve fişlerini görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkToptanciYonetimi" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Toptancı Yönetimi &amp; Alışlar" FontWeight="Bold"/>
+                                <TextBlock Text="Toptancı hesapları, parça alımları ve borçları görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. KASA & MUHASEBE (FİNANS) -->
+                <Border Background="#161520" BorderBrush="#3A2228" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="💰" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="KASA &amp; FİNANS BÖLÜMLERİ (Önemli / Gizli Bilgiler)" Foreground="#F87171" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkKasaTakibi" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Günlük Kasa Takibi" FontWeight="Bold"/>
+                                <TextBlock Text="Giren-çıkan paraları, kart/nakit ciroyu ve kasa devrini görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkAylikMuhasebe" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Aylık Muhasebe &amp; Kâr/Zarar Raporu" FontWeight="Bold"/>
+                                <TextBlock Text="Şirketin aylık net gelir-gider ve kâr/zarar tablolarını görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkCariTakip" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Cari Hesap Takibi &amp; Bakiyeler" FontWeight="Bold"/>
+                                <TextBlock Text="Müşteri cari bakiyeleri, borç/alacak ve ekstrelerini görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkVeresiyeDefteri" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Veresiye Defteri &amp; Tahsilat" FontWeight="Bold"/>
+                                <TextBlock Text="Açık müşteri veresiye borçlarını ve tahsilatlarını görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkDoviz" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Döviz Hesaplayıcı &amp; Canlı Kurlar" FontWeight="Bold"/>
+                                <TextBlock Text="TCMB kurları ve döviz çeviricisini görebilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. SİSTEM & YÖNETİM -->
+                <Border Background="#131722" BorderBrush="#20283A" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="⚙️" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="SİSTEM &amp; ŞUBE YÖNETİMİ" Foreground="#A78BFA" FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkSubeYonetimi" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Şube Yönetimi" FontWeight="Bold"/>
+                                <TextBlock Text="Şubeleri listeleyebilir ve şubeler arası transfer yapabilir" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+
+                        <CheckBox x:Name="chkAyarlar" Style="{StaticResource YetkiCheckBoxStyle}" Checked="Yetki_CheckedChanged" Unchecked="Yetki_CheckedChanged">
+                            <StackPanel>
+                                <TextBlock Text="Program Ayarları" FontWeight="Bold"/>
+                                <TextBlock Text="Firma bilgileri, IBAN ve Google yorum bağlantı ayarları" Foreground="#94A3B8" FontSize="11"/>
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom Action Bar -->
+        <Border Grid.Row="3" Background="#141822" BorderBrush="#1F2636" BorderThickness="0,1,0,0" Padding="20,0">
+            <DockPanel VerticalAlignment="Center">
+                <TextBlock Text="* Yönetici (Admin) olan personellerin yetkileri kısıtlanamaz." Foreground="#64748B" FontSize="11.5" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                    <Button Content="İPTAL" Width="100" Height="38" Background="#212735" Foreground="#94A3B8" FontWeight="SemiBold" FontSize="12.5" Cursor="Hand" BorderThickness="0" Margin="0,0,10,0" Click="btnIptal_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <Button x:Name="btnKaydet" Content="YETKİLERİ KAYDET" Width="170" Height="38" Background="#FFD026" Foreground="#121418" FontWeight="Bold" FontSize="12.5" Cursor="Hand" BorderThickness="0" Click="btnKaydet_Click">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
+

@@ -1,4 +1,4 @@
-using alpsoftservistakip.Helpers;
+﻿using alpsoftservistakip.Helpers;
 using alpsoftservistakip.Models;
 using Newtonsoft.Json;
 using System;
@@ -30,7 +30,7 @@ namespace alpsoftservistakip
             try
             {
                 int companyId = Class1.AktifKullanici?.SirketID ?? 1;
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.BaseAddress = new Uri(ApiConfig.BaseUrl + "/");
                     client.Timeout = TimeSpan.FromSeconds(6);
@@ -132,9 +132,11 @@ namespace alpsoftservistakip
                     OtoOnay = true
                 };
 
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.BaseAddress = new Uri(ApiConfig.BaseUrl + "/");
+                    if (!string.IsNullOrWhiteSpace(Class1.JwtToken))
+                        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     client.Timeout = TimeSpan.FromSeconds(6);
 
                     var content = new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/json");
@@ -147,19 +149,18 @@ namespace alpsoftservistakip
                             Class1.AktifKullanici.SirketAdres = adres;
                         }
 
-                        MessageBox.Show("Randevu ve çalışma saatleri ayarları başarıyla kaydedildi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
-                        this.DialogResult = true;
-                        this.Close();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Randevu ve çalışma saatleri ayarları başarıyla kaydedildi!", "Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
+                        try { DialogResult = true; } catch { Close(); }
                     }
                     else
                     {
-                        MessageBox.Show("Ayarlar kaydedilirken sunucu hatası oluştu.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Ayarlar kaydedilirken sunucu hatası oluştu.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Hata: " + ex.Message, "Bağlantı Hatası", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Hata: " + ex.Message, "Bağlantı Hatası", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -173,7 +174,7 @@ namespace alpsoftservistakip
             string adres = txtAdres.Text.Trim();
             if (string.IsNullOrWhiteSpace(adres))
             {
-                MessageBox.Show("Lütfen önce bir adres giriniz.", "Adres Gerekli", MessageBoxButton.OK, MessageBoxImage.Information);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen önce bir adres giriniz.", "Adres Gerekli", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 

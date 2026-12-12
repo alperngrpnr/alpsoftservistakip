@@ -17,6 +17,7 @@
     <Window.Resources>
         <!-- DatePicker Style -->
         <Style TargetType="{x:Type DatePicker}">
+            <Setter Property="CalendarStyle" Value="{DynamicResource ModernDarkCalendarStyle}"/>
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderBrush" Value="#DCDDE1"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -53,7 +54,7 @@
                                       Width="40"
                                       Cursor="Hand">
                                     <Path Data="M19,4H5A2,2 0 0,0 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M5,8V6H19V8H5M7,12H12V17H7V12Z" 
-                                          Fill="#3498DB" 
+                                          Fill="#FFD026" 
                                           Stretch="Uniform" 
                                           Width="18" 
                                           Height="18"/>
@@ -62,7 +63,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="BorderBrush" Value="#3498DB"/>
+                                <Setter Property="BorderBrush" Value="#FFD026"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -134,8 +135,8 @@
             </Setter>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E6F2FF"/>
-                    <Setter Property="Foreground" Value="#007ACC"/>
+                    <Setter Property="Background" Value="#E5E7EB"/>
+                    <Setter Property="Foreground" Value="#111827"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -148,7 +149,8 @@
                     <Setter Property="Background" Value="#F8F9FA"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E6F2FF"/>
+                    <Setter Property="Background" Value="#E5E7EB"/>
+                    <Setter Property="Foreground" Value="#111827"/>
                 </Trigger>
             </Style.Triggers>
         </Style>

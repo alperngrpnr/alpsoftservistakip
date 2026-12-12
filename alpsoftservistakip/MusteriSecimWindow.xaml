@@ -1,0 +1,391 @@
+<Window x:Class="alpsoftservistakip.MusteriSecimWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Müşteri Rehberi &amp; Arama"
+        Height="620" Width="880"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        Foreground="#F8FAFC"
+        ResizeMode="CanResizeWithGrip"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        MinHeight="450" MinWidth="650">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernBtn" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Filter Pill Style -->
+        <Style x:Key="FilterPillBtn" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="pillBorder" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="14" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="pillBorder" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Dark Styles -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#151924"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="RowHeight" Value="44"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1E2535"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#11141D"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="#151924"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#181D2A"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#222B3D"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#262315"/>
+                    <Setter Property="Foreground" Value="#FFD026"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <!-- Ana Çerçeve Kartı -->
+    <Border Background="#10131B" CornerRadius="16" BorderBrush="#252D3D" BorderThickness="1.2" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="6" Opacity="0.75" Color="#000000"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- 0: Header -->
+                <RowDefinition Height="Auto"/> <!-- 1: Search Bar -->
+                <RowDefinition Height="*"/>    <!-- 2: DataGrid -->
+                <RowDefinition Height="Auto"/> <!-- 3: Footer Bar -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. BAŞLIK ÇUBUĞU (Sürüklenebilir) -->
+            <Border Grid.Row="0" Background="#141824" CornerRadius="15,15,0,0" Padding="18,14" BorderBrush="#252D3D" BorderThickness="0,0,0,1" MouseDown="Header_MouseDown" Cursor="SizeAll">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- İkon Rozeti -->
+                    <Border Grid.Column="0" Width="40" Height="40" Background="#262112" BorderBrush="#FFD026" BorderThickness="1.2" CornerRadius="10" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FFD026" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Başlık Metinleri -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Müşteri Rehberi &amp; Arama" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <Border Background="#1E2838" BorderBrush="#3B4861" BorderThickness="1" CornerRadius="8" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Otomatik Doldurma" FontSize="10.5" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Aramak için müşteri adı, telefon, bayi veya adres yazın; seçtiğinizde form doldurulur." FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <!-- Kapat Butonu (✕) -->
+                    <Button Grid.Column="2" Click="BtnKapat_Click" Width="32" Height="32" Cursor="Hand" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" ToolTip="Kapat (Esc)">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="Transparent" CornerRadius="8">
+                                    <TextBlock Text="✕" FontSize="13" FontWeight="Bold" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#331A1E"/>
+                                        <Setter Property="Foreground" Value="#EF4444"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- 1. ARAMA ÇUBUĞU VE FİLTRE SEKMELERİ BÖLÜMÜ -->
+            <Border Grid.Row="1" Background="#131722" Padding="16,12" BorderBrush="#1F2636" BorderThickness="0,0,0,1">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Arama Kutusu -->
+                        <Border Grid.Column="0" Background="#181D2A" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="9" Height="42" Margin="0,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="38"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FFD026" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                <TextBox x:Name="txtArama" Grid.Column="1"
+                                         Background="Transparent" BorderThickness="0"
+                                         Foreground="#F8FAFC" FontSize="13.5" FontWeight="SemiBold"
+                                         VerticalContentAlignment="Center" CaretBrush="#FFD026"
+                                         TextChanged="TxtArama_TextChanged"
+                                         KeyDown="TxtArama_KeyDown"/>
+
+                                <TextBlock x:Name="lblWatermark" Grid.Column="1"
+                                           Text="Müşteri adı, bayi adı, telefon, e-posta veya adres ile hızlı arayın..."
+                                           Foreground="#64748B" FontSize="12.5"
+                                           VerticalAlignment="Center" IsHitTestVisible="False" Margin="2,0,0,0"/>
+
+                                <Button x:Name="btnTemizle" Grid.Column="2" Click="BtnTemizle_Click"
+                                        Width="30" Height="30" Background="Transparent" BorderThickness="0"
+                                        Cursor="Hand" ToolTip="Aramayı Temizle" Margin="0,0,6,0" Visibility="Collapsed">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="tbd" Background="Transparent" CornerRadius="6">
+                                                <TextBlock Text="✕" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="tbd" Property="Background" Value="#2B3448"/>
+                                                    <Setter Property="Foreground" Value="#F8FAFC"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Yenile Butonu -->
+                        <Button Grid.Column="1" Click="BtnYenile_Click" Height="42" Padding="14,0" Cursor="Hand" Background="#181D2A" BorderThickness="0" ToolTip="Listeyi Yeniden Yükle">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="ybd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#94A3B8" Margin="0,1,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Yenile" FontSize="12.5" FontWeight="SemiBold" Foreground="#121418" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ybd" Property="Background" Value="#EAB308"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+
+                    <!-- Filtre Sekmeleri (Kategori Hapları) -->
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="btnTabAll" Style="{StaticResource FilterPillBtn}" Click="BtnTabFilter_Click" Tag="ALL" Content="Tümü" Background="#FFD026" BorderThickness="0" Foreground="#121418" FontWeight="Bold" Margin="0,0,8,0"/>
+                        <Button x:Name="btnTabCari" Style="{StaticResource FilterPillBtn}" Click="BtnTabFilter_Click" Tag="CARI" Content="Cari Rehber" Margin="0,0,8,0"/>
+                        <Button x:Name="btnTabServis" Style="{StaticResource FilterPillBtn}" Click="BtnTabFilter_Click" Tag="SERVIS" Content="Servis Kayıtları" Margin="0,0,8,0"/>
+                        <Button x:Name="btnTabVeresiye" Style="{StaticResource FilterPillBtn}" Click="BtnTabFilter_Click" Tag="VERESIYE" Content="Veresiye / Müşteri" Margin="0,0,8,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. DATAGRID BÖLÜMÜ -->
+            <Grid Grid.Row="2" Margin="16,12,16,12">
+                <DataGrid x:Name="dgMusteriler"
+                          MouseDoubleClick="DgMusteriler_MouseDoubleClick"
+                          KeyDown="DgMusteriler_KeyDown"
+                          SelectionChanged="DgMusteriler_SelectionChanged">
+                    <DataGrid.Columns>
+                        <!-- Ad Soyad / Ünvan -->
+                        <DataGridTemplateColumn Header="MÜŞTERİ ADI / ÜNVAN" Width="1.5*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding AdSoyad}" FontWeight="Bold" FontSize="13" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="{Binding Kaynak}" FontSize="10.5" Foreground="#64748B" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Telefon -->
+                        <DataGridTemplateColumn Header="TELEFON" Width="1.1*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="📞 " FontSize="11" Foreground="#FFD026" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Telefon}" FontWeight="SemiBold" FontSize="12.5" Foreground="#E2E8F0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Bayi Adı -->
+                        <DataGridTemplateColumn Header="BAYİ / KURUM" Width="1.1*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Visibility="{Binding BayiAdi, Converter={x:Null}}" CornerRadius="6" Background="#1A2234" Padding="6,3" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding BayiAdi}" FontSize="11.5" FontWeight="SemiBold" Foreground="#93C5FD"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Bakiye Durumu -->
+                        <DataGridTemplateColumn Header="BAKİYE" Width="1*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding BakiyeMetin}" Foreground="{Binding BakiyeRenk}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- E-Posta -->
+                        <DataGridTextColumn Header="E-POSTA" Binding="{Binding Email}" Width="1.2*"/>
+
+                        <!-- Adres -->
+                        <DataGridTextColumn Header="ADRES" Binding="{Binding Adres}" Width="1.4*"/>
+
+                        <!-- Seç Butonu -->
+                        <DataGridTemplateColumn Header="İŞLEM" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Click="BtnSatirSec_Click" Height="28" Padding="10,0" Cursor="Hand" Background="#FFD026" BorderThickness="0">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="sbd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                    <TextBlock Text="Seç" FontSize="11.5" FontWeight="Bold" Foreground="#121418" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="sbd" Property="Background" Value="#EAB308"/>
+                                                        <Setter Property="Foreground" Value="#121418"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Yükleniyor / Boş Durum Göstergesi -->
+                <Border x:Name="pnlDurum" Background="#E010131B" Visibility="Collapsed" CornerRadius="8">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock x:Name="lblDurumMesaj" Text="Müşteriler aranıyor..." FontSize="13.5" FontWeight="SemiBold" Foreground="#94A3B8" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 3. ALT BİLGİ VE BUTONLAR -->
+            <Border Grid.Row="3" Background="#141824" CornerRadius="0,0,15,15" Padding="18,12" BorderBrush="#252D3D" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Sol Bilgi Notu -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="lblKayitSayisi" Text="0 müşteri bulundu" FontSize="12" Foreground="#94A3B8" FontWeight="SemiBold"/>
+                        <TextBlock Text=" • Çift tıklayarak veya Enter ile hızlıca seçebilirsiniz" FontSize="11.5" Foreground="#64748B" Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Sağ Butonlar -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <!-- Vazgeç -->
+                        <Button Click="BtnVazgec_Click" Style="{StaticResource ModernBtn}" Background="#1E2536" BorderThickness="0" Foreground="#CBD5E1" MinWidth="110" Height="40" Padding="20,0" Margin="0,0,12,0" Content="Vazgeç"/>
+
+                        <!-- Seç ve Doldur (Primary) -->
+                        <Button x:Name="btnSec" Click="BtnSec_Click" Style="{StaticResource ModernBtn}" Background="#FFD026" BorderThickness="0" Foreground="#121418" FontWeight="Bold" MinWidth="155" Height="40" Padding="24,0" Content="Seç ve Doldur"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

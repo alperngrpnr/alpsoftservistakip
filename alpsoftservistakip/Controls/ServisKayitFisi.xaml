@@ -4,182 +4,229 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             Width="792" Height="561"
-             Background="White">
+             Width="792" Height="560"
+             Background="White"
+             FontFamily="Segoe UI">
 
-    <Grid Background="#FFFFFF" Margin="10">
-        <Border CornerRadius="0" Background="White" BorderBrush="#000000" BorderThickness="2">
+    <Grid Background="#FFFFFF" Margin="14">
+        <Border CornerRadius="8" Background="White" BorderBrush="#0F172A" BorderThickness="1.5" Padding="20,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header -->
+                    <RowDefinition Height="Auto"/> <!-- Cards (Musteri & Cihaz) -->
+                    <RowDefinition Height="*"/>    <!-- Ariza & Notlar -->
+                    <RowDefinition Height="Auto"/> <!-- Terms -->
+                    <RowDefinition Height="Auto"/> <!-- Signatures -->
+                    <RowDefinition Height="Auto"/> <!-- Footer -->
+                </Grid.RowDefinitions>
 
-            <StackPanel Margin="24">
-                <!-- Üst Başlık Bölümü -->
-                <Grid Margin="0,0,0,20">
+                <!-- 1. HEADER SECTION -->
+                <Grid Grid.Row="0" Margin="0,0,0,14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="SERVİS KAYIT FİŞİ" FontSize="26" FontWeight="Black" Foreground="#000000"/>
-                        <TextBlock Text="Alpsoft Kurumsal Servis Yönetimi" FontSize="14" Foreground="#000000" Margin="0,2,0,0"/>
+                    <!-- Left: Brand / Company Info -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Background="#0F172A" CornerRadius="6" Padding="8,4" Margin="0,0,8,0">
+                                <TextBlock Text="{Binding SirketKisaAdi, FallbackValue='SERVİS'}" FontSize="13" FontWeight="Black" Foreground="#FFD026"/>
+                            </Border>
+                            <TextBlock Text="{Binding SirketTamAdi, FallbackValue='TEKNİK SERVİS VE BİLİŞİM HİZMETLERİ'}" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="CİHAZ TESLİM VE SERVİS KABUL FİŞİ" FontSize="18" FontWeight="Black" Foreground="#0F172A" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding IletisimBilgisi, FallbackValue='Müşteri İletişim &amp; Destek Servisi'}" FontSize="10.5" Foreground="#64748B" Margin="0,2,0,0"/>
                     </StackPanel>
 
-                    <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="0" Padding="20,12" BorderBrush="#000000" BorderThickness="1">
-                        <StackPanel>
-                            <TextBlock Text="{Binding KayitID, StringFormat='KAYIT NO: {0}'}" FontSize="18" FontWeight="ExtraBold" Foreground="#000000" HorizontalAlignment="Right"/>
-                            <TextBlock Text="{Binding KayitTarihi, StringFormat='TARİH: dd.MM.yyyy'}" FontSize="13" FontWeight="SemiBold" Foreground="#000000" HorizontalAlignment="Right" Margin="0,4,0,0"/>
+                    <!-- Right: Ticket Code, Barcode & Live Tracking QR -->
+                    <Border Grid.Column="1" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="10,6" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- Barcode & Ticket -->
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="{Binding FormattedKayitNo}" FontSize="15" FontWeight="Black" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                                <Image Source="{Binding BarkodResmi}" Height="40" Width="180" Stretch="Uniform" Margin="0,3,0,2"/>
+                                <TextBlock Text="{Binding FormattedTarih}" FontSize="9.5" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Vertical Divider -->
+                            <Rectangle Width="1" Height="65" Fill="#E2E8F0" Margin="0,0,12,0"/>
+
+                            <!-- Live Tracking QR Code -->
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="2" HorizontalAlignment="Center">
+                                    <Image Source="{Binding QrKodResmi}" Width="52" Height="52" Stretch="Uniform"/>
+                                </Border>
+                                <TextBlock Text="CANLI DURUM TAKİBİ" FontSize="7.5" FontWeight="Black" Foreground="#0F172A" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                                <TextBlock Text="Kameranızla Okutun" FontSize="7" Foreground="#64748B" HorizontalAlignment="Center"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>
 
-                <Path Data="M0,0 L1,0" Stretch="Fill" Stroke="#000000" StrokeThickness="1" StrokeDashArray="4,4" Margin="0,0,0,20"/>
+                <!-- Separator -->
+                <Border Grid.Row="0" VerticalAlignment="Bottom" Height="1" Background="#E2E8F0" Margin="0,0,0,0"/>
 
-                <!-- Müşteri ve Cihaz Bilgileri iki kolon şeklinde tablo gibi -->
-                <Grid Margin="0,0,0,15">
+                <!-- 2. TWO-COLUMN CARDS -->
+                <Grid Grid.Row="1" Margin="0,12,0,10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*"/>
-                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="16"/>
                         <ColumnDefinition Width="1*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Müşteri Bilgileri Tablosu -->
-                    <Border Grid.Column="0" BorderBrush="#000000" BorderThickness="1" CornerRadius="0">
+                    <!-- Card 1: MÜŞTERİ BİLGİLERİ -->
+                    <Border Grid.Column="0" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6">
                         <StackPanel>
-                            <Border Background="#F0F0F0" CornerRadius="0" Padding="12,8" BorderBrush="#000000" BorderThickness="0,0,0,1">
-                                <TextBlock Text="MÜŞTERİ BİLGİLERİ" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
+                            <Border Background="#0F172A" CornerRadius="5,5,0,0" Padding="12,5">
+                                <TextBlock Text="MÜŞTERİ BİLGİLERİ" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"/>
                             </Border>
-                            <Grid Margin="12,12,12,12">
+
+                            <Grid Margin="12,8,12,8">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
                                     <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="90"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock Text="Müşteri Adı :" Grid.Row="0" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding IsimSoyisim}" Grid.Row="0" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13" TextWrapping="Wrap"/>
+                                <TextBlock Text="Müşteri Adı :" Grid.Row="0" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding IsimSoyisimGoster}" Grid.Row="0" Grid.Column="1" Foreground="#0F172A" FontWeight="Bold" FontSize="12" Margin="0,2" TextTrimming="CharacterEllipsis"/>
 
-                                <TextBlock Text="Telefon :" Grid.Row="2" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding CepTelefonu}" Grid.Row="2" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13"/>
+                                <TextBlock Text="Telefon :" Grid.Row="1" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding CepTelefonuGoster}" Grid.Row="1" Grid.Column="1" Foreground="#0F172A" FontWeight="Bold" FontSize="12" Margin="0,2"/>
 
-                                <TextBlock Text="Bayi :" Grid.Row="4" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding BayiAdi}" Grid.Row="4" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13" TextWrapping="Wrap"/>
+                                <TextBlock Text="Bayi / Kaynak :" Grid.Row="2" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding BayiAdiGoster}" Grid.Row="2" Grid.Column="1" Foreground="#0F172A" FontSize="11.5" Margin="0,2" TextTrimming="CharacterEllipsis"/>
+
+                                <TextBlock Text="Kabul Tarihi :" Grid.Row="3" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding FormattedTarih}" Grid.Row="3" Grid.Column="1" Foreground="#0F172A" FontSize="11.5" Margin="0,2"/>
                             </Grid>
                         </StackPanel>
                     </Border>
 
-                    <!-- Cihaz Bilgileri Tablosu -->
-                    <Border Grid.Column="2" BorderBrush="#000000" BorderThickness="1" CornerRadius="0">
+                    <!-- Card 2: CİHAZ VE SERVİS BİLGİLERİ -->
+                    <Border Grid.Column="2" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6">
                         <StackPanel>
-                            <Border Background="#F0F0F0" CornerRadius="0" Padding="12,8" BorderBrush="#000000" BorderThickness="0,0,0,1">
-                                <TextBlock Text="CİHAZ BİLGİLERİ" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
+                            <Border Background="#0F172A" CornerRadius="5,5,0,0" Padding="12,5">
+                                <TextBlock Text="CİHAZ VE İŞLEM BİLGİLERİ" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"/>
                             </Border>
-                            <Grid Margin="12,12,12,12">
+
+                            <Grid Margin="12,8,12,8">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
                                     <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
+                                    <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="90"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock Text="Marka :" Grid.Row="0" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding Marka}" Grid.Row="0" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13"/>
+                                <TextBlock Text="Cihaz / Model :" Grid.Row="0" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding CihazBilgisiGoster}" Grid.Row="0" Grid.Column="1" Foreground="#0F172A" FontWeight="Bold" FontSize="12" Margin="0,2" TextTrimming="CharacterEllipsis"/>
 
-                                <TextBlock Text="Model :" Grid.Row="2" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding Model}" Grid.Row="2" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13"/>
+                                <TextBlock Text="IMEI / Seri No :" Grid.Row="1" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <Border Grid.Row="1" Grid.Column="1" Background="#EDE9FE" BorderBrush="#DDD6FE" BorderThickness="1" CornerRadius="4" Padding="6,1" HorizontalAlignment="Left" Margin="0,2">
+                                    <TextBlock Text="{Binding ImeiNoGoster}" Foreground="#5B21B6" FontWeight="Bold" FontSize="11" FontFamily="Consolas, Segoe UI"/>
+                                </Border>
 
-                                <TextBlock Text="IMEI / Seri :" Grid.Row="4" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding ImeiNo}" Grid.Row="4" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13" FontFamily="Courier New"/>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-                </Grid>
+                                <TextBlock Text="Servis Durumu :" Grid.Row="2" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding ServisDurumuGoster}" Grid.Row="2" Grid.Column="1" Foreground="#0F172A" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
 
-                <!-- Arıza Bilgisi ve Servis Bilgisi Tek Satırda İkiye Bölünmüş -->
-                <Grid Margin="0,0,0,15">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1*"/>
-                        <ColumnDefinition Width="20"/>
-                        <ColumnDefinition Width="1*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <!-- Arıza Bilgisi -->
-                    <Border Grid.Column="0" BorderBrush="#000000" BorderThickness="1" CornerRadius="0">
-                        <StackPanel>
-                            <Border Background="#F0F0F0" CornerRadius="0" Padding="12,8" BorderBrush="#000000" BorderThickness="0,0,0,1">
-                                <TextBlock Text="ARIZA / ŞİKAYET BİLGİSİ" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                            </Border>
-                            <TextBlock Text="{Binding Ariza}" Padding="15" Foreground="#000000" TextWrapping="Wrap" MinHeight="60" FontSize="13"/>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Servis Bilgisi Tablosu -->
-                    <Border Grid.Column="2" BorderBrush="#000000" BorderThickness="1" CornerRadius="0">
-                        <StackPanel>
-                            <Border Background="#F0F0F0" CornerRadius="0" Padding="12,8" BorderBrush="#000000" BorderThickness="0,0,0,1">
-                                <TextBlock Text="SERVİS İŞLEM BİLGİLERİ" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                            </Border>
-                            <Grid Margin="12,12,12,12">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="12"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="100"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock Text="Durum :" Grid.Row="0" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding ServisDurumu}" Grid.Row="0" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13"/>
-
-                                <TextBlock Text="Teknisyen :" Grid.Row="2" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding IlgiliTeknisyen}" Grid.Row="2" Grid.Column="1" Foreground="#000000" FontWeight="Normal" FontSize="13"/>
-
-                                <TextBlock Text="Ek Notlar :" Grid.Row="4" Grid.Column="0" Foreground="#000000" FontWeight="Bold" FontSize="13"/>
-                                <TextBlock Text="{Binding EkBilgiler}" Grid.Row="4" Grid.Column="1" Foreground="#000000" TextWrapping="Wrap" FontSize="13"/>
+                                <TextBlock Text="Teknisyen :" Grid.Row="3" Grid.Column="0" Foreground="#475569" FontWeight="SemiBold" FontSize="11.5" Margin="0,2"/>
+                                <TextBlock Text="{Binding IlgiliTeknisyenGoster}" Grid.Row="3" Grid.Column="1" Foreground="#0F172A" FontSize="11.5" Margin="0,2"/>
                             </Grid>
                         </StackPanel>
                     </Border>
                 </Grid>
 
-                <Grid VerticalAlignment="Bottom" Margin="0,15,0,0">
+                <!-- 3. ARIZA VE ŞİKAYET BÖLÜMÜ -->
+                <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#1E293B" CornerRadius="5,5,0,0" Padding="12,5">
+                            <TextBlock Text="BİLDİRİLEN ARIZA VE MÜŞTERİ TALEBİ" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"/>
+                        </Border>
+
+                        <Grid Grid.Row="1" Margin="12,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding ArizaGoster}" Foreground="#0F172A" FontSize="12" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding EkBilgilerGoster, StringFormat='Ek Bilgiler: {0}'}" Foreground="#64748B" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                                <!-- Teknisyenin Belirlediği Arıza / Yapılan İşlem (Varsa) -->
+                                <Border Margin="0,8,0,0" Padding="8,5" Background="#F0FDFA" BorderBrush="#99F6E4" BorderThickness="1" CornerRadius="4" Visibility="{Binding YapilanIslemVisibility}">
+                                    <StackPanel>
+                                        <TextBlock Text="TEKNİSYENİN BELİRLEDİĞİ ARIZA / YAPILAN İŞLEM:" FontSize="10" FontWeight="Bold" Foreground="#0F766E" Margin="0,0,0,2"/>
+                                        <TextBlock Text="{Binding YapilanIslemGoster}" Foreground="#134E4A" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Fiyat Bilgisi (varsa) -->
+                            <Border Grid.Column="1" Background="#FEF3C7" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="TAHMİNİ TUTAR" FontSize="9" FontWeight="Bold" Foreground="#92400E" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding FiyatBilgisiGoster}" FontSize="13" FontWeight="Black" Foreground="#78350F" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- 4. TERMS & CONDITIONS -->
+                <Border Grid.Row="3" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="SERVİS HÜKÜM VE KOŞULLARI" FontSize="9.5" FontWeight="Bold" Foreground="#334155" Margin="0,0,0,2"/>
+                        <TextBlock Text="1. Cihaz tesliminde bu servis fişinin aslı ibraz edilmelidir. Fişsiz cihaz teslimatı yapılamaz." FontSize="8.5" Foreground="#64748B"/>
+                        <TextBlock Text="2. 90 gün içinde teslim alınmayan cihazlardan doğacak hasar, kayıp veya zayiattan işletmemiz sorumlu tutulamaz." FontSize="8.5" Foreground="#64748B"/>
+                        <TextBlock Text="3. Cihaz içerisindeki veri ve bilgilerin yedeklenmesi müşterinin sorumluluğundadır. Donanımsal veri kayıplarından işletmemiz sorumlu değildir." FontSize="8.5" Foreground="#64748B"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- 5. SIGNATURES -->
+                <Grid Grid.Row="4" Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="60"/>
                         <ColumnDefinition Width="1*"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0" HorizontalAlignment="Center" Margin="0,30,0,0">
-                        <Border BorderBrush="#000000" BorderThickness="0,1,0,0" Width="200" Margin="0,0,0,5"/>
-                        <TextBlock Text="Müşteri İmzası" FontSize="13" Foreground="#000000" TextAlignment="Center" FontWeight="Bold"/>
-                        <TextBlock Text="(Cihazı Teslim Eden)" FontSize="11" Foreground="#000000" TextAlignment="Center"/>
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                        <Border BorderBrush="#64748B" BorderThickness="0,1,0,0" Width="220" Margin="0,0,0,4"/>
+                        <TextBlock Text="Cihazı Teslim Eden (Müşteri)" FontSize="11" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                        <TextBlock Text="İmza" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center"/>
                     </StackPanel>
 
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="0,30,0,0">
-                        <Border BorderBrush="#000000" BorderThickness="0,1,0,0" Width="200" Margin="0,0,0,5"/>
-                        <TextBlock Text="Servis Yetkilisi" FontSize="13" Foreground="#000000" TextAlignment="Center" FontWeight="Bold"/>
-                        <TextBlock Text="(Cihazı Teslim Alan)" FontSize="11" Foreground="#000000" TextAlignment="Center"/>
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <Border BorderBrush="#64748B" BorderThickness="0,1,0,0" Width="220" Margin="0,0,0,4"/>
+                        <TextBlock Text="Cihazı Teslim Alan (Yetkili Servis)" FontSize="11" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Kaşe / İmza" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
 
-                <TextBlock Text="Sistem Tarafından Oluşturulmuş Resmi Kayıt Fişidir." 
-                             FontSize="10" 
-                             Foreground="#000000" 
-                             TextAlignment="Center"
-                             FontStyle="Italic"
-                             Margin="0,15,0,0"/>
-            </StackPanel>
+                <!-- 6. FOOTER -->
+                <Border Grid.Row="5" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="0,6,0,0">
+                    <Grid>
+                        <TextBlock Text="{Binding AltBilgiNotu}" FontSize="9" Foreground="#94A3B8" HorizontalAlignment="Left"/>
+                        <TextBlock Text="Resmi Müşteri Nüshasıdır" FontSize="9" FontWeight="SemiBold" Foreground="#94A3B8" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+            </Grid>
         </Border>
     </Grid>
 </UserControl>

@@ -1,0 +1,210 @@
+<Window x:Class="alpsoftservistakip.TopluMesajAsistanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sıralı WhatsApp Gönderim Asistanı" 
+        Height="590" Width="680"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        KeyDown="Window_KeyDown">
+
+    <Border Background="#0D1017" BorderBrush="#252D3D" BorderThickness="1.5" CornerRadius="14">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Title Bar -->
+                <RowDefinition Height="Auto"/> <!-- Progress Bar -->
+                <RowDefinition Height="Auto"/> <!-- Customer Card -->
+                <RowDefinition Height="*"/>    <!-- Message Preview -->
+                <RowDefinition Height="Auto"/> <!-- Actions Footer -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. Header Bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,16" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="38" Height="38" CornerRadius="10" Background="#0C201A" BorderBrush="#065F46" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="💬" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="SIRALI WHATSAPP GÖNDERİM ASİSTANI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock Text="Müşterilere sırayla mesaj pencerelerini açar, spam riskini önler" FontSize="11" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Grid.Column="1" Click="BtnKapat_Click" Width="32" Height="32" Background="#1E293B" BorderThickness="0" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#94A3B8"/>
+                </Button>
+            </Grid>
+
+            <!-- 2. Progress Bar -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,16">
+                <Grid Margin="0,0,0,6">
+                    <TextBlock x:Name="txtIlerlemeBilgi" Text="İlerleme: 1 / 10" FontSize="12" FontWeight="Bold" Foreground="#94A3B8"/>
+                    <TextBlock x:Name="txtYuzdeBilgi" Text="%10 Tamamlandı" FontSize="12" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Right"/>
+                </Grid>
+                <Border Height="8" Background="#1E293B" CornerRadius="4">
+                    <ProgressBar x:Name="pbIlerleme" Height="8" Minimum="0" Maximum="100" Value="10" 
+                                 Foreground="#10B981" Background="Transparent" BorderThickness="0"/>
+                </Border>
+            </StackPanel>
+
+            <!-- 3. Current Customer Card -->
+            <Border Grid.Row="2" Background="#151923" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="txtMusteriAdi" Text="Müşteri Adı Soyadı" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock x:Name="txtTelefon" Text="0532 000 00 00" FontSize="14" FontWeight="Bold" Foreground="#10B981" FontFamily="Consolas" Margin="0,3,0,3"/>
+                        <TextBlock x:Name="txtCihazVeDurum" Text="iPhone 11 &bull; Teslim Edildi" FontSize="11.5" Foreground="#94A3B8"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1" Background="#1E293B" CornerRadius="8" Padding="10,6" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtAdimSayaci" Text="1. Kişi" FontSize="12" FontWeight="Bold" Foreground="#FFD026"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 4. Personalized Message Box -->
+            <Grid Grid.Row="3" Margin="0,0,0,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="BU MÜŞTERİYE GÖNDERİLECEK MESAJ:" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                <Border Grid.Row="1" Background="#020617" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="8" Padding="12">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="txtGonderilecekMesaj" Text="Mesaj içeriği..." FontSize="12.5" Foreground="#F1F5F9" LineHeight="19" TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <!-- 5. Actions Footer -->
+            <StackPanel Grid.Row="4">
+                <!-- Otomatik Gönderim Kontrol Barı -->
+                <Border Background="#111827" BorderBrush="#1E3A8A" BorderThickness="1" CornerRadius="9" Padding="12,8" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock x:Name="txtOtoDurum" Text="🛡️ Anti-Ban Korumalı Otomatik Gönderim (İnsansı Rastgele Süre + Metin Farklılaştırma)" FontSize="11" FontWeight="Bold" Foreground="#93C5FD" TextWrapping="Wrap"/>
+                            <WrapPanel Margin="0,4,0,0">
+                                <CheckBox x:Name="chkOtoEnter" Content="Otomatik Gönder (Enter)" IsChecked="True" Foreground="#CBD5E1" FontSize="10.5" Margin="0,0,12,0" Cursor="Hand"/>
+                                <CheckBox x:Name="chkAntiSpamVaryasyon" Content="🛡️ Anti-Ban: Her mesajı benzersizleştir + 8 mesajda bir mola ver" IsChecked="True" Foreground="#10B981" FontWeight="SemiBold" FontSize="10.5" Cursor="Hand"/>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,8,0">
+                            <TextBlock Text="Aralık:" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <ComboBox x:Name="cmbOtoSure" Width="118" Height="28" Background="#0F172A" Foreground="#F8FAFC" BorderBrush="#334155" FontSize="10.5" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="12-22 sn (Normal)"/>
+                                <ComboBoxItem Content="18-35 sn (Önerilen)" IsSelected="True"/>
+                                <ComboBoxItem Content="30-55 sn (Güvenli)"/>
+                                <ComboBoxItem Content="45-80 sn (Ultra)"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" x:Name="btnOtomatikBaslatDurdur" Height="36" Padding="14,0" Click="BtnOtomatikBaslatDurdur_Click" Cursor="Hand"
+                                Background="#2563EB" BorderThickness="0" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bdOto" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                                        <TextBlock x:Name="txtBtnOtoBaslat" Text="⚡ Otomatik Tümünü Gönder" Foreground="#FFFFFF" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bdOto" Property="Background" Value="#1D4ED8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Primary: Send & Next -->
+                    <Button Grid.Column="0" Height="44" Click="BtnGonderVeIlerle_Click" Cursor="Hand"
+                            Background="#059669" BorderThickness="0" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="9">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="💬" FontSize="15" Margin="0,0,8,0"/>
+                                        <TextBlock Text="WhatsApp'ta Aç &amp; Sıradakine Geç (Enter)" FontSize="13.5" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#10B981"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Secondary: Skip -->
+                    <Button Grid.Column="2" Content="Bu Kişiyi Atla ⏩" Height="44" Padding="16,0" Click="BtnAtla_Click" Cursor="Hand"
+                            Background="#1E293B" BorderThickness="0" Foreground="#CBD5E1" FontWeight="SemiBold" FontSize="12.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#334155"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Cancel: Stop -->
+                    <Button Grid.Column="4" Content="Durdur" Height="44" Padding="16,0" Click="BtnKapat_Click" Cursor="Hand"
+                            Background="#181D29" BorderThickness="0" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="12.5">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#EF4444"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

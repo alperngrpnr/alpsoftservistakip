@@ -1,29 +1,27 @@
-using System;
-using System.Data;
-using System.Data.SqlClient;
-using System.Security.Cryptography;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
+using Newtonsoft.Json;
+using alpsoftservistakip.Helpers;
+using alpsoftservistakip.Models;
 
 namespace alpsoftservistakip.ViewModels
 {
     public class Page3ViewModel : BaseViewModel
     {
-        private readonly string connectionString = "Server=91.247.168.204,1433;" +
-            "Database=alpsoftservistakip;" +
-            "User Id=sa;" +
-            "Password=Alperengurpinar4160552009;" +
-            "TrustServerCertificate=True;";
-
-        private DataView _isciler;
+        private IEnumerable _isciler;
         private string _yeniAd;
         private string _yeniEmail;
         private string _yeniSifre;
         private bool _isAdminPanelVisible;
         private bool _isAdminPanelButtonVisible = true;
 
-        public DataView Isciler
+        public IEnumerable Isciler
         {
             get => _isciler;
             set => SetProperty(ref _isciler, value);
@@ -85,107 +83,108 @@ namespace alpsoftservistakip.ViewModels
             TabloyuGuncelle();
         }
 
-        private void TabloyuGuncelle()
+        private async void TabloyuGuncelle()
         {
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
-                    con.Open();
-                    string query = "SELECT FullName, Email, Role FROM Users WHERE CompanyId = @sirketId AND IsActive = 1";
-                    SqlCommand cmd = new SqlCommand(query, con);
-                    cmd.Parameters.AddWithValue("@sirketId", Class1.AktifKullanici.SirketID);
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    Isciler = dt.DefaultView;
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
+                    var response = await client.GetAsync($"{ApiConfig.Api}/Users/workers");
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var json = await response.Content.ReadAsStringAsync();
+                        var list = JsonConvert.DeserializeObject<List<WorkerDto>>(json);
+                        Isciler = list;
+                    }
+                    else
+                    {
+                        var err = await response.Content.ReadAsStringAsync();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("İşçi listesi yüklenemedi: " + err);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Veriler yüklenirken hata oluştu: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Veriler yüklenirken hata oluştu: " + ex.Message);
             }
         }
 
-        private string HashSifre(string sifre)
-        {
-            using (SHA256 sha = SHA256.Create())
-            {
-                byte[] bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(sifre));
-                StringBuilder builder = new StringBuilder();
-                foreach (var b in bytes)
-                    builder.Append(b.ToString("x2"));
-                return builder.ToString();
-            }
-        }
-
-        private void IsciKaydet()
+        private async void IsciKaydet()
         {
             if (string.IsNullOrEmpty(YeniAd) ||
                 string.IsNullOrEmpty(YeniEmail) ||
                 string.IsNullOrEmpty(YeniSifre))
             {
-                MessageBox.Show("Lütfen tüm alanları (Ad, Email, Şifre) doldurun!");
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen tüm alanları (Ad, Email, Şifre) doldurun!");
                 return;
             }
 
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                var model = new WorkerCreateDto
                 {
-                    con.Open();
-                    string girilenSifre = YeniSifre.Trim();
-                    string hashliSifre = HashSifre(girilenSifre);
+                    FullName = YeniAd.Trim(),
+                    Email = YeniEmail.Trim().ToLower(),
+                    Password = YeniSifre.Trim()
+                };
 
-                    string query = "INSERT INTO Users (CompanyId, FullName, Email, PasswordHash, Role, IsActive, LicenseId) " +
-                                   "VALUES (3, @p1, @p2, @p3, 'Worker', 1, 3)";
+                using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
+                {
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
+                    var content = new StringContent(JsonConvert.SerializeObject(model), Encoding.UTF8, "application/json");
+                    var response = await client.PostAsync($"{ApiConfig.Api}/Users/workers", content);
 
-                    SqlCommand cmd = new SqlCommand(query, con);
-                    cmd.Parameters.AddWithValue("@p1", YeniAd.Trim());
-                    cmd.Parameters.AddWithValue("@p2", YeniEmail.Trim().ToLower());
-                    cmd.Parameters.AddWithValue("@p3", hashliSifre);
-
-                    cmd.ExecuteNonQuery();
-
-                    MessageBox.Show($"İşçi başarıyla oluşturuldu!\nEmail: {YeniEmail}\nŞifre: {girilenSifre}");
-
-                    YeniAd = "";
-                    YeniEmail = "";
-                    YeniSifre = "";
-                    TabloyuGuncelle();
+                    if (response.IsSuccessStatusCode)
+                    {
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage($"İşçi başarıyla oluşturuldu!\nEmail: {model.Email}");
+                        YeniAd = "";
+                        YeniEmail = "";
+                        YeniSifre = "";
+                        TabloyuGuncelle();
+                    }
+                    else
+                    {
+                        var err = await response.Content.ReadAsStringAsync();
+                        global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Kayıt sırasında hata oluştu: " + err);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Kayıt sırasında hata oluştu: " + ex.Message);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Kayıt sırasında hata oluştu: " + ex.Message);
             }
         }
 
-        private void IsciSil(string email)
+        private async void IsciSil(string email)
         {
             if (string.IsNullOrEmpty(email)) return;
 
-            MessageBoxResult result = MessageBox.Show($"{email} adresli işçiyi silmek istediğinize emin misiniz?", "Silme Onayı", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage($"{email} adresli işçiyi silmek istediğinize emin misiniz?", "Silme Onayı", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
             if (result == MessageBoxResult.Yes)
             {
                 try
                 {
-                    using (SqlConnection con = new SqlConnection(connectionString))
+                    using (HttpClient client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                     {
-                        con.Open();
-                        string query = "DELETE FROM Users WHERE Email = @p1 AND Role = 'Worker'";
-                        SqlCommand cmd = new SqlCommand(query, con);
-                        cmd.Parameters.AddWithValue("@p1", email);
-                        cmd.ExecuteNonQuery();
-
-                        MessageBox.Show("İşçi başarıyla silindi.");
-                        TabloyuGuncelle();
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
+                        var response = await client.DeleteAsync($"{ApiConfig.Api}/Users/workers/{Uri.EscapeDataString(email)}");
+                        if (response.IsSuccessStatusCode)
+                        {
+                            global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("İşçi başarıyla silindi.");
+                            TabloyuGuncelle();
+                        }
+                        else
+                        {
+                            var err = await response.Content.ReadAsStringAsync();
+                            global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Hata: " + err);
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Hata: " + ex.Message);
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Hata: " + ex.Message);
                 }
             }
         }

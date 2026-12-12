@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media.Animation;
 
@@ -24,8 +24,10 @@ namespace alpsoftservistakip
         }
         private void AltPencere_Closing(object sender, CancelEventArgs e)
         {
-            // Hangi pencere olursa olsun, çarpıya basıldığında tüm uygulamayı kapatır
-            Application.Current.Shutdown();
+            Dispatcher.BeginInvoke(new System.Action(() =>
+            {
+                try { Application.Current?.Shutdown(); } catch { }
+            }));
         }
     }
 }

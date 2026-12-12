@@ -16,8 +16,7 @@ namespace alpsoftservistakip
         // Global ID takibi için (Window5'te de kullanılabilir)
         public static int aktifKullaniciID = 0;
 
-        private readonly string connString =
-            "Server=91.247.168.204,1433;Database=alpsoftservistakip;User Id=sa;Password=Alperengurpinar4160552009;TrustServerCertificate=True;";
+        // Doğrudan SQL bağlantısı güvenlik nedeniyle kaldırılmıştır.
 
         public LoginWindow()
         {
@@ -28,9 +27,14 @@ namespace alpsoftservistakip
 
         private void AltPencere_Closing(object sender, CancelEventArgs e)
         {
-            // Eğer ana pencereye geçiş yapılmadıysa uygulamayı kapat
-            if (Application.Current.Windows.Count <= 1)
-                Application.Current.Shutdown();
+            // Eğer ana pencereye geçiş yapılmadıysa kapanış tamamlanınca uygulamayı kapat
+            if (Application.Current != null && Application.Current.Windows.Count <= 1)
+            {
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    try { Application.Current?.Shutdown(); } catch { }
+                }));
+            }
         }
 
         
@@ -67,7 +71,7 @@ namespace alpsoftservistakip
             string email = txtUser.Text.Trim();
             if (string.IsNullOrEmpty(email))
             {
-                MessageBox.Show("Lütfen önce e-posta kutusuna adresinizi yazın.");
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen önce e-posta kutusuna adresinizi yazın.");
                 return;
             }
 
@@ -142,7 +146,7 @@ namespace alpsoftservistakip
                     smtp.Send(message);
                 }
             }
-            catch (Exception ex) { MessageBox.Show("Mail hatası: " + ex.Message); }
+            catch (Exception ex) { global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Mail hatası: " + ex.Message); }
         }
 
         private async void KayitOl_Click(object sender, MouseButtonEventArgs e)
@@ -172,69 +176,59 @@ namespace alpsoftservistakip
         {
             GridDemoPopup.Visibility = Visibility.Collapsed;
             txtDemoName.Clear();
+            txtDemoPhone.Clear();
+        }
+
+        private void txtDemoName_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                txtDemoPhone.Focus();
+                e.Handled = true;
+            }
+        }
+
+        private void txtDemoPhone_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                btnDemoBasla_Click(btnDemoBasla, new RoutedEventArgs());
+                e.Handled = true;
+            }
+        }
+
+        private void txtDemoPhone_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !System.Text.RegularExpressions.Regex.IsMatch(e.Text, @"^[0-9\+\-\s\(\)]+$");
         }
 
         private void btnDemoBasla_Click(object sender, RoutedEventArgs e)
         {
-            string isim = txtDemoName.Text.Trim();
-            if (string.IsNullOrEmpty(isim))
+            string isim = txtDemoName.Text?.Trim();
+            if (string.IsNullOrWhiteSpace(isim))
             {
-                MessageBox.Show("Lütfen adınızı girin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen adınızı ve soyadınızı girin.", "Ad Soyad Zorunlu", MessageBoxButton.OK, MessageBoxImage.Warning);
+                txtDemoName.Focus();
                 return;
             }
 
-            try
+            string tel = txtDemoPhone.Text?.Trim();
+            if (string.IsNullOrWhiteSpace(tel))
             {
-                using (SqlConnection conn = new SqlConnection(connString))
-                {
-                    conn.Open();
-
-                    // DemoLogins tablosu yoksa oluştur
-                    string createTableSql = @"
-                        IF NOT EXISTS(SELECT * FROM sys.tables WHERE name = 'DemoLogins')
-                        BEGIN
-                            CREATE TABLE DemoLogins (
-                                Id INT IDENTITY(1,1) PRIMARY KEY,
-                                Name NVARCHAR(MAX),
-                                LoginDate DATETIME DEFAULT GETDATE()
-                            )
-                        END";
-                    using (SqlCommand cmdCreate = new SqlCommand(createTableSql, conn))
-                    {
-                        cmdCreate.ExecuteNonQuery();
-                    }
-
-                    // Demo kaydını kaydet
-                    string insertSql = "INSERT INTO DemoLogins (Name, LoginDate) VALUES (@p1, GETDATE())";
-                    using (SqlCommand cmdInsert = new SqlCommand(insertSql, conn))
-                    {
-                        cmdInsert.Parameters.AddWithValue("@p1", isim);
-                        cmdInsert.ExecuteNonQuery();
-                    }
-                }
-
-                // Demo kullanıcı ayarları
-                Class1.AktifKullanici.ID = -1; // Gerçek bir kullanıcı değil
-                Class1.AktifKullanici.SirketID = -1; // Gerçek şirket değil
-                Class1.AktifKullanici.SirketAdi = "DEMO ŞİRKETİ";
-                Class1.AktifKullanici.KullaniciAdi = isim;
-                Class1.AktifKullanici.IsAdmin = true; // Demoda yönetim paneli vb. görebilsin
-                Class1.AktifKullanici.HasStokTakibi = true; // Demoda stok takibini test edebilsin
-
-                aktifKullaniciID = Class1.AktifKullanici.ID;
-
-                MessageBox.Show($"Hoş geldiniz, {isim}!\nDemo sürümüne giriş yaptınız. Uygulama verileri üzerinde değişiklik yapabilirsiniz ancak diğer kullanıcılarla çakışmamak adına gerçek veri girmemenizi öneririz.",
-                    "Demo Giriş Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                // Ana pencereyi aç
-                Window3 mainWin = new Window3();
-                mainWin.Show();
-                this.Hide();
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen telefon numaranızı girin. Demo sürümünü deneyebilmek için telefon numarası zorunludur.", "Telefon Numarası Zorunlu", MessageBoxButton.OK, MessageBoxImage.Warning);
+                txtDemoPhone.Focus();
+                return;
             }
-            catch (Exception ex)
+
+            string digitsOnly = System.Text.RegularExpressions.Regex.Replace(tel, @"\D", "");
+            if (digitsOnly.Length < 10)
             {
-                MessageBox.Show("Demo girişi sırasında bir hata oluştu: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen geçerli bir telefon numarası girin (en az 10 hane olmalıdır).\nÖrn: 05xx xxx xx xx", "Geçersiz Telefon Numarası", MessageBoxButton.OK, MessageBoxImage.Warning);
+                txtDemoPhone.Focus();
+                return;
             }
+
+            global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen güncel API tabanlı giriş ekranını kullanınız.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void txtUser_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -259,114 +253,11 @@ namespace alpsoftservistakip
 
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Lütfen tüm alanları doldurun.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen tüm alanları doldurun.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            string hashedInputPassword = HashSifre(password);
-
-            using (SqlConnection conn = new SqlConnection(connString))
-            {
-                try
-                {
-                    conn.Open();
-
-                    // IsLoggedIn kolonunu kontrol et ve yoksa ekle (Çok oturumlu girişi engellemek için)
-                    string addColSql = "IF NOT EXISTS(SELECT * FROM sys.columns WHERE Name = N'IsLoggedIn' AND Object_ID = Object_ID(N'Users')) " +
-                                       "BEGIN ALTER TABLE [Users] ADD IsLoggedIn BIT NOT NULL DEFAULT 0; END";
-                    using (SqlCommand cmdAdd = new SqlCommand(addColSql, conn))
-                    {
-                        cmdAdd.ExecuteNonQuery();
-                    }
-
-                    // Modül yetkisi için Company tablosunda HasStockModule kontrolü ve ekleme
-                    string addModuleColSql = "IF NOT EXISTS(SELECT * FROM sys.columns WHERE Name = N'HasStockModule' AND Object_ID = Object_ID(N'Companies')) " +
-                                             "BEGIN ALTER TABLE [Companies] ADD HasStockModule BIT NOT NULL DEFAULT 0; END";
-                    using (SqlCommand cmdModuleAdd = new SqlCommand(addModuleColSql, conn))
-                    {
-                        cmdModuleAdd.ExecuteNonQuery();
-                    }
-
-                    // Şirket ve Kullanıcı bilgilerini birleştirerek alıyoruz
-                    string sql = @"
-                        SELECT u.Id, u.CompanyId, u.FullName, u.Role, c.CompanyName, ISNULL(u.IsLoggedIn, 0) as IsLoggedIn, ISNULL(c.HasStockModule, 0) as HasStockModule
-                        FROM [Users] u 
-                        INNER JOIN Companies c ON u.CompanyId = c.Id 
-                        WHERE u.Email = @email AND u.PasswordHash = @pass AND u.IsActive = 1";
-
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@email", email.ToLower());
-                    cmd.Parameters.AddWithValue("@pass", hashedInputPassword);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            bool isLoggedIn = Convert.ToBoolean(reader["IsLoggedIn"]);
-
-                            if (isLoggedIn)
-                            {
-                                MessageBoxResult result = MessageBox.Show("Bu hesap şu anda başka bir cihazda veya oturumda açık!\n\nGüvenlik gereği diğer oturumu kapatarak buradaki girişi zorlamak ister misiniz?", 
-                                    "Oturum Zaten Açık", MessageBoxButton.YesNo, MessageBoxImage.Warning);
-
-                                if (result == MessageBoxResult.No)
-                                {
-                                    return; // Girişi engelle
-                                }
-                            }
-
-                            // 1. Hatırlama Seçeneği
-                            if (chkHatirla.IsChecked == true)
-                            {
-                                Properties.Settings.Default.HatirlananEposta = email;
-                                Properties.Settings.Default.Save();
-                            }
-                            else
-                            {
-                                Properties.Settings.Default.HatirlananEposta = "";
-                                Properties.Settings.Default.Save();
-                            }
-
-                            // 2. Class1 Deposunu Doldurma (KRİTİK NOKTA)
-                            // Her iki nesne ismine de aynı veriyi basıyoruz ki hata çıkmasın
-                            Class1.AktifKullanici.ID = Convert.ToInt32(reader["Id"]);
-                            Class1.AktifKullanici.SirketID = Convert.ToInt32(reader["CompanyId"]);
-                            Class1.AktifKullanici.SirketAdi = reader["CompanyName"].ToString();
-                            Class1.AktifKullanici.KullaniciAdi = reader["FullName"].ToString();
-                            Class1.AktifKullanici.IsAdmin = reader["Role"].ToString() == "Admin";
-                            Class1.AktifKullanici.HasStokTakibi = Convert.ToBoolean(reader["HasStockModule"]);
-
-                            // Eski değişkeni de destekle
-                            aktifKullaniciID = Class1.AktifKullanici.ID;
-
-                            MessageBox.Show($"Hoş geldiniz, {Class1.AktifKullanici.KullaniciAdi}!\nŞirket: {Class1.AktifKullanici.SirketAdi}",
-                                "Giriş Başarılı", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                        }
-                        else
-                        {
-                            MessageBox.Show("E-posta veya şifre hatalı!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
-                            return;
-                        }
-                    } // reader.Close() for next update query
-
-                    // Oturumu Açıldı Olarak İşaretle
-                    using (SqlCommand updCmd = new SqlCommand("UPDATE [Users] SET IsLoggedIn = 1 WHERE Id = @id", conn))
-                    {
-                        updCmd.Parameters.AddWithValue("@id", Class1.AktifKullanici.ID);
-                        updCmd.ExecuteNonQuery();
-                    }
-
-                    // 3. Geçiş Yap
-                    Window3 mainWin = new Window3();
-                    mainWin.Show();
-                    this.Hide(); // Window3 kapandığında Shutdown olması için Hide mantıklı
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Bağlantı Hatası: " + ex.Message, "Sistem Hatası", MessageBoxButton.OK, MessageBoxImage.Stop);
-                }
-            }
+            global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Lütfen güncel API tabanlı giriş ekranını kullanınız.", "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
        

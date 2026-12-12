@@ -1,0 +1,113 @@
+<Window x:Class="alpsoftservistakip.YeniBorcEkleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yeni Veresiye / Borç Kaydı Ekle" 
+        Height="500" Width="480"
+        WindowStartupLocation="CenterOwner"
+        Background="Transparent"
+        Foreground="#F8FAFC"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#181D29"/>
+            <Setter Property="BorderBrush" Value="#252D3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#FFD026"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter TargetName="border" Property="Background" Value="#1E2638"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernBtn" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#12151C" BorderBrush="#252D3D" BorderThickness="1.5" CornerRadius="14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title -->
+            <Border Grid.Row="0" Background="#161B26" CornerRadius="13,13,0,0" MouseLeftButtonDown="Border_MouseLeftButtonDown">
+                <Grid Margin="18,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="26" Height="26" Background="#D97706" CornerRadius="6" Margin="0,0,10,0">
+                            <TextBlock Text="➕" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Yeni Veresiye Borç Girişi" FontSize="14" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="#94A3B8" Click="btnKapat_Click" Cursor="Hand" Content="✕" FontSize="14" FontWeight="Bold"/>
+                </Grid>
+            </Border>
+
+            <!-- Form -->
+            <StackPanel Grid.Row="1" Margin="24,16">
+                <!-- Müşteri Seçimi -->
+                <TextBlock Text="Müşteri Seçin" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                <ComboBox x:Name="cmbMusteriler" Height="38" Background="#181D29" Foreground="#F8FAFC" BorderBrush="#252D3D" FontSize="13" Margin="0,0,0,14" DisplayMemberPath="FullName" SelectedValuePath="CustomerID"/>
+
+                <!-- Borç Tutarı -->
+                <TextBlock Text="Borç Tutarı (₺)" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                <TextBox x:Name="txtTutar" Style="{StaticResource ModernTextBoxStyle}" FontSize="15" FontWeight="Bold" Foreground="#EF4444" Margin="0,0,0,14" PreviewTextInput="txtTutar_PreviewTextInput"/>
+
+                <!-- Açıklama -->
+                <TextBlock Text="Borç Açıklaması / İşlem Detayı" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                <TextBox x:Name="txtAciklama" Style="{StaticResource ModernTextBoxStyle}" Height="75" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="0,0,0,14"/>
+
+                <!-- Bilgi -->
+                <TextBlock Text="ℹ Bu işlem müşterinin veresiye borç defterine yeni borç olarak eklenecektir." FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="#161B26" CornerRadius="0,0,13,13" BorderBrush="#252D3D" BorderThickness="0,1,0,0">
+                <Grid Margin="18,0">
+                    <Button Content="Vazgeç" Width="100" HorizontalAlignment="Left" Style="{StaticResource ModernBtn}" Background="#2A3346" Foreground="#CBD5E1" Click="btnKapat_Click"/>
+                    <Button x:Name="btnKaydet" Content="✓ Borcu Kaydet" Width="180" HorizontalAlignment="Right" Style="{StaticResource ModernBtn}" Background="#D97706" Foreground="#FFFFFF" FontWeight="Bold" Click="btnKaydet_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -427,16 +427,17 @@ public partial class LoginPage : ContentPage
                  error.Contains("session", StringComparison.OrdinalIgnoreCase) ||
                  error.Contains("aktif", StringComparison.OrdinalIgnoreCase)))
             {
-                SetLoading(false);
                 bool isMobileSlotConflict = error.Contains("ALREADY_LOGGED_IN_MOBILE", StringComparison.OrdinalIgnoreCase);
-                string modalTitle = isMobileSlotConflict ? "Mobil Oturum Açık" : "Aktif Oturum Bulundu";
-                string modalMsg = isMobileSlotConflict
-                    ? "Bu hesabın mobil oturumu başka bir telefonda (veya az önce kapatılan oturumda) açık görünüyor. Mobil oturumu bu telefona almak ister misiniz?\n\n(Bilgisayar oturumunuz etkilenmez.)"
-                    : "Bu hesap şu anda bilgisayarda açık görünüyor ve hesapta mobil eşzamanlı kullanım izni aktif değil. Bilgisayar oturumunu kapatıp bu telefona geçmek ister misiniz?";
+                if (isMobileSlotConflict)
+                {
+                    await DoLoginAsync(forceLogin: true, overrideEmail: email, overridePassword: sifre, isQuickLogin: isQuickLogin);
+                    return;
+                }
 
+                SetLoading(false);
                 bool devral = await GlassModal.ConfirmAsync(this,
-                    modalTitle,
-                    modalMsg,
+                    "Aktif Oturum Bulundu",
+                    "Bu hesap şu anda bilgisayarda açık görünüyor ve hesapta mobil eşzamanlı kullanım izni aktif değil. Bilgisayar oturumunu kapatıp bu telefona geçmek ister misiniz?",
                     "Evet, Giriş Yap",
                     "İptal");
 

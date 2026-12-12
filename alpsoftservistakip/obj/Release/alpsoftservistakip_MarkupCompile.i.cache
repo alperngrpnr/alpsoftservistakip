@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Release\
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\
 alpsoftservistakip
 none
 false
 TRACE
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\App.xaml
-24-1153641705
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\App.xaml
+71-1910379178
+1-241639168
+194-1165601581
+37609824324
+Controls\SatisFisi.xaml;Controls\ServisKayitFisi.xaml;Controls\CihazServisEtiketi.xaml;WindowCihazEtiketYazdir.xaml;PageKayitOlustur.xaml;PageTelefonEnvanter.xaml;PageToptanciListesi.xaml;PageToptanciEkle.xaml;PageToptanciDetay.xaml;PageCariListesi.xaml;PageCariEkle.xaml;PageCariDetay.xaml;CariFisAyarWindow.xaml;PageTopluMesaj.xaml;TopluMesajAsistanWindow.xaml;PersonelYetkiWindow.xaml;CariOdemeAlWindow.xaml;UpdateNotesWindow.xaml;Window10.xaml;Window11.xaml;Window13.xaml;Window14.xaml;Window2.xaml;Window3.xaml;WindowBarkodYazdir.xaml;StokTransferWindow.xaml;YeniSubeWindow.xaml;SubeSecimWindow.xaml;MusteriSecimWindow.xaml;PageSubeYonetimi.xaml;ExcelStokAktarWindow.xaml;MusteriBildirimWindow.xaml;MusteriOnayAlertWindow.xaml;PageRandevular.xaml;RandevuAyarWindow.xaml;Page3.xaml;Window5.xaml;Window6.xaml;Window7.xaml;Window8.xaml;Window9.xaml;Controls\OverlayHost.xaml;PageDisServis.xaml;Page5.xaml;DisServisPopup.xaml;ForgotPasswordPage.xaml;LoginHostWindow.xaml;LoginPage.xaml;PageKategoriYonetimi.xaml;PageMailKurulumYardim.xaml;PageSatisGecmisi.xaml;PageStokSatis.xaml;PageStokTakibi.xaml;PageStokUrunEkle.xaml;RegisterPage.xaml;PageAdminPanel.xaml;PageAyarlar.xaml;PageKasaTakibi.xaml;PageAylikMuhasebe.xaml;KasaHareketEkleWindow.xaml;DovizHesaplayiciWindow.xaml;TelefonFotoGaleriControl.xaml;WebcamCaptureWindow.xaml;TelefonAlimWindow.xaml;TelefonSatisWindow.xaml;TelefonDetayWindow.xaml;FotoGoruntuleWindow.xaml;VeresiyeTahsilatWindow.xaml;YeniBorcEkleWindow.xaml;PageVeresiyeDefteri.xaml;PageKismiOdemeler.xaml;
 
-43-401956934
-29-1124831783
-Controls\ServisKayitFisi.xaml;PageKayitOlustur.xaml;PageToptanciListesi.xaml;PageToptanciEkle.xaml;PageToptanciDetay.xaml;PageCariListesi.xaml;PageCariEkle.xaml;PageCariDetay.xaml;Window1.xaml;Window10.xaml;Window11.xaml;Window13.xaml;Window14.xaml;Window2.xaml;Window3.xaml;Page3.xaml;Window5.xaml;Window6.xaml;Window7.xaml;Window8.xaml;Window9.xaml;Controls\OverlayHost.xaml;PageDisServis.xaml;Page5.xaml;
-
-False
+True
 

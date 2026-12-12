@@ -21,10 +21,20 @@ namespace alpsoftservistakip_Phone_.Models
         public static bool HasStokTakibi { get; set; }
         public static string CompanyPhone { get; set; } = string.Empty;
         public static string CompanyAddress { get; set; } = string.Empty;
+        public static string Permissions { get; set; } = string.Empty;
         public static int ActiveBranchId { get; set; }
         public static string ActiveBranchName { get; set; } = "Tüm Şubeler";
 
         public static bool IsLoggedIn => !string.IsNullOrWhiteSpace(Token);
+        public static bool IsAdmin => string.Equals(Role, "Admin", StringComparison.OrdinalIgnoreCase);
+
+        public static bool HasPermission(string permissionCode)
+        {
+            if (IsAdmin) return true;
+            if (string.IsNullOrWhiteSpace(Permissions) || string.IsNullOrWhiteSpace(permissionCode)) return false;
+            return Permissions.Split(new[] { ',', ';', '|' }, StringSplitOptions.RemoveEmptyEntries)
+                .Any(p => string.Equals(p.Trim(), permissionCode.Trim(), StringComparison.OrdinalIgnoreCase));
+        }
 
         /// <summary>
         /// LoginResponse'dan session doldurup token'ı SecureStorage'a kaydeder.
@@ -41,6 +51,7 @@ namespace alpsoftservistakip_Phone_.Models
             HasStokTakibi = response.HasStokTakibi;
             CompanyPhone = response.CompanyPhone;
             CompanyAddress = response.CompanyAddress;
+            Permissions = response.Permissions ?? string.Empty;
 
             try { await SecureStorage.Default.SetAsync(TOKEN_KEY, response.Token); }
             catch { Preferences.Default.Set(TOKEN_KEY, response.Token ?? ""); }
@@ -53,6 +64,7 @@ namespace alpsoftservistakip_Phone_.Models
             Preferences.Default.Set("alpsoft_hasstok", HasStokTakibi);
             Preferences.Default.Set("alpsoft_phone", CompanyPhone ?? "");
             Preferences.Default.Set("alpsoft_address", CompanyAddress ?? "");
+            Preferences.Default.Set("alpsoft_permissions", Permissions ?? "");
         }
 
         /// <summary>
@@ -78,6 +90,7 @@ namespace alpsoftservistakip_Phone_.Models
                     HasStokTakibi = Preferences.Default.Get("alpsoft_hasstok", false);
                     CompanyPhone = Preferences.Default.Get("alpsoft_phone", "");
                     CompanyAddress = Preferences.Default.Get("alpsoft_address", "");
+                    Permissions = Preferences.Default.Get("alpsoft_permissions", "");
                     TryHydrateFromJwt(saved);
                     return true;
                 }
@@ -132,6 +145,7 @@ namespace alpsoftservistakip_Phone_.Models
             HasStokTakibi = false;
             CompanyPhone = string.Empty;
             CompanyAddress = string.Empty;
+            Permissions = string.Empty;
             ActiveBranchId = 0;
             ActiveBranchName = "Tüm Şubeler";
 
@@ -143,6 +157,7 @@ namespace alpsoftservistakip_Phone_.Models
             Preferences.Default.Remove("alpsoft_companyid");
             Preferences.Default.Remove("alpsoft_companyname");
             Preferences.Default.Remove("alpsoft_email");
+            Preferences.Default.Remove("alpsoft_permissions");
         }
 
         /// <summary>

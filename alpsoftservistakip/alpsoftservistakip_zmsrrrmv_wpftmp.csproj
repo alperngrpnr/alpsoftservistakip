@@ -1,0 +1,416 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\squirrel.windows.2.0.1\build\squirrel.windows.props" Condition="Exists('..\packages\squirrel.windows.2.0.1\build\squirrel.windows.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7EC5F187-0FB3-443E-828C-03EF93EFB5F6}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>alpsoftservistakip</RootNamespace>
+    <AssemblyName>alpsoftservistakip</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>C:\Users\alper\Desktop\alpsoft setup dosyaları\</PublishUrl>
+    <Install>false</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>http://91.247.168.204/dowloads/AlpSoft-Setup.zip/</InstallUrl>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <ApplicationRevision>7</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Alpsoftlogo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>
+    </ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>
+    </ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controls\SatisFisi.xaml.cs">
+      <DependentUpon>SatisFisi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ServisKayitFisi.xaml.cs">
+      <DependentUpon>ServisKayitFisi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converters\JObjectPropertyConverter.cs" />
+    <Compile Include="Models\Class1.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="Models\ServisKayitFisiData.cs" />
+    <Compile Include="Models\DisServisKayitDto.cs" />
+    <Compile Include="Models\DisServisTasimaDto.cs" />
+    <Compile Include="Helper\ApiConfig.cs" />
+    <Compile Include="PageKayitOlustur.xaml.cs">
+      <DependentUpon>PageKayitOlustur.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageToptanciListesi.xaml.cs">
+      <DependentUpon>PageToptanciListesi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageToptanciEkle.xaml.cs">
+      <DependentUpon>PageToptanciEkle.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageToptanciDetay.xaml.cs">
+      <DependentUpon>PageToptanciDetay.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageCariListesi.xaml.cs">
+      <DependentUpon>PageCariListesi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageCariEkle.xaml.cs">
+      <DependentUpon>PageCariEkle.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageCariDetay.xaml.cs">
+      <DependentUpon>PageCariDetay.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Services\WpfPrintService.cs" />
+    <Compile Include="Window10.xaml.cs">
+      <DependentUpon>Window10.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window11.xaml.cs">
+      <DependentUpon>Window11.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window13.xaml.cs">
+      <DependentUpon>Window13.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window14.xaml.cs">
+      <DependentUpon>Window14.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window2.xaml.cs">
+      <DependentUpon>Window2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window3.xaml.cs">
+      <DependentUpon>Window3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window5.xaml.cs">
+      <DependentUpon>Window5.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Page3.xaml.cs">
+      <DependentUpon>Page3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window6.xaml.cs">
+      <DependentUpon>Window6.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window7.xaml.cs">
+      <DependentUpon>Window7.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window8.xaml.cs">
+      <DependentUpon>Window8.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Window9.xaml.cs">
+      <DependentUpon>Window9.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\NamespacePlaceholder.cs" />
+    <Compile Include="Services\NavigationService.cs" />
+    <Compile Include="Controls\OverlayHost.xaml.cs">
+      <DependentUpon>OverlayHost.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModels\BaseViewModel.cs" />
+    <Compile Include="ViewModels\RelayCommand.cs" />
+    <Compile Include="ViewModels\Window5ViewModel.cs" />
+    <Compile Include="ViewModels\Page3ViewModel.cs" />
+    <Compile Include="ViewModels\PageKayitOlusturViewModel.cs" />
+    <Compile Include="ViewModels\PageDisServisViewModel.cs" />
+    <Compile Include="ViewModels\Window7ViewModel.cs" />
+    <Compile Include="PageDisServis.xaml.cs">
+      <DependentUpon>PageDisServis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Page5.xaml.cs">
+      <DependentUpon>Page5.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DisServisPopup.xaml.cs">
+      <DependentUpon>DisServisPopup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ForgotPasswordPage.xaml.cs">
+      <DependentUpon>ForgotPasswordPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginHostWindow.xaml.cs">
+      <DependentUpon>LoginHostWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoginPage.xaml.cs">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageKategoriYonetimi.xaml.cs">
+      <DependentUpon>PageKategoriYonetimi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageMailKurulumYardim.xaml.cs">
+      <DependentUpon>PageMailKurulumYardim.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageSatisGecmisi.xaml.cs">
+      <DependentUpon>PageSatisGecmisi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageStokSatis.xaml.cs">
+      <DependentUpon>PageStokSatis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageStokTakibi.xaml.cs">
+      <DependentUpon>PageStokTakibi.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageStokUrunEkle.xaml.cs">
+      <DependentUpon>PageStokUrunEkle.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="RegisterPage.xaml.cs">
+      <DependentUpon>RegisterPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageAdminPanel.xaml.cs">
+      <DependentUpon>PageAdminPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PageAyarlar.xaml.cs">
+      <DependentUpon>PageAyarlar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AppClientFactory.cs" />
+    <Compile Include="CustomMessageBox.cs" />
+    <Compile Include="Helpers\SessionHelper.cs" />
+    <Compile Include="Helpers\ToptanciHelper.cs" />
+    <Compile Include="Helpers\BarcodeGenerator.cs" />
+    <Compile Include="Models\TanexTemplates.cs" />
+    <Compile Include="WindowBarkodYazdir.xaml.cs">
+      <DependentUpon>WindowBarkodYazdir.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CariFisAyarWindow.xaml.cs">
+      <DependentUpon>CariFisAyarWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AppSession.cs" />
+    <Compile Include="Models\BasitEkleDto.cs" />
+    <Compile Include="Models\CariComboDto.cs" />
+    <Compile Include="Models\CariDetayDto.cs" />
+    <Compile Include="Models\CariEkleDto.cs" />
+    <Compile Include="Models\CariHareketDto.cs" />
+    <Compile Include="Models\CariHareketEkleDto.cs" />
+    <Compile Include="Models\CariListesiDto.cs" />
+    <Compile Include="Models\CreateKayitliCihazDto.cs" />
+    <Compile Include="Models\DemoLoginDto.cs" />
+    <Compile Include="Models\EmailDto.cs" />
+    <Compile Include="Models\FiltreVerileriDto.cs" />
+    <Compile Include="Models\IsciEkleDto.cs" />
+    <Compile Include="Models\IscilerDto.cs" />
+    <Compile Include="Models\KategoriDto.cs" />
+    <Compile Include="Models\KategoriEkleDto.cs" />
+    <Compile Include="Models\KayitliCihazDto.cs" />
+    <Compile Include="Models\KayitliCihazModel.cs" />
+    <Compile Include="Models\KullaniciEkleDto.cs" />
+    <Compile Include="Models\KullaniciListeDto.cs" />
+    <Compile Include="Models\KullaniciModelDto.cs" />
+    <Compile Include="Models\LoginRequest.cs" />
+    <Compile Include="Models\LoginResponse.cs" />
+    <Compile Include="Models\MarkaDto.cs" />
+    <Compile Include="Models\MarkaEkleDto.cs" />
+    <Compile Include="Models\ModelDto.cs" />
+    <Compile Include="Models\ModelEkleDto.cs" />
+    <Compile Include="Models\RegisterDto.cs" />
+    <Compile Include="Models\ResetPassword.cs" />
+    <Compile Include="Models\ResetPasswordDto.cs" />
+    <Compile Include="Models\ResetPasswordRequest.cs" />
+    <Compile Include="Models\SatisKalemDto.cs" />
+    <Compile Include="Models\SatisListeDto.cs" />
+    <Compile Include="Models\SatisListeFiltreDto.cs" />
+    <Compile Include="Models\SatisTamamlaDto.cs" />
+    <Compile Include="Models\SatisTamamlaSonucDto.cs" />
+    <Compile Include="Models\SonrakiUrunKoduDto.cs" />
+    <Compile Include="Models\SonSatisDto.cs" />
+    <Compile Include="Models\StokAktivasyon.cs" />
+    <Compile Include="Models\StokAktivasyonDto.cs" />
+    <Compile Include="Models\StokFiltreDto.cs" />
+    <Compile Include="Models\StokListeDto.cs" />
+    <Compile Include="Models\StokUrunDetayDto.cs" />
+    <Compile Include="Models\StokUrunKaydetDto.cs" />
+    <Compile Include="Models\StokUrunListeDto.cs" />
+    <Compile Include="Models\StokUrunSecDto.cs" />
+    <Compile Include="Models\ToptanciDetayDto.cs" />
+    <Compile Include="Models\ToptanciKaydetDto.cs" />
+    <Compile Include="Models\ToptanciListeDto.cs" />
+    <Compile Include="Models\ToptanciParcaAlimDto.cs" />
+    <Compile Include="Models\UrunDto.cs" />
+    <Compile Include="Models\WorkerCreateDto.cs" />
+    <Compile Include="Models\WorkerDto.cs" />
+    <Compile Include="ViewModels\Page5ViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="alpsoftservistakip_TemporaryKey.pfx" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 ve x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 </ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Bu proje bu bilgisayarda olmayan NuGet paketlerine başvuru yapıyor. Bunları indirmek için NuGet Paket Geri Yükleme'yi kullanın. Daha fazla bilgi için, bkz. http://go.microsoft.com/fwlink/?LinkID=322105. Eksik dosya: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\squirrel.windows.2.0.1\build\squirrel.windows.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\squirrel.windows.2.0.1\build\squirrel.windows.props'))" />
+  </Target>
+  <ItemGroup>
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\DeltaCompressionDotNet.1.1.0\lib\net20\DeltaCompressionDotNet.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\DeltaCompressionDotNet.1.1.0\lib\net20\DeltaCompressionDotNet.MsDelta.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\DeltaCompressionDotNet.1.1.0\lib\net20\DeltaCompressionDotNet.PatchApi.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\Microsoft.CSharp.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\Mono.Cecil.0.11.2\lib\net40\Mono.Cecil.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\Mono.Cecil.0.11.2\lib\net40\Mono.Cecil.Mdb.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\Mono.Cecil.0.11.2\lib\net40\Mono.Cecil.Pdb.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\Mono.Cecil.0.11.2\lib\net40\Mono.Cecil.Rocks.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\squirrel.windows.2.0.1\lib\Net45\NuGet.Squirrel.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\PresentationCore.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\PresentationFramework.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\ReachFramework.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\SharpCompress.0.17.1\lib\net45\SharpCompress.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\squirrel.windows.2.0.1\lib\Net45\Squirrel.dll" />
+    <ReferencePath Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\packages\System.Configuration.ConfigurationManager.10.0.2\lib\net462\System.Configuration.ConfigurationManager.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Configuration.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Core.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Data.DataSetExtensions.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Data.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Deployment.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Net.Http.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Printing.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Windows.Forms.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xaml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xml.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Xml.Linq.dll" />
+    <ReferencePath Include="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\WindowsBase.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Controls\SatisFisi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Controls\ServisKayitFisi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageKayitOlustur.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageToptanciListesi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageToptanciEkle.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageToptanciDetay.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageCariListesi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageCariEkle.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageCariDetay.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\CariFisAyarWindow.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window10.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window11.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window13.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window14.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window2.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window3.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\WindowBarkodYazdir.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Page3.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window5.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window6.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window7.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window8.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Window9.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Controls\OverlayHost.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageDisServis.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\Page5.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\DisServisPopup.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\ForgotPasswordPage.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\LoginHostWindow.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\LoginPage.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageKategoriYonetimi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageMailKurulumYardim.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageSatisGecmisi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageStokSatis.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageStokTakibi.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageStokUrunEkle.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\RegisterPage.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageAdminPanel.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\PageAyarlar.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\App.g.cs" />
+    <Compile Include="C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Release\GeneratedInternalTypeHelper.g.cs" />
+  </ItemGroup>
+</Project>

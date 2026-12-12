@@ -1,18 +1,39 @@
 using System;
-using System.IO;
-using System.Net.Http;
-using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Net;
+using Velopack;
 
 namespace alpsoftservistakip
 {
     public partial class Window11 : Window
     {
-        private const string CURRENT_VERSION = "1.0.5";
-        private const string VERSION_URL = "https://github.com/alperngrpnr/alpsoftupdates/releases/latest/download/version.txt";
-        private const string SETUP_URL = "https://github.com/alperngrpnr/alpsoftupdates/releases/latest/download/AlpsoftSetup.exe";
+        private const string UPDATE_URL = "https://alpsoftservistakip.com/updates";
+
+        private static string CURRENT_VERSION
+        {
+            get
+            {
+                try
+                {
+                    bool isStoreApp = AppDomain.CurrentDomain.BaseDirectory.IndexOf("WindowsApps", StringComparison.OrdinalIgnoreCase) >= 0;
+                    if (!isStoreApp)
+                    {
+                        var mgr = new UpdateManager(UPDATE_URL);
+                        if (mgr.IsInstalled && mgr.CurrentVersion != null)
+                            return mgr.CurrentVersion.ToString();
+                    }
+                }
+                catch { }
+
+                var ver = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+                if (ver != null)
+                {
+                    return $"{ver.Major}.{ver.Minor}.{ver.Build}";
+                }
+                return "1.3.5";
+            }
+        }
 
         private double _currentProgress = 0;
 
@@ -31,6 +52,7 @@ namespace alpsoftservistakip
         {
             _currentProgress = Math.Max(0, Math.Min(100, value));
             StatusLabel.Text = message;
+            if (PercentText != null) PercentText.Text = $"%{(int)Math.Round(_currentProgress)}";
             UpdateVisualBar(_currentProgress);
         }
 
@@ -43,8 +65,40 @@ namespace alpsoftservistakip
 
         public async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
-            await Task.Delay(100);
+            try
+            {
+                if (VersionText != null)
+                {
+                    VersionText.Text = CURRENT_VERSION;
+                }
+            }
+            catch { }
+
+            try
+            {
+                ServicePointManager.SecurityProtocol =
+                    SecurityProtocolType.Tls12 |
+                    (SecurityProtocolType)3072 |
+                    (SecurityProtocolType)12288 |
+                    SecurityProtocolType.Tls11 |
+                    SecurityProtocolType.Tls;
+            }
+            catch { }
+
+            await Task.Delay(50);
+            // TLS bağlantı havuzunu önceden ısıt (Giriş ve API ekranları anında açılsın)
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    using (var warm = Services.ApiClientFactory.Create())
+                    {
+                        warm.Timeout = TimeSpan.FromSeconds(5);
+                        await warm.GetAsync($"{UPDATE_URL}/version.txt");
+                    }
+                }
+                catch { }
+            });
             await CheckForUpdates();
         }
 
@@ -55,78 +109,62 @@ namespace alpsoftservistakip
                 await Dispatcher.InvokeAsync(() =>
                     SetProgress(10, "Güncellemeler kontrol ediliyor..."));
 
-                using (HttpClient client = new HttpClient())
+                bool isStoreApp = AppDomain.CurrentDomain.BaseDirectory.IndexOf("WindowsApps", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isStoreApp)
                 {
-                    client.DefaultRequestHeaders.Add("User-Agent", "AlpsoftUpdater");
+                    await Dispatcher.InvokeAsync(() => SetProgress(30, "Sistem başlatılıyor..."));
+                    await ContinueStartup();
+                    return;
+                }
 
-                    // GitHub'ın eski sürümü(önbelleği) göndermesini engellemek için linkin sonuna rastgele bir değer ekliyoruz
-                    string cacheBusterUrl = $"{VERSION_URL}?t={DateTime.Now.Ticks}";
+                var mgr = new UpdateManager(UPDATE_URL);
+                if (!mgr.IsInstalled)
+                {
+                    await Dispatcher.InvokeAsync(() => SetProgress(30, "Sistem başlatılıyor..."));
+                    await ContinueStartup();
+                    return;
+                }
 
-                    string latestVersion = (await client.GetStringAsync(cacheBusterUrl)).Trim();
+                var newVersion = await mgr.CheckForUpdatesAsync();
+                await Dispatcher.InvokeAsync(() => SetProgress(25, "Sürüm kontrol edildi..."));
 
-                    await Dispatcher.InvokeAsync(() => SetProgress(20, "Sürüm kontrol edildi..."));
-
-                    if (Version.TryParse(latestVersion, out Version parsedLatestVersion) && 
-                        parsedLatestVersion > new Version(CURRENT_VERSION))
+                if (newVersion != null)
+                {
+                    await mgr.DownloadUpdatesAsync(newVersion, progress =>
                     {
-                        await DownloadAndInstallUpdate(latestVersion);
-                        return;
-                    }
+                        Dispatcher.Invoke(() =>
+                            SetProgress(progress, $"Yeni sürüm indiriliyor (v{newVersion.TargetFullRelease.Version}): %{progress}"));
+                    });
+
+                    await Dispatcher.InvokeAsync(() =>
+                        SetProgress(100, "Güncelleme uygulanıyor, yeniden başlatılıyor..."));
+
+                    await Task.Delay(300);
+                    mgr.ApplyUpdatesAndRestart(newVersion);
+                    return;
                 }
             }
             catch (Exception ex)
             {
-                // Sorunun ne olduğunu görebilmemiz için log yerine ekranda gösterin
-                MessageBox.Show("Güncelleme denetlenirken hata oluştu:\n" + ex.Message, "Güncelleme Hatası", MessageBoxButton.OK, MessageBoxImage.Warning);
+                System.Diagnostics.Debug.WriteLine("Velopack güncelleme kontrolü hatası: " + ex.Message);
             }
 
             await ContinueStartup();
         }
 
-        private async Task DownloadAndInstallUpdate(string version)
+        private bool _isTransitioningToLogin = false;
+
+        protected override void OnClosed(EventArgs e)
         {
-            string tempFile = Path.Combine(Path.GetTempPath(), "AlpsoftSetup.exe");
-            if (File.Exists(tempFile)) File.Delete(tempFile);
-
-            using (WebClient webClient = new WebClient())
+            base.OnClosed(e);
+            if (!_isTransitioningToLogin)
             {
-                webClient.Headers.Add("User-Agent", "AlpsoftUpdater");
-
-                webClient.DownloadProgressChanged += (s, e) =>
+                Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    Dispatcher.Invoke(() =>
-                        SetProgress(e.ProgressPercentage,
-                            $"Yeni sürüm indiriliyor: %{e.ProgressPercentage}"));
-                };
-
-                await webClient.DownloadFileTaskAsync(new Uri(SETUP_URL), tempFile);
+                    try { Application.Current?.Shutdown(); } catch { }
+                    System.Environment.Exit(0);
+                }));
             }
-
-            await Dispatcher.InvokeAsync(() =>
-                SetProgress(100, "Kurulum tamamlandı, yeniden başlatılıyor..."));
-
-            await Task.Delay(500);
-
-            // Mevcut uygulamanın çalıştırılabilir dosyasının yolu
-            string appPath = Process.GetCurrentProcess().MainModule.FileName;
-
-            // Kurulum sessizce yapılsın, bitince uygulama otomatik başlasın
-            // /VERYSILENT: Hiç pencere göstermez
-            // /SUPPRESSMSGBOXES: Soru sormaz
-            // /NORESTART: Bilgisayarı yeniden başlatmaz
-            // CMD: 1 sn bekle (uygulama kapansın), kur, bitince uygulamayı başlat
-            string arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-";
-            string cmd = $"/C timeout /t 1 > nul & start \"\" \"{tempFile}\" {arguments} & timeout /t 5 > nul & start \"\" \"{appPath}\"";
-
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = cmd,
-                CreateNoWindow = true,
-                UseShellExecute = false
-            });
-
-            Environment.Exit(0);
         }
 
         private async Task ContinueStartup()
@@ -141,6 +179,7 @@ namespace alpsoftservistakip
                 await Task.Delay(20);
             }
 
+            _isTransitioningToLogin = true;
             new LoginHostWindow().Show();
             Close();
         }

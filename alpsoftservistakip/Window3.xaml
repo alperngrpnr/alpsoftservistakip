@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:alpsoftservistakip.Controls"
         mc:Ignorable="d"
-        Title="ALPSOFT | Servis Yönetim Platformu" 
+        Title="ALPSOFT ERP | Yönetim Platformu" Icon="/Alpsoftlogo.ico"
         WindowStyle="None"
         ResizeMode="CanResize" 
         WindowState="Maximized" 
@@ -72,13 +72,13 @@
 
         <!-- Main Button Style (Quick Access) -->
         <Style x:Key="MainButtonStyle" TargetType="Button">
-            <Setter Property="Width" Value="100"/>
-            <Setter Property="Height" Value="80"/>
-            <Setter Property="Background" Value="#121418"/>
+            <Setter Property="Width" Value="108"/>
+            <Setter Property="Height" Value="86"/>
+            <Setter Property="Background" Value="#161B26"/>
             <Setter Property="Foreground" Value="#F8FAFC"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#2A2E35"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
             <Setter Property="RenderTransform">
@@ -89,22 +89,26 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderBrush}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="12">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="14">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#21252D"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#1E2638"/>
                                 <Setter Property="Foreground" Value="#FFD026"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FFD026"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
+                                    </Setter.Value>
+                                </Setter>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter Property="RenderTransform">
                                     <Setter.Value>
-                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                        <ScaleTransform ScaleX="0.96" ScaleY="0.96"/>
                                     </Setter.Value>
                                 </Setter>
-                                <Setter TargetName="Bd" Property="Background" Value="#0F1114"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#0F1218"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -129,48 +133,80 @@
         <Border Grid.Row="0" Background="#121418" MouseDown="Window_MouseDown">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Top Left Logo Area -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
-                    <Border Background="#FFD026" Width="24" Height="24" CornerRadius="6" Margin="0,0,10,0">
-                        <TextBlock Text="A" Foreground="#121418" FontWeight="Black" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Width="26" Height="26" CornerRadius="6" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Border.Background>
+                            <ImageBrush ImageSource="/Alpsoftlogo.png" Stretch="UniformToFill"/>
+                        </Border.Background>
                     </Border>
-                    <TextBlock Text="ALPSOFT" Foreground="#FFFFFF" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
-                    <TextBlock Text=" SERVİS YÖNETİM PLATFORMU" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="5,2,0,0"/>
+                    <TextBlock Text="ALPSOFT" Foreground="#FFFFFF" FontWeight="Black" FontSize="14" VerticalAlignment="Center" FontFamily="Segoe UI"/>
+                    <TextBlock Text=" ERP" Foreground="#FFD026" FontSize="12.5" FontWeight="Black" VerticalAlignment="Center" FontFamily="Segoe UI"/>
                 </StackPanel>
 
                 <!-- Top Center Currency Ticker & Branch Selection -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <!-- Şube Göstergesi & Değiştirme Butonu (Üstte Belirgin) -->
-                    <Button x:Name="btnHeaderSube" Click="btnHeaderSube_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Margin="0,0,10,0" ToolTip="Aktif Çalışma Şubesi (Değiştirmek için tıklayın)">
-                        <Border Background="#161F30" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="14" Padding="12,5">
+                    <Button x:Name="btnHeaderSube" Click="btnHeaderSube_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,0" ToolTip="Aktif Çalışma Şubesi (Değiştirmek için tıklayın)">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Border Background="#1D4ED8" CornerRadius="14" Padding="12,5">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Border Width="20" Height="20" Background="#1E293B" CornerRadius="10" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Border Width="20" Height="20" Background="#1E3A8A" CornerRadius="10" Margin="0,0,8,0" VerticalAlignment="Center">
                                     <TextBlock Text="🏢" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
-                                <TextBlock Text="ŞUBE: " Foreground="#94A3B8" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="txtHeaderSubeAdi" Text="Tüm Şubeler (Merkez)" Foreground="#38BDF8" FontSize="11" FontWeight="Black" VerticalAlignment="Center" Margin="2,0,6,0"/>
-                                <TextBlock Text="▾" Foreground="#94A3B8" FontSize="10" VerticalAlignment="Center"/>
+                                <TextBlock Text="ŞUBE: " Foreground="#DBEAFE" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="txtHeaderSubeAdi" Text="Tüm Şubeler (Merkez)" Foreground="#FFFFFF" FontSize="11" FontWeight="Black" VerticalAlignment="Center" Margin="2,0,6,0"/>
+                                <TextBlock Text="▾" Foreground="#DBEAFE" FontSize="10" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
                     </Button>
 
                     <!-- Yolda Olan Transfer Bildirimi -->
-                    <Button x:Name="btnHeaderYoldaTransfer" Click="btnHeaderYoldaTransfer_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Margin="0,0,10,0" Visibility="Collapsed" ToolTip="Yolda olan ürün transferleri var! Teslim almak için tıklayınız">
-                        <Border Background="#2E1C0A" BorderBrush="#F59E0B" BorderThickness="1.5" CornerRadius="14" Padding="10,5">
+                    <Button x:Name="btnHeaderYoldaTransfer" Click="btnHeaderYoldaTransfer_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,0" Visibility="Collapsed" ToolTip="Yolda olan ürün transferleri var! Teslim almak için tıklayınız">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Border Background="#D97706" CornerRadius="14" Padding="10,5">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="🚚" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="txtHeaderYoldaTransferSayisi" Text="1 Transfer Yolda" Foreground="#FBBF24" FontSize="10.5" FontWeight="Black" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="txtHeaderYoldaTransferSayisi" Text="1 Transfer Yolda" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Black" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
                     </Button>
 
-                    <Button x:Name="btnHeaderDoviz" Click="btnDovizHesaplayici_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" ToolTip="TCMB Döviz Kurları ve Hızlı Çevirici">
-                        <Border Background="#161C28" BorderBrush="#2A354A" BorderThickness="1" CornerRadius="12" Padding="12,4">
+                    <!-- Vadesi Geçmiş / Yaklaşan Borç Bildirim Rozeti -->
+                    <Button x:Name="btnHeaderVeresiyeUyari" Click="btnHeaderVeresiyeUyari_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,0" Visibility="Collapsed" ToolTip="Vadesi geçmiş açık veresiye borçları! Veresiye Defterini açmak için tıklayınız">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Border x:Name="bdHeaderVeresiyeUyari" Background="#DC2626" CornerRadius="14" Padding="10,5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="⚠️" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="txtHeaderVeresiyeUyariSayisi" Text="1 Vadesi Geçmiş Borç" Foreground="#FFFFFF" FontSize="10.5" FontWeight="Black" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Button>
+
+                    <Button x:Name="btnHeaderDoviz" Click="btnDovizHesaplayici_Click" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0" ToolTip="TCMB Döviz Kurları ve Hızlı Çevirici">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Border Background="#1E2638" CornerRadius="12" Padding="12,4">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="&#xE1D0;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#FFD026" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="txtHeaderDovizKur" Text="USD: $ --,-- ₺" Foreground="#CBD5E1" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/>
@@ -181,6 +217,16 @@
 
                 <!-- Top Right Controls -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <!-- Dil Seçici (TR / EN / DE / SQ / PL) -->
+                    <Border Background="#1A1F29" BorderBrush="#252B38" BorderThickness="1" CornerRadius="14" Padding="3" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="btnWinLangTr" Content="TR" Tag="tr" Click="BtnWinLang_Click" Padding="7,3" FontSize="11" FontWeight="Bold" BorderThickness="0" Background="Transparent" Foreground="#94A3B8" Cursor="Hand"/>
+                            <Button x:Name="btnWinLangEn" Content="EN" Tag="en" Click="BtnWinLang_Click" Padding="7,3" FontSize="11" FontWeight="Bold" BorderThickness="0" Background="Transparent" Foreground="#94A3B8" Cursor="Hand"/>
+                            <Button x:Name="btnWinLangDe" Content="DE" Tag="de" Click="BtnWinLang_Click" Padding="7,3" FontSize="11" FontWeight="Bold" BorderThickness="0" Background="Transparent" Foreground="#94A3B8" Cursor="Hand"/>
+                            <Button x:Name="btnWinLangSq" Content="SQ" Tag="sq" Click="BtnWinLang_Click" Padding="7,3" FontSize="11" FontWeight="Bold" BorderThickness="0" Background="Transparent" Foreground="#94A3B8" Cursor="Hand"/>
+                            <Button x:Name="btnWinLangPl" Content="PL" Tag="pl" Click="BtnWinLang_Click" Padding="7,3" FontSize="11" FontWeight="Bold" BorderThickness="0" Background="Transparent" Foreground="#94A3B8" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
                     <!-- User Chip & Quick Logout Button -->
                     <Border Background="#1A1F29" BorderBrush="#252B38" BorderThickness="1" CornerRadius="15" Padding="10,3,4,3" Margin="0,0,12,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -190,13 +236,12 @@
                             <Button x:Name="btnHeaderCikis" Click="btnCikisYap_Click" Cursor="Hand" ToolTip="Oturumu Kapat (Çıkış Yap)" Width="24" Height="24">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border x:Name="hbd" Background="#28161B" CornerRadius="12" BorderBrush="#EF4444" BorderThickness="0.8">
-                                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#F87171" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border x:Name="hbd" Background="#DC2626" CornerRadius="12">
+                                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="hbd" Property="Background" Value="#EF4444"/>
-                                                <Setter TargetName="hbd" Property="BorderBrush" Value="#DC2626"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -276,66 +321,78 @@
                     <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel Margin="0,10,0,10">
                             <!-- KATEGORİ 1: SERVİS YÖNETİMİ -->
-                            <TextBlock Text="SERVİS YÖNETİMİ" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,6,0,4"/>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="kayitlar_Click">
+                            <TextBlock x:Name="headerServisYonetimi" Text="SERVİS YÖNETİMİ" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,6,0,4"/>
+                            <Button x:Name="btnNavKayitlar" Style="{StaticResource SidebarButtonStyle}" Click="kayitlar_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE14C;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Kayıtlar" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="kayitolustur_Click">
+                            <Button x:Name="btnNavKayitOlustur" Style="{StaticResource SidebarButtonStyle}" Click="kayitolustur_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Kayıt Oluştur" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="disserviskayitlari_Click">
+                            <Button x:Name="btnNavDisServis" Style="{StaticResource SidebarButtonStyle}" Click="disserviskayitlari_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72D;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Dış Servisler" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnRandevular_Click">
+                            <Button x:Name="btnNavRandevular" Style="{StaticResource SidebarButtonStyle}" Click="btnRandevular_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Randevular" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
+                            <Button x:Name="btnNavTopluMesaj" Style="{StaticResource SidebarButtonStyle}" Click="btnTopluMesaj_Click" ToolTip="Kayıtlı Müşterilere Toplu SMS Kampanya &amp; Duyuru Gönder">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#38BDF8"/>
+                                    <TextBlock Text="Toplu SMS &amp; Duyuru" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
 
-                            <Border Height="1" Background="#191F2B" Margin="14,8,14,4"/>
+                            <Border x:Name="sepStok" Height="1" Background="#191F2B" Margin="14,8,14,4"/>
 
                             <!-- KATEGORİ 2: STOK & SATIŞ -->
-                            <TextBlock Text="STOK &amp; TOPTANCI" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnStokTakibi_Click">
+                            <TextBlock x:Name="headerStokToptanci" Text="STOK &amp; TOPTANCI" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
+                            <Button x:Name="btnNavStokTakibi" Style="{StaticResource SidebarButtonStyle}" Click="btnStokTakibi_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE8B1;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Stok Takibi" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnTelefonEnvanteri_Click">
+                            <Button x:Name="btnHizliSatisSidebar" Style="{StaticResource SidebarButtonStyle}" Click="btnHizliSatisSidebar_Click" ToolTip="Carisi Olmayan Perakende Müşterisine Hızlı Satış">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
+                                    <TextBlock Text="Hızlı Satış" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="btnNavTelefonEnvanteri" Style="{StaticResource SidebarButtonStyle}" Click="btnTelefonEnvanteri_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Telefon Envanteri" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnSatisGecmisi_Click">
+                            <Button x:Name="btnNavSatisGecmisi" Style="{StaticResource SidebarButtonStyle}" Click="btnSatisGecmisi_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Satış Geçmişi" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnToptanciYonetimi_Click">
+                            <Button x:Name="btnNavToptanciYonetimi" Style="{StaticResource SidebarButtonStyle}" Click="btnToptanciYonetimi_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE81E;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Toptancı Yönetimi" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
-                            <Border Height="1" Background="#191F2B" Margin="14,8,14,4"/>
+                            <Border x:Name="sepKasa" Height="1" Background="#191F2B" Margin="14,8,14,4"/>
 
                             <!-- KATEGORİ 3: KASA & MUHASEBE -->
-                            <TextBlock Text="KASA &amp; FİNANS" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnKasaTakibi_Click">
+                            <TextBlock x:Name="headerKasaFinans" Text="KASA &amp; FİNANS" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
+                            <Button x:Name="btnNavKasaTakibi" Style="{StaticResource SidebarButtonStyle}" Click="btnKasaTakibi_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Günlük Kasa" VerticalAlignment="Center"/>
@@ -347,7 +404,7 @@
                                     <TextBlock Text="Aylık Muhasebe" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="caritakip_Click">
+                            <Button x:Name="btnNavCariTakip" Style="{StaticResource SidebarButtonStyle}" Click="caritakip_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Cari Takip" VerticalAlignment="Center"/>
@@ -359,17 +416,23 @@
                                     <TextBlock Text="Veresiye Defteri" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnDovizHesaplayici_Click">
+                            <Button x:Name="btnKismiOdemeler" Style="{StaticResource SidebarButtonStyle}" Click="btnKismiOdemeler_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE823;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
+                                    <TextBlock Text="Kısmi Ödemeler" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="btnNavDoviz" Style="{StaticResource SidebarButtonStyle}" Click="btnDovizHesaplayici_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE1D0;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Döviz Hesaplayıcı" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
 
-                            <Border Height="1" Background="#191F2B" Margin="14,8,14,4"/>
+                            <Border x:Name="sepSistem" Height="1" Background="#191F2B" Margin="14,8,14,4"/>
 
                             <!-- KATEGORİ 4: SİSTEM & YÖNETİM -->
-                            <TextBlock Text="SİSTEM &amp; YÖNETİM" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
+                            <TextBlock x:Name="headerSistemYonetim" Text="SİSTEM &amp; YÖNETİM" Foreground="#64748B" FontSize="10" FontWeight="Bold" Margin="18,4,0,4"/>
                             <Button x:Name="btnSubeYonetimi" Style="{StaticResource SidebarButtonStyle}" Click="btnSubeYonetimi_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
@@ -382,7 +445,7 @@
                                     <TextBlock Text="Personel Yönetimi" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource SidebarButtonStyle}" Click="btnAyarlar_Click">
+                            <Button x:Name="btnNavAyarlar" Style="{StaticResource SidebarButtonStyle}" Click="btnAyarlar_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#FFD026"/>
                                     <TextBlock Text="Kişisel Ayarlar" VerticalAlignment="Center"/>
@@ -417,16 +480,15 @@
                             <Button x:Name="btnSidebarCikis" Click="btnCikisYap_Click" Cursor="Hand" Height="34">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border x:Name="b" Background="#2A181D" BorderBrush="#501A24" BorderThickness="1" CornerRadius="8">
+                                        <Border x:Name="b" Background="#DC2626" CornerRadius="8">
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F87171" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Çıkış Yap" Foreground="#FCA5A5" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#FFFFFF" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Çıkış Yap" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="b" Property="Background" Value="#DC2626"/>
-                                                <Setter TargetName="b" Property="BorderBrush" Value="#EF4444"/>
+                                                <Setter TargetName="b" Property="Background" Value="#EF4444"/>
                                             </Trigger>
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter TargetName="b" Property="Background" Value="#B91C1C"/>
@@ -436,64 +498,60 @@
                                 </Button.Template>
                             </Button>
                             
-                            <TextBlock Text="v1.0.6 Stable" Foreground="#475569" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="txtSidebarVersion" Text="v1.3.5 Stable" Foreground="#475569" FontSize="10" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                         </StackPanel>
                     </Border>
                 </Grid>
             </Border>
 
             <!-- Center View -->
-            <Grid Grid.Column="1">
+            <Grid Grid.Column="1" Background="#0C0D0E">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Border Background="#FFD026" Width="80" Height="80" CornerRadius="20" HorizontalAlignment="Center" Margin="0,0,0,20">
-                        <TextBlock Text="A" Foreground="#121418" FontWeight="Black" FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    
                     <TextBlock Text="ALPSOFT" Foreground="#FFFFFF" FontSize="32" FontWeight="Black" HorizontalAlignment="Center" FontFamily="Segoe UI"/>
-                    <TextBlock Text="Servis Yönetim Platformu" Foreground="#FFD026" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,40"/>
+                    <TextBlock Text="SERVİS &amp; KURUMSAL ERP YÖNETİM PLATFORMU" Foreground="#FFD026" FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,28"/>
                     
-                    <Border Background="#121418" CornerRadius="12" BorderBrush="#2A2E35" BorderThickness="1" Width="420" Padding="15" Margin="0,0,0,30">
+                    <Border Background="#161C26" CornerRadius="12" BorderBrush="#252F42" BorderThickness="1" Width="500" Padding="14,10" Margin="0,0,0,26">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <TextBlock Text="&#xE11A;" FontFamily="Segoe MDL2 Assets" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <TextBlock Text="Sol menüden bir işlem seçin" Foreground="#CBD5E1" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock Text="&#xE10F;" FontFamily="Segoe MDL2 Assets" Foreground="#38BDF8" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14"/>
+                            <TextBlock Text="Hızlı işlem yapmak için aşağıdaki modülleri veya sol menüyü kullanabilirsiniz" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button Style="{StaticResource MainButtonStyle}" Click="kayitlar_Click" Margin="0,0,15,0">
+                        <Button x:Name="btnQuickKayitlar" Style="{StaticResource MainButtonStyle}" Click="kayitlar_Click" Margin="0,0,14,0" ToolTip="Teknik Servis ve Cihaz Kayıtları">
                             <StackPanel>
-                                <TextBlock Text="&#xE14C;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Kayıtlar" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE14C;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#FFD026"/>
+                                <TextBlock Text="Kayıtlar" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource MainButtonStyle}" Click="caritakip_Click" Margin="0,0,15,0">
+                        <Button x:Name="btnQuickCariTakip" Style="{StaticResource MainButtonStyle}" Click="caritakip_Click" Margin="0,0,14,0" ToolTip="Müşteri &amp; Bayi Cari Hesapları">
                             <StackPanel>
-                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Cari Takip" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#38BDF8"/>
+                                <TextBlock Text="Cari Takip" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource MainButtonStyle}" Click="btnStokTakibi_Click" Margin="0,0,15,0">
+                        <Button x:Name="btnQuickStokTakibi" Style="{StaticResource MainButtonStyle}" Click="btnStokTakibi_Click" Margin="0,0,14,0" ToolTip="Yedek Parça ve Ürün Stokları">
                             <StackPanel>
-                                <TextBlock Text="&#xE8B1;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Stok Takibi" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE8B1;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#A855F7"/>
+                                <TextBlock Text="Stok Takibi" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource MainButtonStyle}" Click="btnSatisGecmisi_Click" Margin="0,0,15,0">
+                        <Button x:Name="btnQuickSatisGecmisi" Style="{StaticResource MainButtonStyle}" Click="btnSatisGecmisi_Click" Margin="0,0,14,0" ToolTip="Yapılan Satışlar ve Fişler">
                             <StackPanel>
-                                <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Satışlar" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#10B981"/>
+                                <TextBlock Text="Satışlar" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource MainButtonStyle}" Click="disserviskayitlari_Click" Margin="0,0,15,0">
+                        <Button x:Name="btnQuickDisServis" Style="{StaticResource MainButtonStyle}" Click="disserviskayitlari_Click" Margin="0,0,14,0" ToolTip="Dış Servise Gönderilen Cihazlar">
                             <StackPanel>
-                                <TextBlock Text="&#xE72D;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Dış Servisler" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE72D;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#F59E0B"/>
+                                <TextBlock Text="Dış Servisler" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource MainButtonStyle}" Click="btnRandevular_Click">
+                        <Button x:Name="btnQuickRandevular" Style="{StaticResource MainButtonStyle}" Click="btnRandevular_Click" ToolTip="Randevu ve Takvim Takibi">
                             <StackPanel>
-                                <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                                <TextBlock Text="Randevular" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="22" HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#EC4899"/>
+                                <TextBlock Text="Randevular" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -544,6 +602,17 @@
                 </StackPanel>
             </Border>
         </Grid>
-        
+
+        <!-- GLOBAL YÜKLENİYOR OVERLAY -->
+        <Grid x:Name="pnlGlobalLoading" Grid.RowSpan="2" Visibility="Collapsed" Background="#99070A12" Panel.ZIndex="999">
+            <Border Background="#151C2C" BorderBrush="#FFD026" BorderThickness="1.5" CornerRadius="14" Padding="28,20" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="300">
+                <StackPanel>
+                    <TextBlock x:Name="txtGlobalLoadingTitle" Text="⏳ Veriler yükleniyor..." Foreground="#FFD026" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <ProgressBar IsIndeterminate="True" Height="5" Foreground="#FFD026" Background="#252D3D" BorderThickness="0"/>
+                    <TextBlock x:Name="txtGlobalLoadingSub" Text="Lütfen bekleyiniz..." Foreground="#94A3B8" FontSize="11.5" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
     </Grid>
 </Window>

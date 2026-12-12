@@ -1,5 +1,4 @@
-using System.Diagnostics;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -28,11 +27,11 @@ namespace alpsoftservistakip
             try
             {
                 Clipboard.SetText(e.Uri.AbsoluteUri);
-                MessageBox.Show("Link kopyalandı:\n" + e.Uri.AbsoluteUri, "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Link kopyalandı:\n" + e.Uri.AbsoluteUri, "Bilgi", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch
             {
-                MessageBox.Show("Link kopyalanamadı.");
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Link kopyalanamadı.");
             }
             e.Handled = true;
         }

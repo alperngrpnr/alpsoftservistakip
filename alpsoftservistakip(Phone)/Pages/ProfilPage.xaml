@@ -33,7 +33,7 @@
             <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="8" ColumnSpacing="8">
                 <Button Grid.Row="0" Grid.Column="0" Text="Şube Yönetimi" Style="{StaticResource BtnSecondary}" Clicked="BtnSubeYonetimi_Clicked" />
                 <Button Grid.Row="0" Grid.Column="1" Text="Toplu Mesaj" Style="{StaticResource BtnSecondary}" Clicked="BtnTopluMesaj_Clicked" />
-                <Button Grid.Row="1" Grid.Column="0" Text="Personel Yönetimi" Style="{StaticResource BtnSecondary}" Clicked="BtnPersonel_Clicked" />
+                <Button x:Name="btnPersonel" Grid.Row="1" Grid.Column="0" Text="Personel Yönetimi" Style="{StaticResource BtnSecondary}" Clicked="BtnPersonel_Clicked" />
                 <Button Grid.Row="1" Grid.Column="1" Text="Gün Sonu Özeti" Style="{StaticResource BtnSuccess}" Clicked="BtnGunSonu_Clicked" />
                 <Button Grid.Row="2" Grid.ColumnSpan="2" Text="Firma &amp; SMS Ayarları" Style="{StaticResource BtnSecondary}" Clicked="BtnAyarlar_Clicked" />
             </Grid>

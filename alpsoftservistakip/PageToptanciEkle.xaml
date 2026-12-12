@@ -5,132 +5,426 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:alpsoftservistakip"
       mc:Ignorable="d" 
-      d:DesignHeight="700" d:DesignWidth="1000"
+      d:DesignHeight="780" d:DesignWidth="1100"
       Background="#0D1017"
-      Title="PageToptanciEkle">
+      Title="Toptancı Tanımlama">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="PrimaryColor" Color="#3B82F6"/>
-        <SolidColorBrush x:Key="SecondaryDark" Color="#F8FAFC"/>
-        <SolidColorBrush x:Key="SuccessColor" Color="#10B981"/>
+        <!-- Renk Paleti -->
+        <SolidColorBrush x:Key="BgPage" Color="#0D1017"/>
+        <SolidColorBrush x:Key="BgCard" Color="#151923"/>
+        <SolidColorBrush x:Key="BgInput" Color="#181D29"/>
+        <SolidColorBrush x:Key="BgInputFocused" Color="#1C2333"/>
+        <SolidColorBrush x:Key="BorderNormal" Color="#252D3D"/>
+        <SolidColorBrush x:Key="BorderHover" Color="#3E4A62"/>
+        <SolidColorBrush x:Key="BorderFocus" Color="#FFD026"/>
+        <SolidColorBrush x:Key="AccentGold" Color="#FFD026"/>
+        <SolidColorBrush x:Key="AccentGoldHover" Color="#FFE0B310"/>
+        <SolidColorBrush x:Key="AccentGreen" Color="#10B981"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#64748B"/>
+        <SolidColorBrush x:Key="TextWatermark" Color="#4B5563"/>
 
-        <!-- Stil: Başlık Yazıları -->
-        <Style TargetType="TextBlock" x:Key="FormLabelStyle">
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#94A3B8"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Margin" Value="0,0,0,6"/>
+        <!-- Stil: Form Bölüm Başlığı -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FFD026"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
         </Style>
 
-        <!-- Stil: TextBox -->
-        <Style TargetType="TextBox" x:Key="FormInputStyle">
-            <Setter Property="Height" Value="45"/>
-            <Setter Property="Padding" Value="15,0"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="#181D29"/>
+        <!-- Stil: Form Alanı Etiketi -->
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <!-- Stil: Modern Input Kutusu Container (Border) -->
+        <Style x:Key="InputContainerStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderNormal}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="#252D3D"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
-            <Setter Property="CaretBrush" Value="#3B82F6"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Height" Value="46"/>
             <Setter Property="Margin" Value="0,0,0,20"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
-                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
             <Style.Triggers>
-                <Trigger Property="IsFocused" Value="True">
-                    <Setter Property="BorderBrush" Value="#3B82F6"/>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource BorderHover}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource BorderFocus}"/>
+                    <Setter Property="Background" Value="{StaticResource BgInputFocused}"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
-        <!-- Stil: Kaydet Butonu -->
-        <Style x:Key="SaveButton" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
-            <Setter Property="Foreground" Value="White"/>
+        <!-- Stil: Modern Çok Satırlı Input Container -->
+        <Style x:Key="TextAreaContainerStyle" TargetType="Border" BasedOn="{StaticResource InputContainerStyle}">
+            <Setter Property="Height" Value="110"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+
+        <!-- Stil: Birincil Kaydet Butonu -->
+        <Style x:Key="ModernPrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentGold}"/>
+            <Setter Property="Foreground" Value="#0D1017"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Height" Value="55"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="24,0"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource AccentGoldHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="bd" Property="Background" Value="#CCA00A"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#059669"/>
-                </Trigger>
-            </Style.Triggers>
+        </Style>
+
+        <!-- Stil: İkincil Vazgeç Butonu -->
+        <Style x:Key="ModernSecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#1E2433"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2D3748"/>
+                                <Setter Property="Foreground" Value="#F8FAFC"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Page.Resources>
 
-    <Grid Margin="40">
+    <Grid Background="{StaticResource BgPage}">
         <Grid.RowDefinitions>
+            <!-- 0: Üst Başlık ve Geri / Vazgeç Barı -->
             <RowDefinition Height="Auto"/>
+            <!-- 1: İçerik Kartı (Kaydırılabilir) -->
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Üst Başlık ve Geri Dön -->
-        <Grid Grid.Row="0" Margin="0,0,0,30">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock Text="📦" FontSize="32" Margin="0,0,12,0" VerticalAlignment="Center"/>
-                <TextBlock x:Name="txtUstBaslik" Text="YENİ TOPTANCI EKLE" FontSize="28" FontWeight="ExtraBold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
-            </StackPanel>
-
-            <Button HorizontalAlignment="Right" Content="✕ VAZGEÇ" Width="140" Height="42" Click="btnIptal_Click"
-                    Background="#1E293B" Foreground="#EF4444" BorderBrush="#EF4444" BorderThickness="1" FontWeight="Bold" FontSize="13" Cursor="Hand">
-                <Button.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="10"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
-        </Grid>
-
-        <!-- Form Alanı -->
-        <Border Grid.Row="1" Background="#151923" CornerRadius="16" Padding="50" MaxWidth="900" HorizontalAlignment="Center" BorderBrush="#252D3D" BorderThickness="1">
+        <!-- ════════════════════════════════════════════════════════════════════
+             0. ÜST BAŞLIK VE GERİ BAR
+             ════════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Background="#121620" BorderBrush="#1C2333" BorderThickness="0,0,0,1" Padding="28,18">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="60"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                <!-- Sol: Geri Butonu + İkon + Başlık -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Geri Butonu -->
+                    <Button Click="btnIptal_Click" Cursor="Hand" Width="40" Height="40" Margin="0,0,16,0" ToolTip="Geri Dön">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="btnBorder" Background="#FFD026" BorderThickness="0" CornerRadius="10">
+                                    <TextBlock Text="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="btnBorder" Property="Background" Value="#EAB308"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+                    <!-- İkon Rozeti -->
+                    <Border Width="42" Height="42" CornerRadius="10" Background="#262112" BorderBrush="#FFD026" BorderThickness="1.2" Margin="0,0,14,0" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE748;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#FFD026" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
 
-                <!-- Sol Sütun -->
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="Toptancı Adı / Firma Ünvanı *" Style="{StaticResource FormLabelStyle}"/>
-                    <TextBox x:Name="txtFirmaAdi" Style="{StaticResource FormInputStyle}" Height="50" FontSize="15" Margin="0,0,0,25"/>
-
-                    <TextBlock Text="Telefon Numarası" Style="{StaticResource FormLabelStyle}"/>
-                    <TextBox x:Name="txtTelefon" Style="{StaticResource FormInputStyle}" Height="50" FontSize="15" MaxLength="15" Margin="0,0,0,25"/>
+                    <!-- Başlık & Alt Başlık -->
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="txtUstBaslik" Text="YENİ TOPTANCI EKLE" FontSize="21" FontWeight="Black" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock x:Name="txtUstAltBaslik" Text="Toptancı firmayı kaydederek parça alımlarını ve cari bakiyeyi takip edin" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                    </StackPanel>
                 </StackPanel>
 
-                <!-- Sağ Sütun -->
-                <StackPanel Grid.Column="2">
-                    <TextBlock Text="IBAN Bilgisi" Style="{StaticResource FormLabelStyle}"/>
-                    <TextBox x:Name="txtIBAN" Style="{StaticResource FormInputStyle}" Height="50" FontSize="15" MaxLength="34" Margin="0,0,0,25"/>
-
-                    <TextBlock Text="Açıklama / Notlar" Style="{StaticResource FormLabelStyle}"/>
-                    <TextBox x:Name="txtAciklama" Style="{StaticResource FormInputStyle}" Height="95" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="15,10" Margin="0,0,0,25"/>
-
-                    <Button x:Name="btnKaydet" Content="💾 KAYDET" Style="{StaticResource SaveButton}" Margin="0,15,0,0" Click="btnKaydet_Click" Height="55" FontSize="16"/>
-                </StackPanel>
+                <!-- Sağ: Vazgeç Butonu -->
+                <Button HorizontalAlignment="Right" Click="btnIptal_Click" Cursor="Hand" Height="38" Padding="16,0"
+                        Background="#1E222D" Foreground="#FFFFFF" BorderThickness="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#FFFFFF" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Vazgeç" FontSize="12" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#EF4444"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
             </Grid>
         </Border>
+
+        <!-- ════════════════════════════════════════════════════════════════════
+             1. FORM KARTI VE ALANLAR
+             ════════════════════════════════════════════════════════════════════ -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,24">
+            <Border Background="{StaticResource BgCard}" CornerRadius="16" Padding="32,28" 
+                    MaxWidth="980" HorizontalAlignment="Center" 
+                    BorderBrush="{StaticResource BorderNormal}" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <!-- Form Sütunları -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Ayrım Çizgisi -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Eylem Butonları -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- İki Kolonlu Form Alanı -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <!-- Sol Kolon: Temel Bilgiler -->
+                            <ColumnDefinition Width="*"/>
+                            <!-- Kolon Arası Boşluk -->
+                            <ColumnDefinition Width="40"/>
+                            <!-- Sağ Kolon: Notlar & İpuçları -->
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ─────────────────────────────── SOL SÜTUN ─────────────────────────────── -->
+                        <StackPanel Grid.Column="0">
+                            <!-- Bölüm Başlığı -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Border Width="3.5" Height="16" Background="#FFD026" CornerRadius="1.5" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="FİRMA VE İLETİŞİM BİLGİLERİ" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                            </StackPanel>
+
+                            <!-- Alan 1: Toptancı Adı / Firma Ünvanı -->
+                            <StackPanel Margin="0,0,0,6">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Toptancı / Firma Ünvanı" Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBlock Text=" *" Foreground="#FFD026" FontWeight="Bold" FontSize="14"/>
+                                </StackPanel>
+                                <Border Style="{StaticResource InputContainerStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!-- Alan İkonu -->
+                                        <TextBlock Grid.Column="0" Text="&#xE748;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <!-- Input Kutusu -->
+                                        <TextBox x:Name="txtFirmaAdi" Grid.Column="1" Background="Transparent" Foreground="{StaticResource TextPrimary}" 
+                                                 BorderThickness="0" Height="44" VerticalContentAlignment="Center" FontSize="14" 
+                                                 Padding="0,0,14,0" CaretBrush="#FFD026"/>
+                                        <!-- Filigran / Watermark -->
+                                        <TextBlock Grid.Column="1" Text="Örn: Alp Yedek Parça Ltd. Şti." Foreground="{StaticResource TextWatermark}" 
+                                                   FontSize="14" VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=txtFirmaAdi}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Alan 2: Telefon Numarası -->
+                            <StackPanel Margin="0,0,0,6">
+                                <TextBlock Text="Telefon Numarası" Style="{StaticResource FieldLabelStyle}"/>
+                                <Border Style="{StaticResource InputContainerStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!-- Alan İkonu -->
+                                        <TextBlock Grid.Column="0" Text="&#xE717;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <!-- Input Kutusu -->
+                                        <TextBox x:Name="txtTelefon" Grid.Column="1" Background="Transparent" Foreground="{StaticResource TextPrimary}" 
+                                                 BorderThickness="0" Height="44" VerticalContentAlignment="Center" FontSize="14" 
+                                                 MaxLength="16" Padding="0,0,14,0" CaretBrush="#FFD026"/>
+                                        <!-- Filigran / Watermark -->
+                                        <TextBlock Grid.Column="1" Text="Örn: 05xx xxx xx xx veya 0212 xxx xx xx" Foreground="{StaticResource TextWatermark}" 
+                                                   FontSize="14" VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=txtTelefon}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Alan 3: Banka IBAN -->
+                            <StackPanel Margin="0,0,0,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,7">
+                                    <TextBlock Text="Banka IBAN Numarası" FontSize="13" FontWeight="SemiBold" Foreground="#CBD5E1"/>
+                                    <TextBlock Text="(Ödemeler için)" FontSize="11" Foreground="#64748B" Margin="6,1,0,0"/>
+                                </StackPanel>
+                                <Border Style="{StaticResource InputContainerStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!-- Alan İkonu -->
+                                        <TextBlock Grid.Column="0" Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <!-- Input Kutusu -->
+                                        <TextBox x:Name="txtIBAN" Grid.Column="1" Background="Transparent" Foreground="{StaticResource TextPrimary}" 
+                                                 BorderThickness="0" Height="44" VerticalContentAlignment="Center" FontSize="13" 
+                                                 FontFamily="Consolas, Segoe UI" MaxLength="34" Padding="0,0,14,0" CaretBrush="#FFD026"/>
+                                        <!-- Filigran / Watermark -->
+                                        <TextBlock Grid.Column="1" Text="TR00 0000 0000 0000 0000 0000 00" Foreground="{StaticResource TextWatermark}" 
+                                                   FontSize="13" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=txtIBAN}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- ─────────────────────────────── SAĞ SÜTUN ─────────────────────────────── -->
+                        <StackPanel Grid.Column="2">
+                            <!-- Bölüm Başlığı -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Border Width="3.5" Height="16" Background="#FFD026" CornerRadius="1.5" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="AÇIKLAMA VE SİSTEM İPUÇLARI" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+                            </StackPanel>
+
+                            <!-- Alan 4: Açıklama / Notlar -->
+                            <StackPanel Margin="0,0,0,6">
+                                <TextBlock Text="Açıklama / Özel Notlar" Style="{StaticResource FieldLabelStyle}"/>
+                                <Border Style="{StaticResource TextAreaContainerStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="44"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <!-- İkon (Üstte hizalı) -->
+                                        <TextBlock Grid.Column="0" Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0"/>
+                                        <!-- Input Kutusu -->
+                                        <TextBox x:Name="txtAciklama" Grid.Column="1" Background="Transparent" Foreground="{StaticResource TextPrimary}" 
+                                                 BorderThickness="0" Height="106" VerticalContentAlignment="Top" FontSize="13" 
+                                                 TextWrapping="Wrap" AcceptsReturn="True" Padding="0,10,14,10" CaretBrush="#FFD026"/>
+                                        <!-- Filigran / Watermark -->
+                                        <TextBlock Grid.Column="1" Text="Yetkili kişi adı, çalışma koşulları, ödeme vadesi veya adres bilgileri..." 
+                                                   Foreground="{StaticResource TextWatermark}" FontSize="13" VerticalAlignment="Top" Margin="2,11,14,0" 
+                                                   TextWrapping="Wrap" IsHitTestVisible="False">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Text, ElementName=txtAciklama}" Value="">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Bilgilendirme / İpuçları Kartı -->
+                            <Border Background="#101520" BorderBrush="#1F293D" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="💡" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Toptancı &amp; Kasa Entegrasyonu" FontWeight="Bold" FontSize="12" Foreground="#FFD026" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="• Bu toptancıdan yapacağınız tüm parça alımları dolar ($) olarak kaydedilir ve TCMB kuru ile anlık TL'ye çevrilir." 
+                                               FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,5" LineHeight="16"/>
+                                    <TextBlock Text="• Toptancıya yapılan borç ödemeleri otomatik olarak Kasa Takip Sistemi'nde gider olarak düşülür." 
+                                               FontSize="11.5" Foreground="#94A3B8" TextWrapping="Wrap" LineHeight="16"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Ayrım Çizgisi -->
+                    <Border Grid.Row="1" Height="1" Background="#1E2638" Margin="0,20,0,22"/>
+
+                    <!-- Eylem Butonları -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Sol: Vazgeç / İptal -->
+                        <Button Grid.Column="0" Content="✕  Vazgeç" Click="btnIptal_Click" Style="{StaticResource ModernSecondaryButton}" Width="130"/>
+
+                        <!-- Sağ: Kaydet Butonu -->
+                        <Button Grid.Column="2" x:Name="btnKaydet" Content="💾  Toptancıyı Kaydet" Click="btnKaydet_Click" Style="{StaticResource ModernPrimaryButton}" MinWidth="220"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </ScrollViewer>
     </Grid>
 </Page>
+

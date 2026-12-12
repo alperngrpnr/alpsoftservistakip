@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -30,9 +30,13 @@ namespace alpsoftservistakip
                 if (toptanciId <= 0 || adet <= 0 || birimFiyati < 0)
                     return false;
 
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
+                    if (Class1.AktifSubeId > 0)
+                    {
+                        client.DefaultRequestHeaders.Add("X-Branch-Id", Class1.AktifSubeId.ToString());
+                    }
                     var payload = new
                     {
                         ToptanciID = toptanciId,
@@ -40,7 +44,8 @@ namespace alpsoftservistakip
                         ParcaAdi = parcaAdi,
                         Adet = adet,
                         BirimFiyati = birimFiyati,
-                        Aciklama = aciklama
+                        Aciklama = aciklama,
+                        BranchID = Class1.AktifSubeId > 0 ? Class1.AktifSubeId : (int?)null
                     };
                     var content = new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/json");
                     var response = await client.PostAsync($"{ApiConfig.Api}/Toptanci/parcaekle", content);
@@ -63,7 +68,7 @@ namespace alpsoftservistakip
         {
             try
             {
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     var response = await client.GetAsync($"{ApiConfig.Api}/Toptanci/{toptanciId}/borc");
@@ -92,7 +97,7 @@ namespace alpsoftservistakip
         {
             try
             {
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     var response = await client.GetAsync($"{ApiConfig.Api}/Toptanci/{toptanciId}/tutar");
@@ -121,7 +126,7 @@ namespace alpsoftservistakip
         {
             try
             {
-                using (var client = new HttpClient())
+                using (var client = global::alpsoftservistakip.Services.ApiClientFactory.Create())
                 {
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Class1.JwtToken);
                     var payload = new { OdenecekTutar = odenecekTutar };

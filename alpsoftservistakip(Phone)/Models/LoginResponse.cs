@@ -16,5 +16,6 @@ namespace alpsoftservistakip_Phone_.Models
         public string TaxOffice { get; set; } = string.Empty;
         public string TaxNumber { get; set; } = string.Empty;
         public string LogoUrl { get; set; } = string.Empty;
+        public string Permissions { get; set; } = string.Empty;
     }
 }

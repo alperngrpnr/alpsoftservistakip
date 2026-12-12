@@ -1,0 +1,110 @@
+<Window x:Class="alpsoftservistakip.WebcamCaptureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kameradan Fotoğraf Çek" Height="640" Width="820"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        FontFamily="Segoe UI">
+
+    <Border Background="#11141C" CornerRadius="14" BorderBrush="#252D3D" BorderThickness="1.5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="64"/>
+            </Grid.RowDefinitions>
+
+            <!-- Başlık -->
+            <Border Grid.Row="0" Background="#161B26" CornerRadius="14,14,0,0" Padding="18,0" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="📸" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="KAMERADAN FOTOĞRAF ÇEK (CİHAZ / FATURA / KİMLİK)" FontWeight="Bold" FontSize="14" Foreground="#FFD026" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Content="✕" Width="32" Height="32" HorizontalAlignment="Right" Background="Transparent" Foreground="#94A3B8" BorderThickness="0" FontSize="16" Cursor="Hand" Click="BtnIptal_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Canlı Kamera Görüntüsü + Kontroller -->
+            <Grid Grid.Row="1" Margin="18,14,18,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kamera:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbKameralar" Grid.Column="1" Height="34" Background="#181D29" Foreground="#F8FAFC" SelectionChanged="CmbKameralar_SelectionChanged"/>
+                    <TextBlock Grid.Column="3" Text="Etiket:" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cmbEtiket" Grid.Column="4" Height="34" IsEditable="True" Background="#181D29" Foreground="#F8FAFC" Text="Cihaz Fotoğrafı">
+                        <ComboBoxItem Content="Cihaz Ön Yüz"/>
+                        <ComboBoxItem Content="Cihaz Arka Yüz"/>
+                        <ComboBoxItem Content="Fatura / Fiş"/>
+                        <ComboBoxItem Content="Satıcı Kimlik / Belge"/>
+                        <ComboBoxItem Content="Kutu / Aksesuar"/>
+                        <ComboBoxItem Content="Diğer"/>
+                    </ComboBox>
+                </Grid>
+
+                <Border Grid.Row="1" Background="#070A0F" BorderBrush="#252D3D" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+                    <Grid>
+                        <Image x:Name="imgCanli" Stretch="Uniform"/>
+                        <TextBlock x:Name="lblKameraDurum" Text="Kamera başlatılıyor..." Foreground="#94A3B8" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="20"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Çekilen Kareler Şeridi -->
+            <Border Grid.Row="2" Background="#161B26" Margin="18,0,18,10" CornerRadius="8" Padding="10,8" BorderBrush="#252D3D" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="lblCekilenBaslik" Text="Çekilen Fotoğraflar (0) — Birden fazla çekim yapabilirsiniz:" FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="icCekilenler">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#0D1017" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Margin="0,0,8,0" Padding="4">
+                                        <StackPanel Width="78">
+                                            <Image Source="{Binding PreviewImage}" Width="74" Height="54" Stretch="UniformToFill"/>
+                                            <TextBlock Text="{Binding Etiket}" Foreground="#CBD5E1" FontSize="9.5" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Alt Butonlar -->
+            <Border Grid.Row="3" Background="#161B26" CornerRadius="0,0,14,14" Padding="18,0" BorderBrush="#252D3D" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Button x:Name="btnCek" HorizontalAlignment="Left" VerticalAlignment="Center" Height="40" Padding="18,0" Background="#FFD026" Foreground="#0D1017" FontWeight="Bold" FontSize="13" BorderThickness="0" Cursor="Hand" Click="BtnCek_Click">
+                        <TextBlock Text="📸 FOTOĞRAF ÇEK VE EKLE"/>
+                    </Button>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="İptal" Width="90" Height="38" Margin="0,0,10,0" Background="#1E2433" Foreground="#94A3B8" BorderThickness="0" Cursor="Hand" Click="BtnIptal_Click"/>
+                        <Button x:Name="btnTamam" Content="✓ Ekle ve Kapat" Height="38" Padding="18,0" Background="#10B981" Foreground="#FFFFFF" FontWeight="Bold" BorderThickness="0" Cursor="Hand" Click="BtnTamam_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

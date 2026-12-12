@@ -1,73 +1,190 @@
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\bin\Debug\alpsoftservistakip.exe.config
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\bin\Debug\alpsoftservistakip.exe
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\bin\Debug\alpsoftservistakip.pdb
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.csproj.AssemblyReference.cache
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window10.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window8.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\App.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window1.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window10.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window2.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window3.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window4.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window5.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window6.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window7.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window8.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window9.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\App.g.cs
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip_MarkupCompile.cache
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip_MarkupCompile.lref
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window1.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window2.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window3.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window4.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window5.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window6.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window7.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\Window9.baml
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.g.resources
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.Properties.Resources.resources
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.csproj.GenerateResource.cache
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.csproj.CoreCompileInputs.cache
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.exe
-C:\Users\alper\source\repos\AlpSoft Servis Takip\deneme\obj\Debug\alpsoftservistakip.pdb
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe.config
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe.manifest
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.application
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.pdb
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.AssemblyReference.cache
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.exe.config
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window10.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window8.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\App.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window1.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window10.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window2.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window3.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window4.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window5.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window6.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window7.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window8.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window9.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\App.g.cs
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip_MarkupCompile.cache
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip_MarkupCompile.lref
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window1.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window2.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window3.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window4.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window5.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window6.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window7.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window9.baml
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.g.resources
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.Properties.Resources.resources
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.GenerateResource.cache
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.CoreCompileInputs.cache
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.exe.manifest
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.application
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.exe
-C:\Users\alper\source\repos\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.AssemblyReference.cache
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.Properties.Resources.resources
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.GenerateResource.cache
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.csproj.CoreCompileInputs.cache
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe.config
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe.manifest
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.application
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.exe
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\alpsoftservistakip.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\DeltaCompressionDotNet.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\DeltaCompressionDotNet.MsDelta.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\DeltaCompressionDotNet.PatchApi.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Mdb.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Pdb.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Rocks.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Newtonsoft.Json.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\NuGet.Squirrel.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\SharpCompress.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Squirrel.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\System.Configuration.ConfigurationManager.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Mdb.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Pdb.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Mono.Cecil.Rocks.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\NuGet.Squirrel.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Squirrel.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\System.Configuration.ConfigurationManager.xml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Newtonsoft.Json.xml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\SatisFisi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\ServisKayitFisi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\CariFisAyarWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window10.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window11.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window13.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window14.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window2.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WindowBarkodYazdir.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Page3.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window8.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\OverlayHost.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\DisServisPopup.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\ForgotPasswordPage.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\LoginHostWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\LoginPage.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKategoriYonetimi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageMailKurulumYardim.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageSatisGecmisi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokSatis.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokTakibi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokUrunEkle.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\RegisterPage.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAdminPanel.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\App.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\SatisFisi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\ServisKayitFisi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKayitOlustur.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciListesi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciEkle.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciDetay.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariListesi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariEkle.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariDetay.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\CariFisAyarWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window10.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window11.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window13.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window14.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window2.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window3.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WindowBarkodYazdir.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Page3.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window5.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window6.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window7.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window8.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window9.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\OverlayHost.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageDisServis.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Page5.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\DisServisPopup.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\ForgotPasswordPage.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\LoginHostWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\LoginPage.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKategoriYonetimi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageMailKurulumYardim.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageSatisGecmisi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokSatis.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokTakibi.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageStokUrunEkle.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\RegisterPage.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAdminPanel.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\App.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\GeneratedInternalTypeHelper.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip_MarkupCompile.cache
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip_MarkupCompile.lref
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKayitOlustur.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciListesi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciEkle.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageToptanciDetay.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariListesi.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariEkle.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageCariDetay.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window3.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window5.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window6.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window7.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Window9.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageDisServis.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Page5.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.g.resources
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.exe.manifest
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.application
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsofts.4E511BF8.Up2Date
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.exe
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip.pdb
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAyarlar.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAyarlar.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\KasaHareketEkleWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\KasaHareketEkleWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKasaTakibi.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKasaTakibi.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\DovizHesaplayiciWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\DovizHesaplayiciWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageTelefonEnvanter.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonAlimWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonSatisWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonDetayWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\FotoGoruntuleWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageTelefonEnvanter.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonAlimWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonSatisWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonDetayWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\FotoGoruntuleWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\alpsoftservistakip_Content.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\StokTransferWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\StokTransferWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\YeniSubeWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\YeniSubeWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\SubeSecimWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageSubeYonetimi.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\SubeSecimWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageSubeYonetimi.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAylikMuhasebe.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageAylikMuhasebe.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\VeresiyeTahsilatWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\YeniBorcEkleWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageVeresiyeDefteri.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\VeresiyeTahsilatWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\YeniBorcEkleWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageVeresiyeDefteri.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\ExcelStokAktarWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\ExcelStokAktarWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriBildirimWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriBildirimWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WindowCihazEtiketYazdir.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\CihazServisEtiketi.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\Controls\CihazServisEtiketi.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WindowCihazEtiketYazdir.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriOnayAlertWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriOnayAlertWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageRandevular.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\RandevuAyarWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageRandevular.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\RandevuAyarWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TopluMesajAsistanWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TopluMesajAsistanWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageTopluMesaj.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageTopluMesaj.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\itextsharp.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\itextsharp.xml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriSecimWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\MusteriSecimWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PersonelYetkiWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PersonelYetkiWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\UpdateNotesWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\UpdateNotesWindow.g.cs
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\CariOdemeAlWindow.baml
+c:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\CariOdemeAlWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonFotoGaleriControl.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WebcamCaptureWindow.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKismiOdemeler.baml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\TelefonFotoGaleriControl.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\WebcamCaptureWindow.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\obj\Debug\PageKismiOdemeler.g.cs
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Microsoft.Win32.Registry.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Velopack.dll
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Microsoft.Win32.Registry.xml
+C:\Users\alper\source\repos\alperngrpnr\alpsoftservistakip\alpsoftservistakip\bin\Debug\Velopack.xml

@@ -31,7 +31,26 @@
                 <!-- Form Area -->
                 <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="20,10,20,20">
                     <StackPanel Width="600" HorizontalAlignment="Left">
-                        
+
+                        <!-- Uygulama Dili -->
+                        <TextBlock Text="Uygulama Dili" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,5,0,6"/>
+                        <Border Background="#0F1115" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Padding="4" Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="btnAyarLangTr" Grid.Column="0" Content="Türkçe (TR)" Tag="tr" Click="BtnAyarLang_Click" Height="34" FontWeight="Bold" FontSize="11.5" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="btnAyarLangEn" Grid.Column="1" Content="English (EN)" Tag="en" Click="BtnAyarLang_Click" Height="34" FontWeight="Bold" FontSize="11.5" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="btnAyarLangDe" Grid.Column="2" Content="Deutsch (DE)" Tag="de" Click="BtnAyarLang_Click" Height="34" FontWeight="Bold" FontSize="11.5" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="btnAyarLangSq" Grid.Column="3" Content="Shqip (SQ)" Tag="sq" Click="BtnAyarLang_Click" Height="34" FontWeight="Bold" FontSize="11.5" BorderThickness="0" Cursor="Hand"/>
+                                <Button x:Name="btnAyarLangPl" Grid.Column="4" Content="Polski (PL)" Tag="pl" Click="BtnAyarLang_Click" Height="34" FontWeight="Bold" FontSize="11.5" BorderThickness="0" Cursor="Hand"/>
+                            </Grid>
+                        </Border>
+
                         <!-- Firma Adı -->
                         <TextBlock Text="Firma Adı *" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,15,0,5"/>
                         <Border Background="#0F1115" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Height="42">
@@ -74,6 +93,13 @@
                             </StackPanel>
                         </Grid>
                         
+                        <!-- IBAN Numarası -->
+                        <TextBlock Text="🏦 Firma IBAN Numarası (Hesap Ekstresi &amp; Tahsilatlar İçin)" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                        <Border Background="#0F1115" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Height="42">
+                            <TextBox x:Name="txtIban" Background="Transparent" Foreground="#F8FAFC" BorderThickness="0" FontSize="14" Padding="10,0" VerticalContentAlignment="Center" ToolTip="Örn: TR00 0000 0000 0000 0000 0000 00 - Banka Adı"/>
+                        </Border>
+                        <TextBlock Text="Cari hesap ekstresi, PDF mutabakat fişi ve WhatsApp ödeme hatırlatmalarında otomatik olarak doldurulur." Foreground="#64748B" FontSize="11" Margin="0,3,0,0"/>
+
                         <!-- Logo URL (Optional) -->
                         <TextBlock Text="Logo Bağlantısı (URL)" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,15,0,5"/>
                         <Border Background="#0F1115" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Height="42">
@@ -145,6 +171,57 @@
                                     </StackPanel>
                                 </Button>
                             </Grid>
+                        </Border>
+
+                        <!-- WHATSAPP ŞİRKET BAĞLANTISI (ORTAK QR KÖPRÜ) -->
+                        <Border Margin="0,25,0,15" BorderBrush="#2A2E35" BorderThickness="0,1,0,0" Padding="0,15,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Border Width="28" Height="28" CornerRadius="7" Background="#162E20" BorderBrush="#22C55E" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#22C55E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="WhatsApp Şirket Bağlantısı (Ortak QR Köprü)" Foreground="#F8FAFC" FontSize="15" FontWeight="Bold"/>
+                                        <TextBlock Text="Şirket WhatsApp hattınızı bir kez QR kod ile bağlayın; diğer tüm PC ve telefonlarınız bu hat üzerinden mesaj ve PDF gönderebilsin" Foreground="#64748B" FontSize="11" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Background="#0F1115" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Padding="14">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <Border x:Name="bdrWaDurum" Background="#1E293B" CornerRadius="6" Padding="10,4" Margin="0,0,10,0">
+                                                <TextBlock x:Name="txtWaDurum" Text="Durum kontrol ediliyor..." Foreground="#94A3B8" FontSize="12" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <TextBlock x:Name="txtWaDetay" Text="" Foreground="#94A3B8" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <WrapPanel Margin="0,4,0,0">
+                                            <Button x:Name="btnWaQrBagla" Content="QR Kod Oluştur / Bağla" Click="BtnWaQrBagla_Click" Background="#16A34A" Foreground="White" BorderThickness="0" FocusVisualStyle="{x:Null}" Padding="14,8" Margin="0,0,8,8" FontWeight="SemiBold" Cursor="Hand"/>
+                                            <Button x:Name="btnWaDurumYenile" Content="Durumu Yenile" Click="BtnWaDurumYenile_Click" Background="#334155" Foreground="White" BorderThickness="0" FocusVisualStyle="{x:Null}" Padding="14,8" Margin="0,0,8,8" FontWeight="SemiBold" Cursor="Hand"/>
+                                            <Button x:Name="btnWaBaglantiyiKes" Content="Bağlantıyı Kes" Click="BtnWaBaglantiyiKes_Click" Background="#DC2626" Foreground="White" BorderThickness="0" FocusVisualStyle="{x:Null}" Padding="14,8" Margin="0,0,8,8" FontWeight="SemiBold" Cursor="Hand" Visibility="Collapsed"/>
+                                        </WrapPanel>
+
+                                        <StackPanel x:Name="pnlWaQr" Visibility="Collapsed" Margin="0,10,0,6">
+                                            <Border Background="White" CornerRadius="10" Padding="10" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                                <Image x:Name="imgWaQr" Width="210" Height="210" Stretch="Uniform"/>
+                                            </Border>
+                                            <TextBlock x:Name="txtWaQrBilgi" Text="Telefonunuzda WhatsApp → Ayarlar → Bağlı Cihazlar → Cihaz Bağla adımlarını izleyip yukarıdaki QR kodu okutun. Bağlandığında durum otomatik güncellenir." Foreground="#86EFAC" FontSize="12" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <Grid x:Name="pnlWaTest" Margin="0,10,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Background="#161920" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="8" Height="38">
+                                                <TextBox x:Name="txtWaTestTelefon" Background="Transparent" Foreground="#F8FAFC" BorderThickness="0" FontSize="13" Padding="10,0" VerticalContentAlignment="Center" ToolTip="Örn: 0532 000 00 00"/>
+                                            </Border>
+                                            <Button x:Name="btnWaTestGonder" Grid.Column="2" Content="WhatsApp Test Gönder" Click="BtnWaTestGonder_Click" Background="#2563EB" Foreground="White" BorderThickness="0" FocusVisualStyle="{x:Null}" Padding="14,0" Height="38" FontWeight="SemiBold" Cursor="Hand"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
                         </Border>
 
                         <!-- BİLDİRİM & SMS BÖLÜMÜ -->
