@@ -305,6 +305,13 @@ namespace alpsoftservistakip
 
         private void dgPopupUrunler_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if (dgPopupUrunler.SelectedItem is StokUrunListeDto urun)
+            {
+                SepeteUrunDtoEkle(urun.UrunID, urun.UrunAdi, urun.SatisFiyati);
+                PopupDetayliArama.Visibility = Visibility.Collapsed;
+                return;
+            }
+
             if (dgPopupUrunler.SelectedItem is DataRowView row)
             {
                 string barkod = row["Barkod"]?.ToString();
@@ -316,6 +323,27 @@ namespace alpsoftservistakip
                     PopupDetayliArama.Visibility = Visibility.Collapsed;
                 }
             }
+        }
+
+        private void SepeteUrunDtoEkle(int urunId, string urunAdi, decimal satisFiyati)
+        {
+            var mevcut = _sepet.FirstOrDefault(x => x.UrunID == urunId);
+            if (mevcut != null)
+            {
+                mevcut.Adet += 1;
+            }
+            else
+            {
+                _sepet.Add(new SepetKalemi
+                {
+                    UrunID = urunId,
+                    UrunAdi = urunAdi,
+                    BirimFiyat = satisFiyati,
+                    Adet = 1
+                });
+            }
+
+            SepetGuncelle();
         }
 
         private async void UrunuSepeteEkle(string barkod)
@@ -361,34 +389,7 @@ namespace alpsoftservistakip
                         .DeserializeObject
                         <StokUrunSecDto>(json);
 
-                    var mevcut =
-                        _sepet.FirstOrDefault(
-                            x => x.UrunID ==
-                            urun.UrunID);
-
-                    if (mevcut != null)
-                    {
-                        mevcut.Adet += 1;
-                    }
-                    else
-                    {
-                        _sepet.Add(
-                            new SepetKalemi
-                            {
-                                UrunID =
-                                    urun.UrunID,
-
-                                UrunAdi =
-                                    urun.UrunAdi,
-
-                                BirimFiyat =
-                                    urun.SatisFiyati,
-
-                                Adet = 1
-                            });
-                    }
-
-                    SepetGuncelle();
+                    SepeteUrunDtoEkle(urun.UrunID, urun.UrunAdi, urun.SatisFiyati);
                 }
             }
             catch (Exception ex)
@@ -595,6 +596,68 @@ namespace alpsoftservistakip
                         Newtonsoft.Json.JsonConvert
                         .DeserializeObject<SatisTamamlaSonucDto>(
                             sonucJson);
+
+                    if (musteriId.HasValue && musteriId.Value > 0)
+                    {
+                        try
+                        {
+                            DateTime? vadeTarihi = (odeme == "Veresiye" || odeme == "Kısmi Ödeme")
+                                ? (dpVeresiyeVade?.SelectedDate ?? DateTime.Today.AddDays(15))
+                                : (DateTime?)null;
+
+                            var borcHareket = new CariHareketEkleDto
+                            {
+                                CariID = musteriId.Value,
+                                IslemTipi = "Borc",
+                                Tutar = kasaTutarTl,
+                                OdemeTuru = odeme,
+                                Aciklama = $"Satış: {sonuc.FisNo} ({aciklama})",
+                                VadeTarihi = vadeTarihi
+                            };
+                            var borcContent = new StringContent(
+                                Newtonsoft.Json.JsonConvert.SerializeObject(borcHareket),
+                                System.Text.Encoding.UTF8,
+                                "application/json");
+                            await client.PostAsync(ApiConfig.Api + "/Cariler/hareket", borcContent);
+
+                            if (odeme == "Kısmi Ödeme" && pesinOdenenTl > 0)
+                            {
+                                var tahsilatHareket = new CariHareketEkleDto
+                                {
+                                    CariID = musteriId.Value,
+                                    IslemTipi = "Tahsilat",
+                                    Tutar = pesinOdenenTl,
+                                    OdemeTuru = pesinOdemeYontemi,
+                                    Aciklama = $"Peşinat ({sonuc.FisNo})"
+                                };
+                                var tahContent = new StringContent(
+                                    Newtonsoft.Json.JsonConvert.SerializeObject(tahsilatHareket),
+                                    System.Text.Encoding.UTF8,
+                                    "application/json");
+                                await client.PostAsync(ApiConfig.Api + "/Cariler/hareket", tahContent);
+                            }
+                            else if (odeme != "Veresiye" && odeme != "Kısmi Ödeme" && kasaTutarTl > 0)
+                            {
+                                var tahsilatHareket = new CariHareketEkleDto
+                                {
+                                    CariID = musteriId.Value,
+                                    IslemTipi = "Tahsilat",
+                                    Tutar = kasaTutarTl,
+                                    OdemeTuru = odeme,
+                                    Aciklama = $"Satış Tahsilatı ({sonuc.FisNo})"
+                                };
+                                var tahContent = new StringContent(
+                                    Newtonsoft.Json.JsonConvert.SerializeObject(tahsilatHareket),
+                                    System.Text.Encoding.UTF8,
+                                    "application/json");
+                                await client.PostAsync(ApiConfig.Api + "/Cariler/hareket", tahContent);
+                            }
+                        }
+                        catch (Exception cEx)
+                        {
+                            Console.WriteLine("Cari hareket ekleme hatasi: " + cEx.Message);
+                        }
+                    }
 
                     if (odeme == "Veresiye" || odeme == "Kısmi Ödeme")
                     {

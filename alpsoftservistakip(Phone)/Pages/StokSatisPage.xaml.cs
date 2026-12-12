@@ -136,10 +136,27 @@ public partial class StokSatisPage : ContentPage
         var odeme = await GlassModal.SheetAsync(this, "Ödeme Yöntemi", "İptal", null, "Nakit", "Kredi Kartı", "Havale / EFT", "Veresiye");
         if (string.IsNullOrWhiteSpace(odeme) || odeme == "İptal") return;
 
+        CariListeDto? seciliCari = null;
+        if (odeme == "Veresiye")
+        {
+            var (cOk, cariler, _) = await _apiService.GetAsync<List<CariListeDto>>("Cariler");
+            if (!cOk || cariler == null || cariler.Count == 0)
+            {
+                await GlassModal.AlertAsync(this, "Cari Bulunamadı", "Veresiye satış için önce bir cari müşteri eklemelisiniz.", "Tamam");
+                return;
+            }
+            var secenekler = cariler.Take(30).Select(c => $"{c.AdSoyadUnvan} ({c.Telefon})").ToArray();
+            var secilenAd = await GlassModal.SheetAsync(this, "Cari Seçin", "İptal", null, secenekler);
+            if (string.IsNullOrWhiteSpace(secilenAd) || secilenAd == "İptal") return;
+            int idx = Array.IndexOf(secenekler, secilenAd);
+            if (idx >= 0) seciliCari = cariler[idx];
+        }
+
         var dto = new SatisTamamlaDto
         {
+            MusteriId = seciliCari?.CariID,
             OdemeTuru = odeme,
-            Aciklama = "Mobil Hızlı Satış",
+            Aciklama = seciliCari != null ? $"Mobil Cari Satış ({seciliCari.AdSoyadUnvan})" : "Mobil Hızlı Satış",
             BranchId = AppSession.ActiveBranchId > 0 ? AppSession.ActiveBranchId : null,
             Kalemler = _sepet.ToList()
         };
@@ -149,6 +166,19 @@ public partial class StokSatisPage : ContentPage
         var (ok, _, err) = await _apiService.PostAsync<SatisTamamlaDto, object>("Satis/Tamamla", dto);
         if (ok)
         {
+            if (seciliCari != null && seciliCari.CariID > 0 && toplam > 0)
+            {
+                await _apiService.PostAsync<CariHareketEkleDto, object>("Cariler/hareket", new CariHareketEkleDto
+                {
+                    CariID = seciliCari.CariID,
+                    IslemTipi = "Borc",
+                    Tutar = toplam,
+                    OdemeTuru = odeme,
+                    Aciklama = $"Mobil Satış ({string.Join(", ", kalemlerKopya.Select(k => $"{k.UrunAdi} x{k.Miktar:0}"))})",
+                    VadeTarihi = DateTime.Today.AddDays(15)
+                });
+            }
+
             _sepet.Clear();
             GuncelleSepet();
             bool fisAc = await GlassModal.ConfirmAsync(this, "Satış Tamamlandı", "Müşteriye göndermek için satış fişini görüntülemek ister misiniz?", "Fişi Aç / Paylaş", "Tamam");
@@ -160,7 +190,7 @@ public partial class StokSatisPage : ContentPage
                     BelgeTipi = "SATIŞ FİŞİ",
                     BelgeNo = $"STS-{DateTime.Now:HHmmss}",
                     Tarih = DateTime.Now,
-                    MusteriAdi = "Perakende Müşteri",
+                    MusteriAdi = seciliCari?.AdSoyadUnvan ?? "Perakende Müşteri",
                     OdemeBilgisi = $"Ödeme: {odeme}",
                     ToplamBaslik = "GENEL TOPLAM",
                     ToplamTutar = $"{toplam:N2} ₺",
