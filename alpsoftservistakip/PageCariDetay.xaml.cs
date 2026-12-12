@@ -724,6 +724,55 @@ namespace alpsoftservistakip
             }
         }
 
+        private async void btnSecileniGeriAl_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var hareketler = dgHareketler.ItemsSource as List<CariHareketDto>;
+                List<CariHareketDto> secilenler = new List<CariHareketDto>();
+
+                if (hareketler != null)
+                {
+                    secilenler = hareketler.Where(h => h.Secili).ToList();
+                }
+
+                if (secilenler.Count == 0 && dgHareketler.SelectedItem is CariHareketDto item)
+                {
+                    secilenler.Add(item);
+                }
+
+                var odendiKayitlar = secilenler.Where(h => h.IsOdendi).ToList();
+                if (odendiKayitlar.Count == 0)
+                {
+                    global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
+                        "Geri almak için 'Ödendi' durumundaki en az bir kaydın solundaki kutucuğu işaretleyin veya tablodan seçin.",
+                        "Ödenmiş Kayıt Seçilmedi",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                string geriAlMesaj = (odendiKayitlar.Count == 1)
+                    ? $"Bu kayıt ('{odendiKayitlar[0].Aciklama}' - {odendiKayitlar[0].Tutar:N2} ₺) tekrar ödenmemiş 'Borçlandırma' durumuna geri alınsın mı?"
+                    : $"Seçilen {odendiKayitlar.Count} adet 'Ödendi' kayıt tekrar ödenmemiş 'Borçlandırma' durumuna geri alınsın mı?";
+
+                var onay = global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage(
+                    geriAlMesaj,
+                    "Ödendi İşaretini Geri Al",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (onay == MessageBoxResult.Yes)
+                {
+                    await HareketDurumuGuncelleAsync(odendiKayitlar, odendiMi: false, kasayaEkle: false);
+                }
+            }
+            catch (Exception ex)
+            {
+                global::alpsoftservistakip.Helpers.LocalizationService.ShowMessage("Geri alma sırasında hata oluştu: " + ex.Message, "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private async void btnSatirOdendi_Click(object sender, RoutedEventArgs e)
         {
             try

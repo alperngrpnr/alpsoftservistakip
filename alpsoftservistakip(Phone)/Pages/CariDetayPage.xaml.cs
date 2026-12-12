@@ -203,16 +203,40 @@ public partial class CariDetayPage : ContentPage
         if (e.CurrentSelection.FirstOrDefault() is not CariHareketDto secili) return;
         cvHareketler.SelectedItem = null;
 
-        var secim = await GlassModal.SheetAsync(this, 
-            $"{secili.IslemTipi} · {secili.TutarStr}",
-            "İptal",
-            "Hareketi Sil",
-            "✅ Ödendi İşaretle",
-            "💰 Kısmi Ödeme Al");
+        var secim = secili.IsOdendi
+            ? await GlassModal.SheetAsync(this,
+                $"{secili.IslemTipi} · {secili.TutarStr}",
+                "İptal",
+                "Hareketi Sil",
+                "↩️ Ödendi Geri Al")
+            : await GlassModal.SheetAsync(this,
+                $"{secili.IslemTipi} · {secili.TutarStr}",
+                "İptal",
+                "Hareketi Sil",
+                "✅ Ödendi İşaretle",
+                "💰 Kısmi Ödeme Al");
 
         if (secim == "Hareketi Sil")
         {
             var (ok, err) = await _apiService.DeleteAsync($"Cariler/hareket/{secili.HareketID}");
+            if (ok) await YukleAsync();
+            else await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
+        }
+        else if (secim == "↩️ Ödendi Geri Al")
+        {
+            bool onay = await GlassModal.ConfirmAsync(
+                this,
+                "Ödendi İşaretini Geri Al",
+                $"{secili.Aciklama} ({secili.TutarStr}) tekrar ödenmemiş 'Borçlandırma' durumuna geri alınsın mı?",
+                "Geri Al",
+                "İptal");
+            if (!onay) return;
+            var (ok, _, err) = await _apiService.PostAsync<object, object>("Cariler/hareket/toplu-odendi", new
+            {
+                HareketIds = new[] { secili.HareketID },
+                OdendiMi = false,
+                KasayaEkle = false
+            });
             if (ok) await YukleAsync();
             else await GlassModal.AlertAsync(this, "Hata", err, "Tamam");
         }

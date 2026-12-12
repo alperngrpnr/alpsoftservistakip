@@ -43,14 +43,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="alpsoftservistakip.exe" size="3084800">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="alpsoftservistakip.exe" size="3087872">
       <assemblyIdentity name="alpsoftservistakip" version="1.3.5.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>QUATyxNsZFrzhLYvpIlatZP+xGfntXO4hm7L38rgAEo=</dsig:DigestValue>
+        <dsig:DigestValue>OQCdpSU5u3xtssr+UkI8sl+eSkAAimZ/5PZxTHqNL5M=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
