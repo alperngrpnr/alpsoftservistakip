@@ -25,7 +25,24 @@ public partial class DashboardPage : ContentPage
             btnSube.Text = $"{AppSession.ActiveBranchName} ▾";
 
             await LoadOzetAsync();
+            _ = LoadCanliKurAsync();
             await CheckAutoGunSonuAsync();
+        }
+        catch { }
+    }
+
+    private async Task LoadCanliKurAsync()
+    {
+        try
+        {
+            var kur = await DovizKuruService.GetGuncelKurlarAsync();
+            if (kur != null && kur.UsdSatis > 0)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    lblCanliKur.Text = $"USD {kur.UsdSatis:N2} ₺";
+                });
+            }
         }
         catch { }
     }

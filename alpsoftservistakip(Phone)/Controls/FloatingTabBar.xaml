@@ -5,27 +5,49 @@
              VerticalOptions="End"
              HorizontalOptions="Fill">
 
-    <Border Margin="{OnPlatform Android='14,0,14,14', iOS='14,0,14,24', Default='14,0,14,14'}"
-            BackgroundColor="#EE0D1424"
-            Stroke="#33FFFFFF"
+    <Border Margin="{OnPlatform Android='14,0,14,12', iOS='14,0,14,22', Default='14,0,14,12'}"
+            Stroke="#38FFFFFF"
             StrokeThickness="1"
-            StrokeShape="RoundRectangle 28"
-            Padding="8,7"
+            StrokeShape="RoundRectangle 26"
+            Padding="7,6"
             VerticalOptions="End">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#F40F172A" Offset="0.0" />
+                <GradientStop Color="#FC070B14" Offset="1.0" />
+            </LinearGradientBrush>
+        </Border.Background>
         <Border.Shadow>
-            <Shadow Brush="#000000" Offset="0,8" Radius="20" Opacity="0.55" />
+            <Shadow Brush="#000000" Offset="0,12" Radius="28" Opacity="0.7" />
         </Border.Shadow>
 
         <Grid x:Name="tabsGrid" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="4">
 
-            <!-- Seçili Sekme Hap İndikatörü (Grid.Column ile her ekranda %100 hizalı) -->
+            <!-- Seçili Sekme Hap İndikatörü -->
             <Border x:Name="slidingIndicator"
                     Grid.Column="0"
-                    BackgroundColor="#28FFD026"
-                    Stroke="#55FFD026"
+                    Stroke="#70FFD026"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 20"
-                    InputTransparent="True" />
+                    InputTransparent="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#3DFFD026" Offset="0.0" />
+                        <GradientStop Color="#14FFD026" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Shadow>
+                    <Shadow Brush="#FFD026" Offset="0,0" Radius="12" Opacity="0.22" />
+                </Border.Shadow>
+                <BoxView Color="#FFD026"
+                         HeightRequest="3"
+                         WidthRequest="22"
+                         CornerRadius="2"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Start"
+                         Margin="0,1,0,0"
+                         InputTransparent="True" />
+            </Border>
 
             <!-- 1. Dashboard -->
             <Border x:Name="tabDashboard" Grid.Column="0" BackgroundColor="Transparent" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="4,6">
