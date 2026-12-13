@@ -67,16 +67,20 @@ public class GlassPicker : ContentView
     }
 
     public event EventHandler? SelectedIndexChanged;
+    public event EventHandler? EmptyTapped;
 
     public GlassPicker()
     {
+        BackgroundColor = Colors.Transparent;
+
         _lblText = new Label
         {
             Text = Title,
             TextColor = Color.FromArgb("#94A3B8"),
             FontSize = 14,
             VerticalOptions = LayoutOptions.Center,
-            LineBreakMode = LineBreakMode.TailTruncation
+            LineBreakMode = LineBreakMode.TailTruncation,
+            InputTransparent = true
         };
 
         var arrow = new Label
@@ -84,11 +88,13 @@ public class GlassPicker : ContentView
             Text = "▾",
             TextColor = Color.FromArgb("#FFD026"),
             FontSize = 15,
-            VerticalOptions = LayoutOptions.Center
+            VerticalOptions = LayoutOptions.Center,
+            InputTransparent = true
         };
 
         var grid = new Grid
         {
+            BackgroundColor = Colors.Transparent,
             ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) },
             ColumnSpacing = 8,
             Padding = new Thickness(4, 10)
@@ -96,10 +102,11 @@ public class GlassPicker : ContentView
         grid.Add(_lblText, 0, 0);
         grid.Add(arrow, 1, 0);
 
-        Content = grid;
         var tap = new TapGestureRecognizer();
         tap.Tapped += OnPickerTapped;
-        GestureRecognizers.Add(tap);
+        grid.GestureRecognizers.Add(tap);
+
+        Content = grid;
     }
 
     private static void OnItemsSourceChanged(BindableObject bindable, object oldValue, object newValue)
@@ -154,8 +161,18 @@ public class GlassPicker : ContentView
 
     private async void OnPickerTapped(object? sender, TappedEventArgs e)
     {
-        if (_items.Count == 0) return;
         var host = FindParentPage();
+        if (_items.Count == 0)
+        {
+            if (EmptyTapped != null)
+            {
+                EmptyTapped.Invoke(this, EventArgs.Empty);
+                return;
+            }
+            if (host != null)
+                await GlassModal.AlertAsync(host, "Bilgi", "Listelenecek kayıt bulunamadı.", "Tamam");
+            return;
+        }
         if (host == null) return;
 
         var secim = await GlassModal.SheetAsync(host, string.IsNullOrWhiteSpace(Title) ? "Seçim Yapın" : Title, "İptal", null, _items.ToArray());

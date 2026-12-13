@@ -9,6 +9,7 @@ public partial class StokSatisPage : ContentPage
     private readonly ApiService _apiService;
     private List<StokUrunListeDto> _urunler = new();
     private readonly List<SatisKalemDto> _sepet = new();
+    private CariListeDto? _seciliCari;
 
     private bool _openHistory;
 
@@ -125,6 +126,60 @@ public partial class StokSatisPage : ContentPage
         lblSepetToplam.Text = $"{_sepet.Sum(x => x.Toplam):N2} ₺";
     }
 
+    private async void BtnCariSec_Clicked(object? sender, EventArgs e)
+    {
+        if (_seciliCari != null)
+        {
+            bool degistir = await GlassModal.ConfirmAsync(this, "Cari Seçimi",
+                $"Seçili cari: {_seciliCari.AdSoyadUnvan}\nCariyi değiştirmek veya kaldırmak ister misiniz?",
+                "Cari Değiştir", "Cariyi Kaldır");
+            if (!degistir)
+            {
+                _seciliCari = null;
+                GuncelleCariUi();
+                return;
+            }
+        }
+
+        var secilen = await SecCariAsync();
+        if (secilen != null)
+        {
+            _seciliCari = secilen;
+            GuncelleCariUi();
+        }
+    }
+
+    private async Task<CariListeDto?> SecCariAsync()
+    {
+        var (cOk, cariler, _) = await _apiService.GetAsync<List<CariListeDto>>("Cariler");
+        if (!cOk || cariler == null || cariler.Count == 0)
+        {
+            await GlassModal.AlertAsync(this, "Cari Bulunamadı", "Cari satış için önce bir cari müşteri eklemelisiniz.", "Tamam");
+            return null;
+        }
+        var secenekler = cariler.Take(40).Select(c => $"{c.AdSoyadUnvan} ({c.Telefon})").ToArray();
+        var secilenAd = await GlassModal.SheetAsync(this, "Cari Seçin", "İptal", null, secenekler);
+        if (string.IsNullOrWhiteSpace(secilenAd) || secilenAd == "İptal") return null;
+        int idx = Array.IndexOf(secenekler, secilenAd);
+        return idx >= 0 ? cariler[idx] : null;
+    }
+
+    private void GuncelleCariUi()
+    {
+        if (_seciliCari == null)
+        {
+            lblSeciliCari.Text = "Müşteri Seçilmedi (Peşin Satış)";
+            lblSeciliCari.TextColor = Color.FromArgb("#CBD5E1");
+            btnCariSecTemizle.Text = "Cari Seç";
+        }
+        else
+        {
+            lblSeciliCari.Text = $"{_seciliCari.AdSoyadUnvan} (Carisine İşlenecek)";
+            lblSeciliCari.TextColor = Color.FromArgb("#FFD026");
+            btnCariSecTemizle.Text = "Değiştir";
+        }
+    }
+
     private async void BtnSatisTamamla_Clicked(object? sender, EventArgs e)
     {
         if (_sepet.Count == 0)
@@ -133,23 +188,31 @@ public partial class StokSatisPage : ContentPage
             return;
         }
 
-        var odeme = await GlassModal.SheetAsync(this, "Ödeme Yöntemi", "İptal", null, "Nakit", "Kredi Kartı", "Havale / EFT", "Veresiye");
-        if (string.IsNullOrWhiteSpace(odeme) || odeme == "İptal") return;
+        CariListeDto? seciliCari = _seciliCari;
+        string odeme;
+        decimal? kasaTutarTl = null;
 
-        CariListeDto? seciliCari = null;
-        if (odeme == "Veresiye")
+        if (seciliCari != null)
         {
-            var (cOk, cariler, _) = await _apiService.GetAsync<List<CariListeDto>>("Cariler");
-            if (!cOk || cariler == null || cariler.Count == 0)
+            bool onay = await GlassModal.ConfirmAsync(this, "Cari Satış Onayı",
+                $"Toplam {_sepet.Sum(x => x.Toplam):N2} ₺ tutarındaki satış '{seciliCari.AdSoyadUnvan}' carisine borç olarak işlenecek (kasaya ödeme alındığında girer). Onaylıyor musunuz?",
+                "Satışı Onayla", "İptal");
+            if (!onay) return;
+            odeme = "Veresiye";
+            kasaTutarTl = 0m;
+        }
+        else
+        {
+            odeme = await GlassModal.SheetAsync(this, "Ödeme Yöntemi", "İptal", null, "Nakit", "Kredi Kartı", "Havale / EFT", "Veresiye (Cari)");
+            if (string.IsNullOrWhiteSpace(odeme) || odeme == "İptal") return;
+
+            if (odeme.StartsWith("Veresiye"))
             {
-                await GlassModal.AlertAsync(this, "Cari Bulunamadı", "Veresiye satış için önce bir cari müşteri eklemelisiniz.", "Tamam");
-                return;
+                odeme = "Veresiye";
+                seciliCari = await SecCariAsync();
+                if (seciliCari == null) return;
+                kasaTutarTl = 0m;
             }
-            var secenekler = cariler.Take(30).Select(c => $"{c.AdSoyadUnvan} ({c.Telefon})").ToArray();
-            var secilenAd = await GlassModal.SheetAsync(this, "Cari Seçin", "İptal", null, secenekler);
-            if (string.IsNullOrWhiteSpace(secilenAd) || secilenAd == "İptal") return;
-            int idx = Array.IndexOf(secenekler, secilenAd);
-            if (idx >= 0) seciliCari = cariler[idx];
         }
 
         var dto = new SatisTamamlaDto
@@ -157,6 +220,7 @@ public partial class StokSatisPage : ContentPage
             MusteriId = seciliCari?.CariID,
             OdemeTuru = odeme,
             Aciklama = seciliCari != null ? $"Mobil Cari Satış ({seciliCari.AdSoyadUnvan})" : "Mobil Hızlı Satış",
+            KasaTutarTl = kasaTutarTl,
             BranchId = AppSession.ActiveBranchId > 0 ? AppSession.ActiveBranchId : null,
             Kalemler = _sepet.ToList()
         };
@@ -180,7 +244,9 @@ public partial class StokSatisPage : ContentPage
             }
 
             _sepet.Clear();
+            _seciliCari = null;
             GuncelleSepet();
+            GuncelleCariUi();
             bool fisAc = await GlassModal.ConfirmAsync(this, "Satış Tamamlandı", "Müşteriye göndermek için satış fişini görüntülemek ister misiniz?", "Fişi Aç / Paylaş", "Tamam");
             await YukleUrunlerAsync();
             if (fisAc)

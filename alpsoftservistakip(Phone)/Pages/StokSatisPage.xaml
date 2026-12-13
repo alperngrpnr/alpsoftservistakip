@@ -12,7 +12,7 @@
         </Grid>
 
         <!-- Hızlı Satış -->
-        <Grid x:Name="pnlSatis" Grid.Row="1" RowDefinitions="Auto,*,Auto" RowSpacing="10">
+        <Grid x:Name="pnlSatis" Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <Border Grid.Column="0" BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="10,2">
                     <Entry x:Name="txtUrunAra" Placeholder="Satılacak ürünü ara (dokununca sepete ekler)..." PlaceholderColor="#64748B" TextColor="White" TextChanged="TxtUrunAra_TextChanged" />
@@ -20,7 +20,21 @@
                 <Button Grid.Column="1" Text="Barkod" Style="{StaticResource BtnPrimary}" Padding="14,0" Clicked="BtnBarkodTara_Clicked" />
             </Grid>
 
-            <CollectionView Grid.Row="1" x:Name="cvUrunler" SelectionMode="Single" SelectionChanged="CvUrunler_SelectionChanged">
+            <!-- Cari Seçimi (Opsiyonel Cari / Veresiye Satış) -->
+            <Border Grid.Row="1" BackgroundColor="#121722" Stroke="#2A344B" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12,9">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCariSec_Clicked" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label Text="Cari:" TextColor="#94A3B8" FontSize="12.5" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label x:Name="lblSeciliCari" Text="Müşteri Seçilmedi (Peşin Satış)" TextColor="#CBD5E1" FontSize="12.5" FontAttributes="Bold" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Button x:Name="btnCariSecTemizle" Grid.Column="1" Text="Cari Seç" BackgroundColor="#1E293B" TextColor="#FFD026" FontSize="11.5" FontAttributes="Bold" CornerRadius="8" HeightRequest="30" Padding="10,0" Clicked="BtnCariSec_Clicked" />
+                </Grid>
+            </Border>
+
+            <CollectionView Grid.Row="2" x:Name="cvUrunler" SelectionMode="Single" SelectionChanged="CvUrunler_SelectionChanged">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border BackgroundColor="#121722" Stroke="#1E283B" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,8">
@@ -36,7 +50,7 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Border Grid.Row="2" BackgroundColor="#121722" Stroke="#FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+            <Border Grid.Row="3" BackgroundColor="#121722" Stroke="#FFD026" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
                 <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="8" ColumnSpacing="8">
                     <Label x:Name="lblSepetOzet" Grid.Row="0" Grid.Column="0" Text="Sepet: 0 ürün" TextColor="#94A3B8" FontSize="12" VerticalOptions="Center" />
                     <Label x:Name="lblSepetToplam" Grid.Row="0" Grid.Column="1" Text="0,00 ₺" TextColor="#FFD026" FontSize="18" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center" />

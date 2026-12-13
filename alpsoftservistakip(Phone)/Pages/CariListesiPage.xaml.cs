@@ -88,10 +88,15 @@ public partial class CariListesiPage : ContentPage
 
         var dto = new CariEkleDto
         {
-            AdSoyadUnvan = form["unvan"],
-            BayiAdi = form["bayi"],
-            Telefon = form["tel"],
-            YetkiliAdSoyad = form["unvan"],
+            AdSoyadUnvan = form["unvan"] ?? string.Empty,
+            BayiAdi = form["bayi"] ?? string.Empty,
+            Telefon = form["tel"] ?? string.Empty,
+            YetkiliAdSoyad = form["unvan"] ?? string.Empty,
+            Iban = string.Empty,
+            Adres = string.Empty,
+            Email = string.Empty,
+            VergiNo = string.Empty,
+            VergiDairesi = string.Empty,
             OdemeTarihi = odemeTarihi
         };
 

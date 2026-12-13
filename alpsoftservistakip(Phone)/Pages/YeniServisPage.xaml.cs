@@ -32,6 +32,7 @@ public partial class YeniServisPage : ContentPage
         txtTeknisyen.Text = AppSession.FullName;
         dpVadeTarihi.Date = DateTime.Today.AddDays(7);
         GuncelleVadeOzet();
+        pckToptanci.EmptyTapped += PckToptanci_EmptyTapped;
 
         if (_kayitId > 0)
         {
@@ -82,7 +83,7 @@ public partial class YeniServisPage : ContentPage
             var (okTop, topListe, _) = topTask.Result;
             if (okTop && topListe != null)
             {
-                _toptancilar = topListe;
+                _toptancilar = topListe.Where(t => !string.IsNullOrWhiteSpace(t.FirmaAdi)).ToList();
                 pckToptanci.ItemsSource = _toptancilar.Select(t => t.FirmaAdi).ToList();
             }
 
@@ -268,6 +269,35 @@ public partial class YeniServisPage : ContentPage
     }
 
     // ── Toptancı & Parça Maliyetleri ───────────────────────────────────────
+
+    private async void PckToptanci_EmptyTapped(object? sender, EventArgs e)
+    {
+        var (okTop, topListe, err) = await _apiService.GetAsync<List<ToptanciListeDto>>("Toptanci/liste");
+        if (okTop && topListe != null)
+        {
+            _toptancilar = topListe.Where(t => !string.IsNullOrWhiteSpace(t.FirmaAdi)).ToList();
+            pckToptanci.ItemsSource = _toptancilar.Select(t => t.FirmaAdi).ToList();
+        }
+
+        if (_toptancilar.Count == 0)
+        {
+            await GlassModal.AlertAsync(this, "Toptancı Bulunamadı",
+                string.IsNullOrWhiteSpace(err)
+                    ? "Kayıtlı toptancı bulunamadı. Önce Toptancılar sayfasından toptancı ekleyin."
+                    : $"Toptancılar yüklenemedi: {err}",
+                "Tamam");
+        }
+        else
+        {
+            var secenekler = _toptancilar.Select(t => t.FirmaAdi).ToArray();
+            var secim = await GlassModal.SheetAsync(this, "Toptancı Seçin", "İptal", null, secenekler);
+            if (!string.IsNullOrWhiteSpace(secim) && secim != "İptal")
+            {
+                int idx = Array.IndexOf(secenekler, secim);
+                if (idx >= 0) pckToptanci.SelectedIndex = idx;
+            }
+        }
+    }
 
     private async void BtnParcaEkle_Clicked(object? sender, EventArgs e)
     {

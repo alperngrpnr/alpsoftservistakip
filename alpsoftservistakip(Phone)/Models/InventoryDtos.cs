@@ -105,6 +105,7 @@ namespace alpsoftservistakip_Phone_.Models
         public int? MusteriId { get; set; }
         public string OdemeTuru { get; set; } = "Nakit";
         public string Aciklama { get; set; } = string.Empty;
+        public decimal? KasaTutarTl { get; set; }
         public int? BranchId { get; set; }
         public List<SatisKalemDto> Kalemler { get; set; } = new();
     }

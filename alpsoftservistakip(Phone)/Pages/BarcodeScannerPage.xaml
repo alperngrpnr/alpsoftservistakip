@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
              x:Class="alpsoftservistakip_Phone_.Pages.BarcodeScannerPage"
              Title="Barkod Okuyucu"
              BackgroundColor="#060913">
 
     <Grid>
-        <zxing:CameraBarcodeReaderView x:Name="barcodeReader"
-                                       CameraLocation="Rear"
-                                       IsDetecting="False"
-                                       BarcodesDetected="BarcodeReader_BarcodesDetected" />
+        <Grid x:Name="cameraHost" HorizontalOptions="Fill" VerticalOptions="Fill" />
 
         <!-- Üst Bilgi Barı (Safe Area uyumlu) -->
         <Border VerticalOptions="Start"

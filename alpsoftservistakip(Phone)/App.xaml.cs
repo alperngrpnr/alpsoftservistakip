@@ -33,7 +33,14 @@ namespace alpsoftservistakip_Phone_
             try
             {
                 var loginPage = new LoginPage(_apiService, _biometricService);
-                return new Window(new NavigationPage(loginPage));
+                var win = new Window(new NavigationPage(loginPage));
+#if WINDOWS
+                win.Width = 430;
+                win.Height = 880;
+                win.MinimumWidth = 380;
+                win.MinimumHeight = 720;
+#endif
+                return win;
             }
             catch (Exception ex)
             {

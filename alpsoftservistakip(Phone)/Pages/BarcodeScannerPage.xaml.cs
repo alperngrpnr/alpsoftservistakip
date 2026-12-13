@@ -1,26 +1,22 @@
 using alpsoftservistakip_Phone_.Controls;
 using alpsoftservistakip_Phone_.Services;
 using ZXing.Net.Maui;
+using ZXing.Net.Maui.Controls;
 
 namespace alpsoftservistakip_Phone_.Pages;
 
 public partial class BarcodeScannerPage : ContentPage
 {
     private readonly Action<string> _onScanned;
+    private CameraBarcodeReaderView? _barcodeReader;
     private bool _handled;
     private bool _closing;
+    private bool _torchOn;
 
     public BarcodeScannerPage(Action<string> onScanned)
     {
         InitializeComponent();
         _onScanned = onScanned;
-        barcodeReader.Options = new BarcodeReaderOptions
-        {
-            Formats = BarcodeFormats.All,
-            AutoRotate = true,
-            Multiple = false,
-            TryHarder = true
-        };
     }
 
     protected override async void OnAppearing()
@@ -42,12 +38,11 @@ public partial class BarcodeScannerPage : ContentPage
                 return;
             }
 
-            // iOS 18 AVCaptureVideoPreviewLayer yerleşimi için kısa bekleme
-            await Task.Delay(140);
+            // İzin onaylandıktan sonra PreviewView / AVCaptureVideoPreviewLayer yerleşimi için kısa bekleme
+            await Task.Delay(150);
             if (_handled || _closing || Handler == null) return;
 
-            barcodeReader.CameraLocation = CameraLocation.Rear;
-            barcodeReader.IsDetecting = true;
+            BaslatKamera();
             lblKameraDurum.Text = LocalizationService.T("Kamera Aktif · Barkod Taranıyor");
         }
         catch (Exception ex)
@@ -55,6 +50,35 @@ public partial class BarcodeScannerPage : ContentPage
             lblKameraDurum.Text = LocalizationService.T("Kamera başlatılamadı");
             await GlassModal.AlertAsync(this, "Kamera Hatası", ex.Message, "Tamam");
         }
+    }
+
+    private void BaslatKamera()
+    {
+        if (_barcodeReader != null)
+        {
+            _barcodeReader.CameraLocation = CameraLocation.Rear;
+            _barcodeReader.IsDetecting = true;
+            return;
+        }
+
+        _barcodeReader = new CameraBarcodeReaderView
+        {
+            HorizontalOptions = LayoutOptions.Fill,
+            VerticalOptions = LayoutOptions.Fill,
+            CameraLocation = CameraLocation.Rear,
+            IsDetecting = true,
+            IsTorchOn = _torchOn,
+            Options = new BarcodeReaderOptions
+            {
+                Formats = BarcodeFormats.All,
+                AutoRotate = true,
+                Multiple = false,
+                TryHarder = true
+            }
+        };
+        _barcodeReader.BarcodesDetected += BarcodeReader_BarcodesDetected;
+        cameraHost.Children.Clear();
+        cameraHost.Children.Add(_barcodeReader);
     }
 
     protected override void OnDisappearing()
@@ -65,8 +89,16 @@ public partial class BarcodeScannerPage : ContentPage
 
     private void StopCameraSafely()
     {
-        try { barcodeReader.IsDetecting = false; } catch { }
-        try { barcodeReader.IsTorchOn = false; } catch { }
+        try
+        {
+            if (_barcodeReader != null)
+            {
+                _barcodeReader.IsTorchOn = false;
+                _barcodeReader.IsDetecting = false;
+            }
+        }
+        catch { }
+        _torchOn = false;
     }
 
     private void BarcodeReader_BarcodesDetected(object? sender, BarcodeDetectionEventArgs e)
@@ -86,19 +118,45 @@ public partial class BarcodeScannerPage : ContentPage
         });
     }
 
-    private void BtnFlash_Clicked(object? sender, EventArgs e)
+    private async void BtnFlash_Clicked(object? sender, EventArgs e)
     {
-        try
+        _torchOn = !_torchOn;
+        bool uygulandi = false;
+
+        if (_barcodeReader != null)
         {
-            barcodeReader.IsTorchOn = !barcodeReader.IsTorchOn;
-            btnFlash.BackgroundColor = barcodeReader.IsTorchOn
-                ? Color.FromArgb("#FFD026")
-                : Color.FromArgb("#1EFFFFFF");
-            btnFlash.TextColor = barcodeReader.IsTorchOn
-                ? Color.FromArgb("#0B0F17")
-                : Colors.White;
+            try
+            {
+                _barcodeReader.IsTorchOn = _torchOn;
+                uygulandi = true;
+            }
+            catch { }
         }
-        catch { }
+
+        if (!uygulandi)
+        {
+            try
+            {
+                if (_torchOn) await Flashlight.Default.TurnOnAsync();
+                else await Flashlight.Default.TurnOffAsync();
+                uygulandi = true;
+            }
+            catch { }
+        }
+
+        if (!uygulandi)
+        {
+            _torchOn = !_torchOn;
+            return;
+        }
+
+        btnFlash.Text = _torchOn ? "Flaş: Açık" : "Flaş";
+        btnFlash.BackgroundColor = _torchOn
+            ? Color.FromArgb("#FFD026")
+            : Color.FromArgb("#1EFFFFFF");
+        btnFlash.TextColor = _torchOn
+            ? Color.FromArgb("#0B0F17")
+            : Colors.White;
     }
 
     private async void BtnManuel_Clicked(object? sender, EventArgs e)
@@ -111,9 +169,9 @@ public partial class BarcodeScannerPage : ContentPage
             await CloseModalSafelyAsync();
             _onScanned(kod.Trim());
         }
-        else if (!_closing && !_handled)
+        else if (!_closing && !_handled && _barcodeReader != null)
         {
-            try { barcodeReader.IsDetecting = true; } catch { }
+            try { _barcodeReader.IsDetecting = true; } catch { }
         }
     }
 
