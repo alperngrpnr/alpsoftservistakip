@@ -2,7 +2,7 @@
   "expo": {
     "name": "AlpSoft ERP",
     "slug": "alpsoft-mobile",
-    "version": "2.14.0",
+    "version": "2.15.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -15,7 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.alpsoft.alpsofterpservisyonetim",
-      "buildNumber": "1",
+      "buildNumber": "45",
       "infoPlist": {
         "NSCameraUsageDescription": "Barkod/IMEI okutmak ve servis cihaz fotoğrafları için kamera erişimi gereklidir.",
         "NSFaceIDUsageDescription": "Hızlı ve güvenli oturum açmak için Face ID kullanılır."
@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "com.alpsoft.alpsofterpservisyonetim",
-      "versionCode": 40,
+      "versionCode": 45,
       "backgroundColor": "#060A14",
       "adaptiveIcon": {
         "backgroundColor": "#FFC700",
