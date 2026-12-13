@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
+import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { checkAppUpdate } from './src/utils/updateCheck';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { FloatingTabBar, TabKey } from './src/components/FloatingTabBar';
 import { LoginScreen } from './src/screens/LoginScreen';
@@ -13,6 +14,8 @@ import { KasaScreen } from './src/screens/KasaScreen';
 import { StokScreen } from './src/screens/StokScreen';
 import { YonetimScreen } from './src/screens/YonetimScreen';
 import { COLORS, RADIUS } from './src/theme/obsidian';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function SplashView({ statusText }: { statusText: string }) {
   const progress = useRef(new Animated.Value(0.25)).current;
@@ -45,7 +48,11 @@ function SplashView({ statusText }: { statusText: string }) {
       style={styles.loader}
     >
       <View style={styles.splashBadge}>
-        <Ionicons name="shield-checkmark" size={38} color={COLORS.bg} />
+        <Image
+          source={require('./assets/icon.png')}
+          style={{ width: 82, height: 82, borderRadius: 24 }}
+          resizeMode="cover"
+        />
       </View>
       <Text style={styles.splashTitle}>AlpSoft ERP</Text>
       <Text style={styles.splashSub}>Başlatılıyor...</Text>
@@ -64,6 +71,13 @@ function AppRoot() {
   const [servisFilter, setServisFilter] = useState<string>('Tümü');
   const [stokInitialTab, setStokInitialTab] = useState<'stok' | 'alim' | 'satis'>('stok');
   const [yonetimInitial, setYonetimInitial] = useState<'none' | 'toptanci' | 'personel' | 'ayarlar'>('none');
+
+  useEffect(() => {
+    if (!initializing) {
+      SplashScreen.hideAsync().catch(() => {});
+      checkAppUpdate(true);
+    }
+  }, [initializing]);
 
   if (initializing) {
     return <SplashView statusText={initStatus} />;
@@ -137,7 +151,8 @@ const styles = StyleSheet.create({
     width: 78,
     height: 78,
     borderRadius: 24,
-    backgroundColor: COLORS.accent,
+    backgroundColor: '#FFC700',
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,

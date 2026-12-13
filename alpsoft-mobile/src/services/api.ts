@@ -103,7 +103,22 @@ async function request<T>(
     }
 
     const trimmed = text.trim().replace(/^"|"$/g, '');
-    if (res.status === 401 || trimmed.toUpperCase() === 'SESSION_EXPIRED') {
+    const isAuthEndpoint =
+      endpoint.toLowerCase().startsWith('auth/login') ||
+      endpoint.toLowerCase().startsWith('auth/demo-login');
+
+    let parsedMsg = trimmed;
+    if (trimmed.startsWith('{')) {
+      try {
+        const obj = JSON.parse(trimmed) as Record<string, unknown>;
+        const m = obj.message || obj.Message || obj.error || obj.Error || obj.title;
+        if (typeof m === 'string' && m.trim()) parsedMsg = m.trim();
+      } catch {
+        // ignore JSON parse errors
+      }
+    }
+
+    if ((res.status === 401 || trimmed.toUpperCase() === 'SESSION_EXPIRED') && !isAuthEndpoint) {
       return {
         ok: false,
         data: null,
@@ -113,10 +128,19 @@ async function request<T>(
       };
     }
 
+    if (res.status === 401 && isAuthEndpoint) {
+      return {
+        ok: false,
+        data: null,
+        error: parsedMsg || 'E-posta/kullanıcı adı veya şifre hatalı (401).',
+        status: res.status,
+      };
+    }
+
     return {
       ok: false,
       data: null,
-      error: trimmed || `İşlem başarısız (${res.status})`,
+      error: parsedMsg || `İşlem başarısız (${res.status})`,
       status: res.status,
     };
   } catch (err: unknown) {
@@ -154,7 +178,7 @@ export async function login(
       ForceLogin: forceLogin,
       DeviceType: 'Mobile',
     },
-    { includeBranch: false }
+    { includeBranch: false, overrideToken: '' }
   );
 
   if (!res.ok || !res.data) {
