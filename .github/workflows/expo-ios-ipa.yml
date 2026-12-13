@@ -1,0 +1,77 @@
+name: AlpSoft Mobile iOS IPA (Expo)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'alpsoft-mobile/**'
+      - '.github/workflows/expo-ios-ipa.yml'
+
+jobs:
+  build-expo-ios-ipa:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'alpsoft-mobile/package-lock.json'
+
+      - name: Install dependencies
+        working-directory: alpsoft-mobile
+        run: npm ci
+
+      - name: Expo Prebuild (iOS)
+        working-directory: alpsoft-mobile
+        run: npx expo prebuild --platform ios --non-interactive
+
+      - name: Build Unsigned iOS .app
+        working-directory: alpsoft-mobile/ios
+        run: |
+          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
+          SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" | awk '/Schemes:/,0' | sed '1d' | head -n 1 | xargs)
+          echo "Using workspace=$WORKSPACE scheme=$SCHEME"
+          xcodebuild \
+            -workspace "$WORKSPACE" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build_out \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package Unsigned .ipa for Sideloadly / AltStore
+        working-directory: alpsoft-mobile/ios
+        run: |
+          APP_PATH=$(find build_out/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -type d | head -n 1)
+          echo "Found app: $APP_PATH"
+          test -n "$APP_PATH"
+          rm -rf ipa_stage
+          mkdir -p ipa_stage/Payload
+          cp -R "$APP_PATH" ipa_stage/Payload/
+          (cd ipa_stage && zip -qry "../../../AlpSoftERP-Mobile-Sideload.ipa" Payload)
+          ls -lh ../../AlpSoftERP-Mobile-Sideload.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlpSoftERP-Mobile-iOS-IPA
+          path: AlpSoftERP-Mobile-Sideload.ipa
+
+      - name: Publish IPA to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobile-ios-sideload
+          name: AlpSoft ERP Mobile iOS (Sideload IPA)
+          prerelease: true
+          files: AlpSoftERP-Mobile-Sideload.ipa

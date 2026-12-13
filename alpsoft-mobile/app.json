@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "AlpSoft ERP",
+    "slug": "alpsoft-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#060A14",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#060A14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alpsoft.alpsofterpservisyonetim",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Barkod/IMEI okutmak ve servis cihaz fotoğrafları için kamera erişimi gereklidir.",
+        "NSFaceIDUsageDescription": "Hızlı ve güvenli oturum açmak için Face ID kullanılır."
+      }
+    },
+    "android": {
+      "package": "com.alpsoft.alpsofterpservisyonetim",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC700",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.FLASHLIGHT",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Barkod ve IMEI okutmak için kamera izni gereklidir."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Hızlı giriş için Face ID izni gereklidir."
+        }
+      ],
+      "expo-sharing"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "947d0764-28ca-4300-82d1-7f71c51f6123"
+      }
+    },
+    "owner": "alperngrpnr"
+  }
+}
