@@ -602,14 +602,31 @@ export async function completeSatis(input: {
   return { ok: true, error: '' };
 }
 
+let cachedUsdKur: number | null = null;
+let cachedUsdKurAt = 0;
+
 export async function getUsdKur(): Promise<number | null> {
+  if (cachedUsdKur && Date.now() - cachedUsdKurAt < 10 * 60 * 1000) {
+    return cachedUsdKur;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
   try {
-    const res = await fetch('https://open.er-api.com/v6/latest/USD');
-    if (!res.ok) return null;
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
+      signal: controller.signal,
+    });
+    if (!res.ok) return cachedUsdKur;
     const json = (await res.json()) as { rates?: { TRY?: number } };
-    return json.rates?.TRY ?? null;
+    const rate = json.rates?.TRY ?? null;
+    if (rate && rate > 0) {
+      cachedUsdKur = rate;
+      cachedUsdKurAt = Date.now();
+    }
+    return rate ?? cachedUsdKur;
   } catch {
-    return null;
+    return cachedUsdKur;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -709,32 +726,34 @@ export async function createServis(input: {
   }
 
   if (createdId > 0 && isVeresiye && ucret > 0) {
-    try {
-      const srvNo = `SRV-${String(createdId).padStart(6, '0')}`;
-      const custRes = await request<number>('POST', 'Veresiye/customers/get-or-create', {
-        FullName: input.isimSoyisim.trim(),
-        Phone: input.cepTelefonu.trim(),
-      });
-      if (custRes.ok && custRes.data) {
-        await request<unknown>('POST', 'Veresiye/debts/by-ref', {
-          CustomerId: custRes.data,
-          Tutar: ucret,
-          Aciklama: `Servis Borcu: ${srvNo} (${input.marka} ${input.model})`,
-          RefTag: srvNo,
-          DueDate: vade.toISOString(),
+    void (async () => {
+      try {
+        const srvNo = `SRV-${String(createdId).padStart(6, '0')}`;
+        const custRes = await request<number>('POST', 'Veresiye/customers/get-or-create', {
+          FullName: input.isimSoyisim.trim(),
+          Phone: input.cepTelefonu.trim(),
         });
-        if (isKismi && (input.pesinOdenen ?? 0) > 0 && (input.pesinOdenen ?? 0) < ucret) {
-          await request<unknown>('POST', 'Veresiye/tahsilat-by-ref', {
+        if (custRes.ok && custRes.data) {
+          await request<unknown>('POST', 'Veresiye/debts/by-ref', {
+            CustomerId: custRes.data,
+            Tutar: ucret,
+            Aciklama: `Servis Borcu: ${srvNo} (${input.marka} ${input.model})`,
             RefTag: srvNo,
-            TahsilatTutari: input.pesinOdenen,
-            OdemeTuru: input.pesinYontem ?? 'Nakit',
-            KalanVadeTarihi: vade.toISOString(),
+            DueDate: vade.toISOString(),
           });
+          if (isKismi && (input.pesinOdenen ?? 0) > 0 && (input.pesinOdenen ?? 0) < ucret) {
+            await request<unknown>('POST', 'Veresiye/tahsilat-by-ref', {
+              RefTag: srvNo,
+              TahsilatTutari: input.pesinOdenen,
+              OdemeTuru: input.pesinYontem ?? 'Nakit',
+              KalanVadeTarihi: vade.toISOString(),
+            });
+          }
         }
+      } catch {
+        // ignore veresiye sync errors
       }
-    } catch {
-      // ignore veresiye sync errors
-    }
+    })();
   }
 
   return { ok: true, error: '' };
@@ -808,6 +827,8 @@ export async function getCariHareketler(cariId: number): Promise<{
       odemeTuru: pickStr(h, 'odemeTuru', 'OdemeTuru'),
       aciklama: pickStr(h, 'aciklama', 'Aciklama'),
       islemTarihi: pickStr(h, 'islemTarihi', 'IslemTarihi'),
+      odemeTarihi: pickStr(h, 'odemeTarihi', 'OdemeTarihi'),
+      vadeTarihi: pickStr(h, 'vadeTarihi', 'VadeTarihi'),
       odendiMi: pickBool(h, 'odendiMi', 'OdendiMi'),
     })),
   };

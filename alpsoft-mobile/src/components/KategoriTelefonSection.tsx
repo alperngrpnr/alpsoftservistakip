@@ -125,7 +125,7 @@ export function KategoriYonetimSection({
       </View>
 
       {tab === 'model' && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
           {markalar.map((m) => (
             <Pressable
               key={m.id}
@@ -642,7 +642,7 @@ const styles = StyleSheet.create({
   tabPill: { flex: 1, backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.pill, paddingVertical: 8, alignItems: 'center' },
   tabPillActive: { backgroundColor: COLORS.accent, borderColor: COLORS.accent },
   tabText: { color: COLORS.muted, fontWeight: '800', fontSize: 11.5 },
-  chip: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.pill, paddingHorizontal: 11, paddingVertical: 6 },
+  chip: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.pill, paddingHorizontal: 12, paddingVertical: 8 },
   chipActive: { backgroundColor: COLORS.accent, borderColor: COLORS.accent },
   chipText: { color: COLORS.muted, fontWeight: '700', fontSize: 11.5 },
   input: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, paddingHorizontal: 12, height: 42, color: COLORS.text, fontSize: 13 },
@@ -658,7 +658,7 @@ const styles = StyleSheet.create({
   kpiVal: { fontSize: 13, fontWeight: '900', marginTop: 2 },
   iconBtn: { width: 34, height: 34, borderRadius: RADIUS.md, backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, alignItems: 'center', justifyContent: 'center' },
   telCard: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, padding: 12 },
-  miniAct: { backgroundColor: COLORS.surface2, borderRadius: RADIUS.sm, paddingHorizontal: 10, paddingVertical: 6 },
+  miniAct: { backgroundColor: COLORS.surface2, borderRadius: RADIUS.sm, paddingHorizontal: 12, paddingVertical: 8 },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingBottom: 12, borderBottomWidth: 1, borderColor: COLORS.border },
   modalTitle: { color: COLORS.accent, fontSize: 17, fontWeight: '900' },
   switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, padding: 10 },

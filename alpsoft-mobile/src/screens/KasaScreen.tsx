@@ -68,6 +68,8 @@ function getDates(key: RangeKey, customStart: string, customEnd: string): [strin
   return [undefined, undefined];
 }
 
+const kasaCache = new Map<string, { ozet: KasaOzetDto; hareketler: KasaHareketDto[] }>();
+
 export function KasaScreen() {
   const { session, branchVersion } = useAuth();
   const [range, setRange] = useState<RangeKey>('bugun');
@@ -75,6 +77,7 @@ export function KasaScreen() {
   const [customEnd, setCustomEnd] = useState(new Date().toISOString().slice(0, 10));
   const [tipFiltre, setTipFiltre] = useState<'Tümü' | 'Gelir' | 'Gider'>('Tümü');
   const [arama, setArama] = useState('');
+  const [debouncedArama, setDebouncedArama] = useState('');
 
   const [ozet, setOzet] = useState<KasaOzetDto>({
     toplamGelir: 0,
@@ -101,23 +104,42 @@ export function KasaScreen() {
   const [detayHareket, setDetayHareket] = useState<KasaHareketDto | null>(null);
   const [linkedServis, setLinkedServis] = useState<KayitliCihazDto | null>(null);
 
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedArama(arama), 350);
+    return () => clearTimeout(t);
+  }, [arama]);
+
+  useEffect(() => {
+    let active = true;
+    api.getUsdKur().then((kur) => {
+      if (active && kur !== null && kur > 0) setUsdKur(kur);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const load = useCallback(async () => {
-    setRefreshing(true);
-    setNetError('');
     const [b, e] = getDates(range, customStart, customEnd);
-    const [res, kur] = await Promise.all([
-      api.getKasaData(b, e, tipFiltre, arama),
-      api.getUsdKur(),
-    ]);
+    const cacheKey = `${session?.activeBranchId ?? 0}:${range}:${b ?? ''}:${e ?? ''}:${tipFiltre}:${debouncedArama}`;
+    const cached = kasaCache.get(cacheKey);
+    if (cached) {
+      setOzet(cached.ozet);
+      setHareketler(cached.hareketler);
+    } else {
+      setRefreshing(true);
+    }
+    setNetError('');
+    const res = await api.getKasaData(b, e, tipFiltre, debouncedArama);
     if (res.ok) {
+      kasaCache.set(cacheKey, { ozet: res.ozet, hareketler: res.hareketler });
       setOzet(res.ozet);
       setHareketler(res.hareketler);
     } else if (res.error) {
       setNetError(res.error);
     }
-    if (kur !== null && kur > 0) setUsdKur(kur);
     setRefreshing(false);
-  }, [range, customStart, customEnd, tipFiltre, arama]);
+  }, [range, customStart, customEnd, tipFiltre, debouncedArama, session?.activeBranchId]);
 
   useEffect(() => {
     load();
@@ -263,8 +285,8 @@ export function KasaScreen() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={{ maxHeight: 34 }}
-        contentContainerStyle={{ gap: 6, alignItems: 'center' }}
+        style={{ flexGrow: 0 }}
+        contentContainerStyle={{ gap: 6, alignItems: 'center', paddingVertical: 3 }}
       >
         {RANGES.map((r) => (
           <Pressable

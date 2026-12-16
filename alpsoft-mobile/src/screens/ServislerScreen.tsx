@@ -183,8 +183,8 @@ export function ServislerScreen({ initialFilter }: { initialFilter?: string }) {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={{ maxHeight: 36 }}
-        contentContainerStyle={{ gap: 6, alignItems: 'center' }}
+        style={{ flexGrow: 0 }}
+        contentContainerStyle={{ gap: 6, alignItems: 'center', paddingVertical: 3 }}
       >
         {FILTERS.map((f) => {
           const active = f === filter;

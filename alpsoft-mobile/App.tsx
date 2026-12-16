@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Image, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as SplashScreen from 'expo-splash-screen';
@@ -16,6 +16,12 @@ import { YonetimScreen } from './src/screens/YonetimScreen';
 import { COLORS, RADIUS } from './src/theme/obsidian';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Farklı telefonlarda sistem font büyütmesinin kart/buton hizasını bozmasını önle
+const textAny = Text as unknown as { defaultProps?: Record<string, unknown> };
+textAny.defaultProps = { ...(textAny.defaultProps ?? {}), maxFontSizeMultiplier: 1.15 };
+const inputAny = TextInput as unknown as { defaultProps?: Record<string, unknown> };
+inputAny.defaultProps = { ...(inputAny.defaultProps ?? {}), maxFontSizeMultiplier: 1.15 };
 
 function SplashView({ statusText }: { statusText: string }) {
   const progress = useRef(new Animated.Value(0.25)).current;
@@ -71,6 +77,18 @@ function AppRoot() {
   const [servisFilter, setServisFilter] = useState<string>('Tümü');
   const [stokInitialTab, setStokInitialTab] = useState<'stok' | 'alim' | 'satis'>('stok');
   const [yonetimInitial, setYonetimInitial] = useState<'none' | 'toptanci' | 'personel' | 'ayarlar'>('none');
+  const [visitedTabs, setVisitedTabs] = useState<Record<TabKey, boolean>>({
+    dashboard: true,
+    servisler: false,
+    kasa: false,
+    stok: false,
+    yonetim: false,
+  });
+
+  const selectTab = (tab: TabKey) => {
+    setVisitedTabs((prev) => (prev[tab] ? prev : { ...prev, [tab]: true }));
+    setActiveTab(tab);
+  };
 
   useEffect(() => {
     if (!initializing) {
@@ -94,33 +112,45 @@ function AppRoot() {
     >
       <SafeAreaView style={styles.root} edges={['top']}>
         <View style={styles.root}>
-          {activeTab === 'dashboard' && (
+          <View style={{ flex: 1, display: activeTab === 'dashboard' ? 'flex' : 'none' }}>
             <DashboardScreen
               onNavigateTab={(tab, opts) => {
                 if (opts?.servisFilter) setServisFilter(opts.servisFilter);
                 if (opts?.stokTab) setStokInitialTab(opts.stokTab);
                 if (opts?.yonetimSection) setYonetimInitial(opts.yonetimSection);
-                setActiveTab(tab);
+                selectTab(tab);
               }}
               onPendingCountChange={setPendingCount}
             />
+          </View>
+          {visitedTabs.servisler && (
+            <View style={{ flex: 1, display: activeTab === 'servisler' ? 'flex' : 'none' }}>
+              <ServislerScreen initialFilter={servisFilter} />
+            </View>
           )}
-          {activeTab === 'servisler' && (
-            <ServislerScreen initialFilter={servisFilter} />
+          {visitedTabs.kasa && (
+            <View style={{ flex: 1, display: activeTab === 'kasa' ? 'flex' : 'none' }}>
+              <KasaScreen />
+            </View>
           )}
-          {activeTab === 'kasa' && <KasaScreen />}
-          {activeTab === 'stok' && <StokScreen initialSubTab={stokInitialTab} />}
-          {activeTab === 'yonetim' && (
-            <YonetimScreen
-              initialSection={yonetimInitial}
-              onSectionHandled={() => setYonetimInitial('none')}
-            />
+          {visitedTabs.stok && (
+            <View style={{ flex: 1, display: activeTab === 'stok' ? 'flex' : 'none' }}>
+              <StokScreen initialSubTab={stokInitialTab} />
+            </View>
+          )}
+          {visitedTabs.yonetim && (
+            <View style={{ flex: 1, display: activeTab === 'yonetim' ? 'flex' : 'none' }}>
+              <YonetimScreen
+                initialSection={yonetimInitial}
+                onSectionHandled={() => setYonetimInitial('none')}
+              />
+            </View>
           )}
         </View>
       </SafeAreaView>
       <FloatingTabBar
         activeTab={activeTab}
-        onSelect={setActiveTab}
+        onSelect={selectTab}
         pendingCount={pendingCount}
       />
     </LinearGradient>

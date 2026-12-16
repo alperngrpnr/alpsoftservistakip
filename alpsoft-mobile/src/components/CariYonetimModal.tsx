@@ -251,8 +251,13 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
       <p><b>Cari:</b> ${escapeHtml(c.adSoyadUnvan)} (#${c.cariID}) · <b>Tel:</b> ${escapeHtml(c.telefon)}<br/>
       <b>Güncel Bakiye:</b> ${c.bakiye.toFixed(2)} ₺</p>
       <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:12px">
-        <tr><th>Tarih</th><th>Tip</th><th>Tutar</th><th>Açıklama</th></tr>
-        ${filteredHareketler.slice(0, 40).map((h) => `<tr><td>${escapeHtml((h.islemTarihi || '').slice(0, 10))}</td><td>${escapeHtml(h.islemTipi)}</td><td>${h.tutar.toFixed(2)} ₺</td><td>${escapeHtml(h.aciklama)}</td></tr>`).join('')}
+        <tr><th>İşlem Tarihi</th><th>Ödeme Tarihi</th><th>Tip</th><th>Tutar</th><th>Açıklama</th></tr>
+        ${filteredHareketler.slice(0, 40).map((h) => {
+          const odemeStr = h.odemeTarihi && new Date(h.odemeTarihi).getFullYear() > 2000
+            ? new Date(h.odemeTarihi).toLocaleDateString('tr-TR')
+            : '-';
+          return `<tr><td>${escapeHtml((h.islemTarihi || '').slice(0, 10))}</td><td>${escapeHtml(odemeStr)}</td><td>${escapeHtml(h.islemTipi)}</td><td>${h.tutar.toFixed(2)} ₺</td><td>${escapeHtml(h.aciklama)}</td></tr>`;
+        }).join('')}
       </table>
     </body></html>`;
     await sharePdfFromHtml(html, lines);
@@ -307,7 +312,7 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
             placeholderTextColor={COLORS.dim}
           />
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
             {(
               [
                 ['tumu', 'Tümü'],
@@ -330,14 +335,14 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
           {dateRange !== 'tumu' && (
             <View style={{ flexDirection: 'row', gap: 6 }}>
               <TextInput
-                style={[styles.input, { flex: 1, height: 36 }]}
+                style={[styles.input, { flex: 1, minHeight: 42 }]}
                 value={startStr}
                 onChangeText={setStartStr}
                 placeholder="Başlangıç"
                 placeholderTextColor={COLORS.dim}
               />
               <TextInput
-                style={[styles.input, { flex: 1, height: 36 }]}
+                style={[styles.input, { flex: 1, minHeight: 42 }]}
                 value={endStr}
                 onChangeText={setEndStr}
                 placeholder="Bitiş"
@@ -576,14 +581,14 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
                   {/* Hareketler Filtre & Toplu İşlem */}
                   <View style={{ flexDirection: 'row', gap: 6 }}>
                     <TextInput
-                      style={[styles.input, { flex: 1, height: 36 }]}
+                      style={[styles.input, { flex: 1, minHeight: 42 }]}
                       value={harStart}
                       onChangeText={setHarStart}
                       placeholder="Başlangıç (YYYY-AA-GG)"
                       placeholderTextColor={COLORS.dim}
                     />
                     <TextInput
-                      style={[styles.input, { flex: 1, height: 36 }]}
+                      style={[styles.input, { flex: 1, minHeight: 42 }]}
                       value={harEnd}
                       onChangeText={setHarEnd}
                       placeholder="Bitiş (YYYY-AA-GG)"
@@ -630,6 +635,11 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
 
                   {filteredHareketler.map((h) => {
                     const checked = selectedIds.includes(h.hareketID);
+                    const odemeDt = h.odemeTarihi ? new Date(h.odemeTarihi) : null;
+                    const odemeTarihStr =
+                      h.odendiMi && odemeDt && !isNaN(odemeDt.getTime()) && odemeDt.getFullYear() > 2000
+                        ? odemeDt.toLocaleDateString('tr-TR')
+                        : null;
                     return (
                       <View key={h.hareketID} style={styles.harCard}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -653,6 +663,11 @@ export function CariYonetimModal({ visible, onClose }: CariYonetimModalProps) {
                             <Text style={{ color: COLORS.muted, fontSize: 11 }}>
                               {(h.islemTarihi || '').slice(0, 10)} · {h.odemeTuru} · {h.aciklama}
                             </Text>
+                            {odemeTarihStr && (
+                              <Text style={{ color: COLORS.success, fontSize: 10.5, fontWeight: '700', marginTop: 2 }}>
+                                📅 Ödeme Tarihi: {odemeTarihStr}
+                              </Text>
+                            )}
                           </View>
                         </View>
                         <View style={{ flexDirection: 'row', gap: 6, marginTop: 6 }}>
@@ -784,7 +799,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   title: { color: COLORS.accent, fontSize: 18, fontWeight: '900' },
-  newBtn: { backgroundColor: COLORS.accent, borderRadius: RADIUS.pill, paddingHorizontal: 12, paddingVertical: 6 },
+  newBtn: { backgroundColor: COLORS.accent, borderRadius: RADIUS.pill, paddingHorizontal: 14, paddingVertical: 8 },
   newBtnText: { color: COLORS.bg, fontWeight: '900', fontSize: 12 },
   body: { flex: 1, padding: 16, gap: 8 },
   kpiRow: { flexDirection: 'row', gap: 6 },
@@ -842,7 +857,7 @@ const styles = StyleSheet.create({
   actText: { fontWeight: '800', fontSize: 11.5 },
   box: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.lg, padding: 12, gap: 8 },
   harCard: { backgroundColor: COLORS.surface, borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, padding: 10 },
-  miniAct: { backgroundColor: COLORS.surface2, borderRadius: RADIUS.sm, paddingHorizontal: 10, paddingVertical: 5 },
+  miniAct: { backgroundColor: COLORS.surface2, borderRadius: RADIUS.sm, paddingHorizontal: 12, paddingVertical: 7 },
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', padding: 20 },
   modalCard: { backgroundColor: COLORS.surface, borderRadius: RADIUS.xl, borderWidth: 1, borderColor: COLORS.border, padding: 16, gap: 10 },
 });

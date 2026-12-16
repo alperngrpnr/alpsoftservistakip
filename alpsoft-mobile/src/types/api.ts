@@ -154,6 +154,8 @@ export interface CariHareketDto {
   odemeTuru: string;
   aciklama: string;
   islemTarihi: string;
+  odemeTarihi?: string;
+  vadeTarihi?: string;
   odendiMi: boolean;
 }
 

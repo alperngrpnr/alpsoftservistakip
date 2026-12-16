@@ -468,8 +468,8 @@ export function YeniServisModal({
     setSaving(false);
 
     if (res.ok) {
-      onCreated();
       onClose();
+      onCreated();
     } else {
       Alert.alert('Hata', res.error);
     }

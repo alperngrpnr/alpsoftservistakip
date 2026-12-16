@@ -198,14 +198,14 @@ export function RandevularSection({ list, onRefresh }: RandevularSectionProps) {
 
       <View style={{ flexDirection: 'row', gap: 6 }}>
         <TextInput
-          style={[styles.input, { flex: 1.4, height: 38 }]}
+          style={[styles.input, { flex: 1.4, minHeight: 42 }]}
           value={search}
           onChangeText={setSearch}
           placeholder="Müşteri, tel, cihaz..."
           placeholderTextColor={COLORS.dim}
         />
         <TextInput
-          style={[styles.input, { flex: 1, height: 38 }]}
+          style={[styles.input, { flex: 1, minHeight: 42 }]}
           value={dateFilter}
           onChangeText={setDateFilter}
           placeholder="YYYY-AA-GG"
@@ -447,12 +447,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: RADIUS.md,
-    height: 38,
+    minHeight: 42,
+    paddingVertical: 8,
   },
   toolText: { color: COLORS.accent, fontWeight: '800', fontSize: 11.5 },
   iconBtn: {
     width: 38,
-    height: 38,
+    minHeight: 42,
+    paddingVertical: 8,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
     borderWidth: 1,

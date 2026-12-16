@@ -630,7 +630,7 @@ export function TopluSmsSection({ cariler }: { cariler: CariListeDto[] }) {
 
   return (
     <View style={{ flex: 1, gap: 8 }}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
         <Pressable style={styles.hdrBtn} onPress={exportVcf}>
           <Text style={styles.hdrBtnText}>📇 VCF Aktar</Text>
         </Pressable>
@@ -649,7 +649,7 @@ export function TopluSmsSection({ cariler }: { cariler: CariListeDto[] }) {
         </Pressable>
       </ScrollView>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 32 }} contentContainerStyle={{ gap: 6 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
         {CAMPAIGN_TEMPLATES.map((tpl) => (
           <Pressable key={tpl.label} style={styles.chip} onPress={() => setMesaj(tpl.text)}>
             <Text style={styles.chipText}>📝 {tpl.label}</Text>
@@ -667,7 +667,7 @@ export function TopluSmsSection({ cariler }: { cariler: CariListeDto[] }) {
         placeholderTextColor={COLORS.dim}
       />
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 30 }} contentContainerStyle={{ gap: 6 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
         {['{MusteriAdi}', '{FirmaAdi}', '{SonCihaz}', '{Telefon}', '{GoogleYorumUrl}'].map((v) => (
           <Pressable key={v} style={styles.varChip} onPress={() => setMesaj((p) => `${p} ${v}`)}>
             <Text style={styles.varText}>{v}</Text>

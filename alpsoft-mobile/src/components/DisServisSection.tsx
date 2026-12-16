@@ -155,7 +155,7 @@ export function DisServisSection({ list, onRefresh }: DisServisSectionProps) {
 
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
         <TextInput
-          style={[styles.input, { flex: 1, height: 38 }]}
+          style={[styles.input, { flex: 1, minHeight: 42 }]}
           value={dateFilter}
           onChangeText={setDateFilter}
           placeholder="Tarih Filtresi (YYYY-AA-GG)"
@@ -355,7 +355,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.dangerSoft,
     borderRadius: RADIUS.md,
     paddingHorizontal: 12,
-    height: 38,
+    minHeight: 42,
+    paddingVertical: 8,
     justifyContent: 'center',
   },
   clearBtnText: { color: COLORS.danger, fontWeight: '800', fontSize: 12 },
@@ -377,7 +378,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface2,
     borderRadius: RADIUS.sm,
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 8,
   },
   miniBtnText: { color: COLORS.accent, fontWeight: '800', fontSize: 11.5 },
   empty: { color: COLORS.muted, textAlign: 'center', marginTop: 32 },

@@ -501,8 +501,8 @@ export function StokScreen({
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={{ maxHeight: 32 }}
-            contentContainerStyle={{ gap: 6 }}
+            style={{ flexGrow: 0 }}
+            contentContainerStyle={{ gap: 6, paddingVertical: 3 }}
           >
             {kategorilerUnique.map((k) => (
               <Pressable
@@ -865,14 +865,14 @@ export function StokScreen({
             </Pressable>
           </View>
           <TextInput style={styles.input} value={query} onChangeText={setQuery} placeholder="Ara..." placeholderTextColor={COLORS.dim} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
             {kategorilerUnique.map((k) => (
               <Pressable key={k} style={[styles.filterChip, advKat === k && styles.filterChipActive]} onPress={() => setAdvKat(k)}>
                 <Text style={[styles.filterChipText, advKat === k && { color: COLORS.bg }]}>{k}</Text>
               </Pressable>
             ))}
           </ScrollView>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
             {markalarUnique.map((m) => (
               <Pressable key={m} style={[styles.filterChip, advMarka === m && styles.filterChipActive]} onPress={() => setAdvMarka(m)}>
                 <Text style={[styles.filterChipText, advMarka === m && { color: COLORS.bg }]}>{m}</Text>

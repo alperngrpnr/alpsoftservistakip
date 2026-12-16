@@ -183,7 +183,7 @@ export function ToptanciYonetimModal({ visible, onClose }: ToptanciYonetimModalP
 
           {viewMode === 'alimGecmisi' && (
             <>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 34 }} contentContainerStyle={{ gap: 6 }}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 6, paddingVertical: 2 }}>
                 {(
                   [
                     ['tumu', 'Tüm Tarihler'],

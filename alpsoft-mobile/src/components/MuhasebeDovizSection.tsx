@@ -497,8 +497,8 @@ function KpiCard({ label, value, color }: { label: string; value: string; color:
 const styles = StyleSheet.create({
   periodBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
   periodBtn: {
-    width: 34,
-    height: 34,
+    width: 40,
+    height: 40,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
@@ -508,8 +508,8 @@ const styles = StyleSheet.create({
   },
   periodText: { color: COLORS.text, fontWeight: '900', fontSize: 15 },
   iconBtn: {
-    width: 34,
-    height: 34,
+    width: 40,
+    height: 40,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
@@ -520,13 +520,14 @@ const styles = StyleSheet.create({
   csvBtn: {
     backgroundColor: COLORS.accent,
     borderRadius: RADIUS.md,
-    paddingHorizontal: 10,
-    height: 34,
+    paddingHorizontal: 12,
+    height: 40,
     justifyContent: 'center',
   },
-  kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   kpiCard: {
-    width: '48.8%',
+    flexBasis: '47%',
+    flexGrow: 1,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
